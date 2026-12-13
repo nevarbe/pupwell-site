@@ -57,13 +57,15 @@ tabs.forEach((tab, index) => {
   });
 });
 
+const feedback = document.querySelector('.demo-feedback');
+const initialFeedback = feedback.textContent;
 document.querySelectorAll('.demo-goal').forEach(button => button.addEventListener('click', () => {
   const checked = button.getAttribute('aria-pressed') !== 'true';
   button.setAttribute('aria-pressed', String(checked));
   button.querySelector('.goal-check').textContent = checked ? '✓' : '';
   const count = document.querySelectorAll('.demo-goal[aria-pressed="true"]').length;
   document.querySelector('[data-goal-count]').textContent = count + ' / 3';
-  document.querySelector('.demo-feedback').textContent = count === 3 ? 'Three little wins. Look at you.' : count ? 'One small step. That counts.' : 'Try a little win. Tap a goal.';
+  feedback.textContent = count === 3 ? feedback.dataset.all : count ? feedback.dataset.one : initialFeedback;
 }));
 
 const mascot = document.querySelector('.hero-mascot');
@@ -71,7 +73,8 @@ let greetingTimer;
 mascot.addEventListener('click', () => {
   clearTimeout(greetingTimer);
   mascot.classList.remove('greet');
-  mascot.querySelector('.hello-reply').textContent = 'You showed up. That’s a good start.';
+  const reply = mascot.querySelector('.hello-reply');
+  reply.textContent = reply.dataset.greeting;
   requestAnimationFrame(() => requestAnimationFrame(() => mascot.classList.add('greet')));
   greetingTimer = setTimeout(() => mascot.classList.remove('greet'), 3100);
 });

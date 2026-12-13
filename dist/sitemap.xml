@@ -1,1 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://trypupwell.app/</loc></url><url><loc>https://trypupwell.app/support/</loc></url><url><loc>https://trypupwell.app/privacy/</loc></url><url><loc>https://trypupwell.app/terms/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://trypupwell.app/en/</loc></url>
+  <url><loc>https://trypupwell.app/en/support/</loc></url>
+  <url><loc>https://trypupwell.app/en/privacy/</loc></url>
+  <url><loc>https://trypupwell.app/en/terms/</loc></url>
+  <url><loc>https://trypupwell.app/de/</loc></url>
+  <url><loc>https://trypupwell.app/de/support/</loc></url>
+  <url><loc>https://trypupwell.app/de/privacy/</loc></url>
+  <url><loc>https://trypupwell.app/de/terms/</loc></url>
+  <url><loc>https://trypupwell.app/es/</loc></url>
+  <url><loc>https://trypupwell.app/es/support/</loc></url>
+  <url><loc>https://trypupwell.app/es/privacy/</loc></url>
+  <url><loc>https://trypupwell.app/es/terms/</loc></url>
+  <url><loc>https://trypupwell.app/ja/</loc></url>
+  <url><loc>https://trypupwell.app/ja/support/</loc></url>
+  <url><loc>https://trypupwell.app/ja/privacy/</loc></url>
+  <url><loc>https://trypupwell.app/ja/terms/</loc></url>
+</urlset>

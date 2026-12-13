@@ -1,76 +1,130 @@
+"""Build the static Netlify site from shared templates and local translations."""
+from collections import Counter
+from html import escape
+import json
 from pathlib import Path
+import re
 
-ROOT = Path(__file__).parent / 'dist'
-pages = {
-    'privacy': ('Your privacy, clearly.', 'Privacy policy', '''
-<div class="notice">Pupwell is independently developed and operated under the Pupwell name. This policy covers the Pupwell app on Android and iOS and this website. Email <a href="mailto:hello@trypupwell.app">hello@trypupwell.app</a> with a privacy request, or <a href="#account-deletion">request account deletion</a>.</div>
-<h2>This website</h2><p>This site introduces Pupwell. It does not ask you to create an account, submit a journal or enter payment information. It has no advertising trackers or non-essential cookies. Fonts and illustrations are served with the site rather than through a third-party font service.</p>
-<p>Our hosting providers deliver the website and may process technical request information, such as an IP address, browser information and the time of a request, for operation and security. This website does not connect to your Pupwell app account.</p>
-<p>We use <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare Web Analytics</a> on our homepage to count visits and page views and measure page performance. The analytics script sends page, referral and performance information to Cloudflare without setting analytics cookies.</p>
-<h2>Launch notification list</h2>
-<p>The launch list is closed. If you signed up, we collected the name and email address you submitted to send the launch announcement. <a href="https://www.netlify.com/privacy/">Netlify</a> hosts the website and processed the form submissions on our behalf, including technical information for spam prevention and security.</p>
-<p>We keep launch-list information only while needed for that purpose. To withdraw consent, correct your details or ask us to delete your signup, email <a href="mailto:hello@trypupwell.app">hello@trypupwell.app</a>. The launch list is separate from your app account and membership.</p>
-<h2>Your personal app space</h2>
-<p>Pupwell saves your routines, care and walk history, focus sessions, mood check-ins, onboarding answers, written journal, voice entries and campfire photos in app storage on your device. Your operating system may back up some app settings, depending on your device and its backup settings. Pupwell uses onboarding answers to suggest a starting routine. Age and gender are optional. Your private journal, voice entries, photos and onboarding answers are not uploaded to Pupwell.</p>
-<p>You choose which goal titles and progress to share through Friends. Optional usage counts send an event when certain actions occur, as described below. Pupwell does not send journal entries or audio to an AI service.</p>
-<h2>Optional app usage counts</h2>
-<p>In app versions with usage counts, sharing is on by default. <a href="https://posthog.com/privacy">PostHog</a> (US Cloud) receives a random analytics ID, the app version, the onboarding steps you open or complete, and events for viewing or closing a Plus offer and completing a verified paid checkout. In versions that measure free use, choosing to continue for free also lets us count completed goals, completed focus sessions and later app opens. We use these events to understand where setup is difficult and which features people return to. The analytics ID is separate from your Friends and store identifiers. Pupwell excludes names, goal titles, answers, journal content and payment details. PostHog receives the network IP address with a request. Screen replay and location enrichment for these events are disabled.</p>
-<p>Turn off <strong>Optional usage counts</strong> in the app under <strong>Settings → Data &amp; privacy</strong> to stop new events and clear the local analytics ID. We retain prior events while needed to evaluate usage and improve Pupwell. For questions or removal requests, email <a href="mailto:hello@trypupwell.app">hello@trypupwell.app</a>.</p>
-<h2>Friends and private notes</h2>
-<p>On Android, you can start with a guest account. If you choose <strong>Demo sign-in</strong>, Pupwell sends the email address and password provided for the demo account to Supabase over an encrypted connection. Supabase uses them to authenticate the account. Pupwell stores the session securely on your device until you sign out.</p>
-<p><a href="https://supabase.com/privacy">Supabase</a> provides authentication, subscription verification and storage for Friends. Opening the Plus offer may create a private account identifier to check access. Pupwell may sync your display name, puppy name and personality with that profile before you connect with anyone. Supabase stores invitation and connection records. The friend you connect with can see your chosen profile details.</p>
-<p>A campfire note is uploaded when you send it. Replacing the current note replaces its text, and you can remove your own note. Goal titles and completion information are shared only for goals you explicitly choose to share. You can stop sharing, disconnect or block someone even without Plus. Pupwell does not promise end-to-end encryption of campfire messages.</p>
-<h2>Purchases</h2>
-<p><a href="https://policies.google.com/privacy">Google</a> processes payments made through Google Play on Android. <a href="https://www.apple.com/legal/privacy/">Apple</a> processes payments through the App Store on iOS. <a href="https://www.revenuecat.com/privacy">RevenueCat</a> receives an app user identifier, product and transaction identifiers, purchase history and subscription status. We use this information to verify purchases and trials, restore Plus access and understand subscription performance. Pupwell does not receive your full payment-card details. To restore access, use Restore purchases with the store account you used to subscribe.</p>
-<h2>Microphone, motion and reminders</h2>
-<p>Pupwell requests microphone access when you choose to record a voice journal and keeps the recording on your device. You can still write a journal entry with the microphone off. Motion access is optional and lets you move your floating puppy in the pool. Pupwell does not use motion for location or step tracking.</p>
-<p>If you enable the daily reminder and grant notification permission, Pupwell sends one routine reminder a day. A separate trial-ending reminder depends on an eligible trial and notification permission. The campfire photo feature captures the app scene. It does not use your camera or photo library. Widgets show selected still content you enable, and widgets or exports may be visible to someone who sees your screen.</p>
-<h2>Keeping, exporting and removing data</h2>
-<p>Local entries and recordings stay in app storage until you delete them or remove local app data. Pupwell does not provide its own cross-device backup. A data export includes journal text and recording metadata. Export audio separately from the recording screen to keep a copy.</p>
-<p>Use <strong>Settings → Data &amp; privacy</strong> to export or reset local data. A reset clears the data on that device. Online account deletion and subscription cancellation have separate controls.</p>
-<h2 id="account-deletion">Delete your Pupwell account and data</h2>
-<p><strong>On the web</strong>, <a href="mailto:hello@trypupwell.app?subject=Pupwell%20account%20deletion">email a Pupwell account deletion request</a> to hello@trypupwell.app. You can make this request even if you have uninstalled the app. We may need additional information to identify your private account and verify that it belongs to you. Please keep passwords, payment-card details and private journal entries out of your message.</p>
-<p><strong>In the app</strong>, open <strong>Settings → Account &amp; backup → Manage or delete online account</strong> and confirm deletion. Pupwell removes the online profile, invites, connections, sent notes and shared goals. The app confirms deletion after the server completes it. Your private device entries remain until you delete them or clear local data. To stop a subscription renewing, manage it in <a href="https://play.google.com/store/account/subscriptions">Google Play</a> or <a href="https://apps.apple.com/account/subscriptions">the App Store</a>.</p>
-<h3 id="delete-data">Delete specific data and keep your account</h3>
-<p>You can <a href="mailto:hello@trypupwell.app?subject=Pupwell%20data%20deletion">request deletion of specific data by email</a>. Tell us which data you want removed, such as your current campfire note, shared goals or launch-list signup. In Friends you can also remove the note you sent, or select <strong>Stop sharing my goals</strong> to erase your shared goal snapshot. To remove a private journal entry or voice recording stored on your device, open that entry in the app and delete it there.</p>
-<p>Connected content is kept while needed for your connection. Service providers may separately retain purchase records, backups and logs for billing, recovery, security or legal record-keeping. Technical logs may include request times, IP addresses and approximate location derived from an IP address. Contact hello@trypupwell.app to ask about a specific record.</p>
-<p>To confirm an interrupted deletion, the service keeps a minimal confirmation receipt. A completed receipt contains no name, user identifier, note text or raw sign-in token. It expires after 30 days and is removed when the deletion service next processes a request.</p>
-<h2>Feedback and your privacy choices</h2>
-<p>A feedback or report draft stays on your device. Pupwell opens your mail app with the message you wrote and the app version. If you send it, we receive your message and sending email address. Journals, recordings and wellbeing answers are not attached automatically.</p>
-<p>For privacy requests, email <a href="mailto:hello@trypupwell.app">hello@trypupwell.app</a>. Depending on applicable law, you may request access, correction, deletion or a copy of your information, object to certain processing or withdraw consent for optional sharing. We may need to verify your request. You may also contact your local data-protection authority.</p>
-<p><a href="/support/">Visit Support</a> for help with your data and account.</p>'''),
-    'terms': ('A little clarity.', 'Terms of use', '''
-<div class="notice">Pupwell is independently developed and operated by an individual under the Pupwell name. Contact <a href="mailto:hello@trypupwell.app">hello@trypupwell.app</a>.</div>
-<h2>About Pupwell</h2><p>Pupwell helps you keep personal routines, focus, reflect in written or voice journals and optionally connect with a person you choose. This website introduces the app and does not take payments or create a subscription.</p>
-<h2>Everyday wellbeing</h2><p>Pupwell is designed for personal routines, focus and reflection. It is not medical care, therapy, diagnosis or emergency support, and does not guarantee a health or productivity result.</p>
-<h2>Your content</h2><p>Your journal entries and voice recordings belong to you. You choose whether to export or share them. Connected features must not be used for harassment, unlawful content or infringement of another person's rights.</p>
-<h2>Local storage</h2><p>Personal app history and recordings are stored locally in the current app. Losing a device, uninstalling the app or resetting app data can affect access. Exports are separate copies, not an automatic cloud backup. Keep a separate copy of information you need.</p>
-<h2>Optional Pupwell Plus</h2><p>The app will show the available features, complete price, billing period, renewal terms and any eligible trial before purchase. Subscriptions are managed through your App Store account. Deleting the app does not cancel a subscription. Both people currently need their own Plus membership to use a Friends connection.</p>
-<h2>Our artwork</h2><p>The Pupwell name, artwork and website materials are provided to explain the product. Please do not present them as your own product or imply an endorsement. Font licenses are included with the website assets.</p>
-<h2>Subscriptions and Apple agreement</h2><p>Subscriptions renew automatically unless canceled through your Apple account. An annual price shown as a monthly equivalent is billed as a yearly payment. A trial applies only when offered by the App Store and you are eligible; the displayed recurring charge applies after it ends unless you cancel in time. Deleting your online account or ending a Friends connection does not cancel a subscription. Saved voice recordings stay accessible if Plus ends. Use Restore purchases to check store access.</p><p>The iOS app is licensed under <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's Standard End User License Agreement</a>. <a href="https://support.apple.com/118428">Manage or cancel a subscription</a> or <a href="https://support.apple.com/118223">request a refund</a> through Apple.</p>
-<h2>Contact and your rights</h2><p>For support, reports or questions about these terms, email <a href="mailto:hello@trypupwell.app">hello@trypupwell.app</a>. You can remove a sent note, stop sharing, disconnect or block in Friends. These terms do not limit consumer rights that apply to you.</p>
-<p><a href="/privacy/">Read the privacy information</a> or <a href="/support/">visit Support</a>.</p>'''),
-    'support': ('A little help.', 'Pupwell support', '''
-<p class="lead">A few clear answers, so you can get back to your day.</p>
-<div class="support-status"><strong>A little help, when you need it.</strong><p>For questions, purchase issues, privacy requests or a concern about shared content, email <a href="mailto:hello@trypupwell.app">hello@trypupwell.app</a>. Pupwell is independently developed and operated by an individual under the Pupwell name.</p></div>
-<div class="support-topics">
-<details id="journals"><summary>Journal & voice recordings</summary><p>Choose a written page or a voice note from Journal. For voice, allow microphone access, record, then use Stop & review. Listen on the same screen before choosing Save or Delete. Free recordings allow up to five minutes; Plus allows up to thirty minutes. Saved recordings remain accessible if Plus ends.</p><p>Voice files stay on your device. Export audio separately if you want another copy. A general JSON data export contains recording metadata, not the audio itself.</p></details>
-<details id="friends"><summary>Friends & your shared campfire</summary><p>Both people need their own active Plus membership to connect using an invite code. Your chosen names and puppy profiles identify you in your shared space. A note is sent only when you press Send. You choose which goals to share; your journal, mood check-ins and onboarding answers stay private.</p><p>You can remove a note, stop goal sharing, disconnect or block from the app. For help or to report shared content, email <a href="mailto:hello@trypupwell.app">hello@trypupwell.app</a>.</p></details>
-<details><summary>Focus & breathing breaks</summary><p>Choose a duration and start a focus session by the pool. Water sound and tilt interaction are optional. Leaving an active focus session before five minutes resets that session. A breathing break offers a separate, gently paced moment.</p></details>
-<details><summary>Purchases & subscriptions</summary><p>The available price, period and eligible trial are shown before you confirm a purchase. To cancel renewal, use your device's App Store subscription settings. Deleting Pupwell does not cancel a subscription. Use Restore purchases in the app to check store access.</p><p><a href="https://support.apple.com/118428" target="_blank" rel="noopener noreferrer">Apple's subscription management guide ↗</a></p></details>
-<details><summary>Data, export & changing phones</summary><p>Personal history and recordings currently stay on your device. Cross-device history recovery and automatic cloud backup are not connected. Keep a supported export before replacing or resetting a device. Resetting local data does not cancel a subscription or delete an online Friends account. Delete an online account from Settings, Account &amp; backup, Manage or delete online account. Local reset is a separate action.</p></details>
-<details><summary>Microphone, reminders & motion permissions</summary><p>These permissions are optional and can be changed in your device settings. Microphone access is used when you choose to record a voice note. Reminders are requested only when you choose to enable them. Motion interaction gently moves your puppy in the pool.</p></details>
-</div><p>For an overview of Pupwell, <a href="/">head back home</a>.</p>''')
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / 'dist'
+ORIGIN = 'https://trypupwell.app'
+LANGUAGES = {'en': 'English', 'de': 'Deutsch', 'es': 'Español', 'ja': '日本語'}
+PAGES = {'home': '', 'support': 'support/', 'privacy': 'privacy/', 'terms': 'terms/'}
+COUNTRIES = {
+    'de': 'DE,AT,LI,CH',
+    'es': 'ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE',
+    'ja': 'JP',
 }
 
-header = '''<a class="skip" href="#main">Skip to content</a><header class="header wrap"><a class="brand" href="/" aria-label="Pupwell home"><img src="/assets/app-icon.webp" width="40" height="40" alt=""><span>Pupwell<span class="brand-dot">.</span></span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/support/">Support</a></nav><a class="nav-button" href="/">Back to Pupwell <span aria-hidden="true">↗</span></a></header>'''
-footer = '''<footer class="footer wrap"><div><a class="brand" href="/">Pupwell<span class="brand-dot">.</span></a><p>Small steps. Good company.</p></div><nav aria-label="Footer navigation"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="mailto:hello@trypupwell.app">Email us</a></nav><small>© <span data-year>2026</span> Pupwell</small></footer>'''
-for path, (title, label, body) in pages.items():
-    out = ROOT / path / 'index.html'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf6e9"><title>{label} · Pupwell</title><meta name="description" content="{label}. Clear information about Pupwell."><link rel="canonical" href="https://trypupwell.app/{path}/"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/styles.css"><script src="/site.js" defer></script></head><body>{header}<main class="policy wrap" id="main"><span class="eyebrow">{label}</span><h1>{title}</h1><p class="eyebrow">Updated {'6 December 2026' if path == 'privacy' else '8 November 2026'}</p>{body}</main>{footer}</body></html>''', encoding='utf-8')
-(ROOT/'404.html').write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A little detour · Pupwell</title><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/styles.css"></head><body>{header}<main class="error-page wrap" id="main"><img src="/assets/mascot-tail-poster.png" width="540" height="540" alt="Your puppy waiting"><h1>A little detour.</h1><p>This page isn't here. Your next small step is just back home.</p><a class="button primary" href="/">Back to Pupwell ↗</a></main>{footer}</body></html>''', encoding='utf-8')
-(ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://trypupwell.app/sitemap.xml\n', encoding='utf-8')
-urls=''.join(f'<url><loc>https://trypupwell.app/{p}</loc></url>' for p in ['', 'support/', 'privacy/', 'terms/'])
-(ROOT/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding='utf-8')
-print('Built 3 information pages, 404, robots and sitemap.')
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(data.rstrip() + '\n', encoding='utf-8', newline='\n')
+
+
+def unique_keys(pairs):
+    values = dict(pairs)
+    if len(values) != len(pairs):
+        raise ValueError('Duplicate key in translation')
+    return values
+
+
+def messages(code):
+    path = ROOT / 'locales' / (code + '.json')
+    return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique_keys)
+
+
+def validate(code, words, english):
+    if words.keys() != english.keys():
+        raise ValueError(f'{code}: mismatched keys {words.keys() ^ english.keys()}')
+    # Only original tags and link targets can occur in translated rich text.
+    for key, text in words.items():
+        tags = lambda value: Counter(re.findall(r'<[^>]*>', value))
+        if not text.strip() or tags(text) != tags(english[key]):
+            raise ValueError(f'{code}: missing copy or changed markup at {key}')
+
+
+def switcher(code, path, label):
+    items = []
+    for lang, name in LANGUAGES.items():
+        current = ' aria-current="page"' if lang == code else ''
+        items.append(f'<a href="/{lang}/{path}" hreflang="{lang}" lang="{lang}" '
+                     f'aria-label="{name}" title="{name}"{current}>{lang.upper()}</a>')
+    return (f'<div class="languages" role="group" aria-label="{escape(label)}">'
+            + ''.join(items) + '</div>')
+
+
+def metadata(code, path):
+    tags = [f'<link rel="canonical" href="{ORIGIN}/{code}/{path}">']
+    for lang in LANGUAGES:
+        tags.append(f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN}/{lang}/{path}">')
+    tags.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/{path}">')
+    return '\n'.join(tags)
+
+
+def render(page, code, strings):
+    path = PAGES.get(page, '')
+    template = (ROOT / 'templates' / (page + '.html')).read_text(encoding='utf-8')
+    def from_catalog(match):
+        value = strings[match[2]]
+        return '="' + escape(value) + '"' if match[1] else value
+    html = re.sub(r'(=")?\{\{(\w+)\}\}(?(1)")', from_catalog, template)
+    html = html.replace('<html lang="en">', f'<html lang="{code}">')
+    # All internal links (including links within policy text) keep the chosen language.
+    html = re.sub(r'href="/((?:(?:support|privacy|terms)/)?)(?=["#])',
+                  rf'href="/{code}/\1', html)
+    html = re.sub(r'<link rel="canonical"[^>]*>', metadata(code, path), html)
+    html = html.replace('</header>', switcher(code, path, strings['choose_language']) + '</header>')
+    html = html.replace('</head>', '<link rel="stylesheet" href="/languages.css">'
+                        '<script defer src="/languages.js"></script></head>')
+    if page == 'error':
+        html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
+    if '{{' in html or '}}' in html:
+        raise ValueError(f'{page} {code}: unresolved markup')
+    return html
+
+
+def redirects():
+    rules = ['https://pupwell.netlify.app/* https://trypupwell.app/:splat 301!',
+             'https://www.trypupwell.app/* https://trypupwell.app/:splat 301!',
+             '/jp /ja/ 301!', '/jp/* /ja/:splat 301!', '',
+             '# Only the four unprefixed pages negotiate language.',
+             '# Primary DE/ES/JA language takes precedence over country. Explicit URLs always win.']
+    for path in PAGES.values():
+        source = '/' + path
+        for lang in COUNTRIES:
+            rules.append(f'{source} /{lang}/{path} 302! Language={lang}')
+        for lang, countries in COUNTRIES.items():
+            rules.append(f'{source} /{lang}/{path} 302! Country={countries}')
+    rules += ['', '# Existing files take priority over these localized error pages.']
+    for lang in LANGUAGES:
+        rules.append(f'/{lang}/* /{lang}/404.html 404')
+    return '\n'.join(rules)
+
+
+def main():
+    translations = {code: messages(code) for code in LANGUAGES}
+    for code, strings in translations.items():
+        validate(code, strings, translations['en'])
+    urls = []
+    for code, strings in translations.items():
+        for page, path in PAGES.items():
+            doc = render(page, code, strings)
+            save(OUT / code / path / 'index.html', doc)
+            urls.append(f'  <url><loc>{ORIGIN}/{code}/{path}</loc></url>')
+            if code == 'en':
+                # Keep English at the original URLs as a static fallback.
+                save(OUT / path / 'index.html', doc)
+        error = render('error', code, strings)
+        save(OUT / code / '404.html', error)
+        if code == 'en':
+            save(OUT / '404.html', error)
+    save(OUT / '_redirects', redirects())
+    save(OUT / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+         + '\n'.join(urls) + '\n</urlset>')
+    print(f'Built {len(urls)} localized pages, 404 pages and English defaults.')
+
+
+if __name__ == '__main__':
+    main()

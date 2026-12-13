@@ -1,2 +1,37 @@
 https://pupwell.netlify.app/* https://trypupwell.app/:splat 301!
 https://www.trypupwell.app/* https://trypupwell.app/:splat 301!
+/jp /ja/ 301!
+/jp/* /ja/:splat 301!
+
+# Only the four unprefixed pages negotiate language.
+# Primary DE/ES/JA language takes precedence over country. Explicit URLs always win.
+/ /de/ 302! Language=de
+/ /es/ 302! Language=es
+/ /ja/ 302! Language=ja
+/ /de/ 302! Country=DE,AT,LI,CH
+/ /es/ 302! Country=ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE
+/ /ja/ 302! Country=JP
+/support/ /de/support/ 302! Language=de
+/support/ /es/support/ 302! Language=es
+/support/ /ja/support/ 302! Language=ja
+/support/ /de/support/ 302! Country=DE,AT,LI,CH
+/support/ /es/support/ 302! Country=ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE
+/support/ /ja/support/ 302! Country=JP
+/privacy/ /de/privacy/ 302! Language=de
+/privacy/ /es/privacy/ 302! Language=es
+/privacy/ /ja/privacy/ 302! Language=ja
+/privacy/ /de/privacy/ 302! Country=DE,AT,LI,CH
+/privacy/ /es/privacy/ 302! Country=ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE
+/privacy/ /ja/privacy/ 302! Country=JP
+/terms/ /de/terms/ 302! Language=de
+/terms/ /es/terms/ 302! Language=es
+/terms/ /ja/terms/ 302! Language=ja
+/terms/ /de/terms/ 302! Country=DE,AT,LI,CH
+/terms/ /es/terms/ 302! Country=ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE
+/terms/ /ja/terms/ 302! Country=JP
+
+# Existing files take priority over these localized error pages.
+/en/* /en/404.html 404
+/de/* /de/404.html 404
+/es/* /es/404.html 404
+/ja/* /ja/404.html 404
