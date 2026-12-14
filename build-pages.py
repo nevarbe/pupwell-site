@@ -4,6 +4,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from seo.render import generate
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
@@ -79,6 +80,8 @@ def render(page, code, strings):
                         '<script defer src="/languages.js"></script></head>')
     if page == 'error':
         html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
+    if code == 'en' and page == 'support':
+        html = html.replace('</main>', '<p>Looking for a small step to try? <a href="/en/resources/">Browse free tools, printable checklists and guides</a>.</p></main>')
     if '{{' in html or '}}' in html:
         raise ValueError(f'{page} {code}: unresolved markup')
     return html
@@ -120,6 +123,7 @@ def main():
         if code == 'en':
             save(OUT / '404.html', error)
     save(OUT / '_redirects', redirects())
+    urls.extend(f'  <url><loc>{ORIGIN}{path}</loc></url>' for path in generate(OUT, ORIGIN, save))
     save(OUT / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
          + '\n'.join(urls) + '\n</urlset>')

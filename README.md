@@ -15,6 +15,8 @@ Only unprefixed entry points use Netlify language and country detection. A prima
 
 ## Preview and tests
 
+The English library at `/en/resources/` is built with the rest of the website. The ordered list in `seo/render.py` limits the public URLs to reviewed stories from `seo/content/`. The English support page links to the library. Keep the Google ownership file in the public root across deployments.
+
 Run `node serve.mjs` to preview locally on port 8798. The preview reads the same routing rules and accepts an optional `PREVIEW_COUNTRY` environment variable (two-letter country code). Run `node tests/website.mjs` with Playwright and Chrome available to test the locale routes, demo states, and responsive layouts. Set `SAVE_PREVIEWS=1` to write screenshots under the ignored `proof/` directory.
 
 Public contact: hello@trypupwell.app. The homepage, information pages, canonical URLs and sitemap use the production identity. _redirects forwards the netlify.app and www aliases to the primary domain, preserving paths.

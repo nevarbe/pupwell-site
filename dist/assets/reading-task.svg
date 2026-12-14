@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="apricot" x2="0.85" y2="1">
+      <stop stop-color="#fff0cc"/><stop offset=".68" stop-color="#ffddbc"/><stop offset="1" stop-color="#ffcfb5"/>
+    </linearGradient>
+    <linearGradient id="desk" x2="0" y2="1">
+      <stop stop-color="#f8c38e"/><stop offset="1" stop-color="#ffe1ad"/>
+    </linearGradient>
+    <path id="spark" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#fff9e7"/>
+    <g id="tick"><path d="M0-32V-27"/></g>
+  </defs>
+  <path fill="url(#apricot)" d="M0 0H600V360H0Z"/>
+  <path fill="#fff8d9" opacity=".45" d="M0 0H78L310 231H196L0 35ZM107 0H201L433 231H339Z"/>
+  <path fill="url(#desk)" d="M0 230H600V360H0Z"/>
+  <path fill="#fff2c4" opacity=".63" d="M196 231H310L175 360H58ZM339 231H433L296 360H204Z"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-4 230H604" stroke="#504331" stroke-width="4"/>
+    <path d="M-4 234H604" stroke="#de925f" stroke-width="4"/>
+    <path d="M0 324H600M0 263H600M136 324L109 360M396 234L402 263" stroke="#d69363" stroke-width="2" opacity=".62"/>
+    <path d="M12 251h16m8 0h6m121 40h32M20 344h46m9 0h8m109-8h23m206-88h18m124 54h41m-137 38h21m6 0h11" stroke="#cc8651" stroke-width="2.3" opacity=".62"/>
+    <ellipse cx="297" cy="310" rx="93" ry="12" fill="#b87049" opacity=".24"/>
+    <!-- A little hanging print -->
+    <g transform="translate(39 50) rotate(-4 52 53)">
+      <path d="M15 7L51-28L88 7" stroke="#836454" stroke-width="3.5"/>
+      <circle cx="51" cy="-28" r="4.5" fill="#f6b660" stroke="#3d4736" stroke-width="3"/>
+      <rect x="6" y="7" width="103" height="104" rx="8" fill="#d98862" opacity=".35"/>
+      <rect width="103" height="104" rx="7" fill="#d69362" stroke="#323d32" stroke-width="4"/>
+      <rect x="9" y="9" width="85" height="86" rx="3" fill="#fff8e5" stroke="#684538" stroke-width="2.5"/>
+      <circle cx="51" cy="53" r="32" fill="#ffecba"/>
+      <path d="M47 80Q52 59 58 42" stroke="#314733" stroke-width="4"/>
+      <path d="M51 64Q27 63 25 41Q50 42 51 64Z" fill="#96bf6a" stroke="#314733" stroke-width="3"/>
+      <path d="M55 52Q53 30 77 26Q77 52 55 52Z" fill="#7ec49d" stroke="#314733" stroke-width="3"/>
+      <path d="M55 52L67 39M50 62L38 52" stroke="#486946" stroke-width="2.5"/>
+      <path d="M24 78Q49 64 77 78" stroke="#314733" stroke-width="3" fill="#accd78"/>
+    </g>
+    <!-- Mint wall clock -->
+    <g transform="translate(512 90)" stroke="#2d4035" stroke-width="4">
+      <circle cx="5" cy="7" r="53" fill="#c47e55" stroke="none" opacity=".3"/>
+      <circle r="52" fill="#90d8bd"/>
+      <circle r="41" fill="#ffffef" stroke-width="3.5"/>
+      <path d="M-39-24Q-29-42-10-45" stroke="#daffea" stroke-width="4"/>
+      <g stroke-width="3.5">
+        <use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/>
+        <use href="#tick" transform="rotate(90)"/><use href="#tick" transform="rotate(120)"/><use href="#tick" transform="rotate(150)"/>
+        <use href="#tick" transform="rotate(180)"/><use href="#tick" transform="rotate(210)"/><use href="#tick" transform="rotate(240)"/>
+        <use href="#tick" transform="rotate(270)"/><use href="#tick" transform="rotate(300)"/><use href="#tick" transform="rotate(330)"/>
+      </g>
+      <path d="M-14-10L0 0L13-19" stroke-width="5"/>
+      <circle r="4" fill="#ffaf77" stroke-width="2.5"/>
+    </g>
+    <!-- A cup of coffee -->
+    <ellipse cx="100" cy="300" rx="70" ry="10" fill="#ad673d" opacity=".33"/>
+    <g stroke="#2a3c32" stroke-width="4">
+      <path d="M69 243Q27 229 29 259Q32 285 71 282L69 270Q41 273 42 257Q42 246 67 256Z" fill="#a4d9ed"/>
+      <path d="M55 232Q54 288 69 295Q94 305 123 295Q139 289 138 232Z" fill="#a4d9ed"/>
+      <path d="M67 247Q67 269 72 278" stroke="#ddf7ff" stroke-width="6"/>
+      <path d="M83 292Q107 296 125 287" stroke="#6cb2ca" stroke-width="5"/>
+      <ellipse cx="96.5" cy="232" rx="41.5" ry="12" fill="#f6f8ea"/>
+      <path d="M65 237Q92 224 128 237Q101 246 65 237" fill="#995a36" stroke="none"/>
+      <path d="M100 279C88 271 82 264 88 257Q95 252 100 259Q106 251 113 257C120 264 111 272 100 279Z" stroke-width="3" fill="#ff9690"/>
+    </g>
+    <path d="M86 209C95 202 74 197 87 186M106 208C120 196 96 190 110 175" stroke="#fffaf0" stroke-width="5"/>
+    <!-- Two books and a pencil -->
+    <ellipse cx="516" cy="295" rx="79" ry="10" fill="#ad673d" opacity=".32"/>
+    <g stroke="#2e3c32" stroke-width="4">
+      <path d="M450 260H568Q584 260 584 278Q584 294 568 294H450Q446 294 446 289V265Q446 260 450 260Z" fill="#bca8ef"/>
+      <path d="M449 267H566Q575 267 575 277T565 287H449Q455 277 449 267Z" fill="#fff9db" stroke-width="2.5"/>
+      <path d="M460 277H486M494 277H498M536 278H568" stroke="#dfc696" stroke-width="2.2"/>
+      <path d="M501 275H518V303L509 296L501 303Z" fill="#ff926f" stroke-width="3"/>
+      <g transform="rotate(3 513 245)">
+        <path d="M565 229H457Q441 229 441 246Q441 263 457 263H565Q569 263 569 259V233Q569 229 565 229Z" fill="#99d5a7"/>
+        <path d="M565 236H458Q450 236 450 246Q450 256 458 256H565Q559 246 565 236Z" fill="#fff9db" stroke-width="2.5"/>
+        <path d="M462 246H493M516 246H552" stroke="#dfc696" stroke-width="2.2"/>
+      </g>
+      <g transform="translate(450 216) rotate(-9)">
+        <path d="M0 0L19-8H104Q113-8 113 0T104 8H19Z" fill="#ffd06a" stroke-width="3.5"/>
+        <path d="M0 0L19-8Q14-3 19 0Q14 3 19 8Z" fill="#fff1bf" stroke-width="2"/>
+        <path d="M0 0L7-3V3Z" fill="#2e3c32" stroke-width="2"/>
+        <path d="M95-8H104Q113-8 113 0T104 8H95Z" fill="#ff9a95" stroke-width="3.5"/>
+        <path d="M88-8V8" stroke-width="3"/>
+        <path d="M24-1H81" stroke="#fff0a7" stroke-width="2.5"/>
+      </g>
+    </g>
+    <use href="#spark" transform="translate(28 177)"/>
+    <use href="#spark" transform="translate(159 55) scale(.8)"/>
+    <use href="#spark" transform="translate(568 165) scale(1.15)"/>
+    <use href="#spark" transform="translate(443 123) scale(.8)"/>
+  </g>
+</svg>

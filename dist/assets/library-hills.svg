@@ -1,0 +1,27 @@
+<svg viewBox="0 0 610 345" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <g id="cloud" fill="#fffef5" opacity=".9"><path d="M6 41Q-6 41 5 29Q12 22 26 23C32-6 72-6 77 19Q101 13 110 32Q118 43 101 42Z"/></g>
+  <g id="blossom"><path d="M0 2Q-17 17-13 31" fill="none" stroke="#5f8541" stroke-width="2.2"/><path d="M-10 24Q-6 11 7 14Q2 27-10 24M-10 24Q-26 26-26 10Q-14 11-10 24" fill="#78a25e"/>
+    <path d="M-3-5C-10-20 9-18 4-5C18-13 21 5 7 3C18 13 1 20 0 7C-9 21-21 6-7 3C-22 0-11-14-3-5" fill="#fffdf7"/><circle r="5" fill="#ffbf46"/></g>
+  <path id="sprig" d="M-13 2Q-25-13-18-12Q-12-12-7-2Q-12-24-5-23Q2-21-1-2Q7-16 11-12Q15-9 7 3" fill="#85ac65"/>
+  <g id="leaf"><path d="M39 90Q-17 68 7 58Q13 56 24 69Q-13 8 13 18Q22 23 33 53Q25-12 44 1Q53 6 44 62Q65 19 72 25Q87 35 45 90" fill="#75a474"/><path d="m41 92-4-39" stroke="#527b4a" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
+<use href="#cloud" transform="translate(68 75) scale(.83)"/><use href="#cloud" transform="translate(465 38) scale(1.12)"/>
+<g fill="none" stroke="#607e60" stroke-linecap="round" stroke-width="3.1"><path d="M176 54Q188 52 192 62Q196 52 207 50M128 69Q137 67 141 75Q144 69 151 68"/></g>
+<path d="M50 305Q192 161 314 214Q494 110 611 130V345H50" fill="#c3daa7"/>
+<path d="M5 346Q107 224 235 236Q424 265 610 182V346Z" fill="#adcd88"/>
+<path d="M0 345C122 238 319 300 437 253Q536 217 610 233V345Z" fill="#c1dd93"/>
+<path d="M545 345C489 328 439 317 310 306C201 297 208 266 180 261Q232 265 259 279C298 298 486 264 610 321V345" fill="#fae1a2"/>
+<use href="#leaf" transform="translate(91 246) rotate(-18) scale(.72)"/>
+<use href="#leaf" transform="translate(563 161) rotate(15) scale(1.23)"/>
+<use href="#leaf" transform="translate(480 209) rotate(-9) scale(.85)"/>
+<use href="#sprig" transform="translate(213 308)"/><use href="#sprig" transform="translate(78 332) scale(.55)"/>
+<use href="#sprig" transform="translate(578 305)"/><use href="#sprig" transform="translate(385 337) scale(.75)"/>
+<use href="#blossom" transform="translate(152 267) rotate(18) scale(.85)"/>
+<use href="#blossom" transform="translate(167 288) rotate(-3) scale(.68)"/>
+<use href="#blossom" transform="translate(489 270) rotate(-20)"/>
+<use href="#blossom" transform="translate(538 246) scale(1.12)"/>
+<use href="#blossom" transform="translate(103 315) scale(.74)"/>
+<use href="#blossom" transform="translate(472 320) scale(.6)"/>
+<g fill="#ffc449" stroke="#e4a334" stroke-width="1.5"><path d="M256 90Q259 109 272 111Q259 112 256 130Q253 113 240 111Q253 109 256 90"/><path d="M454 121Q457 135 467 137Q456 139 454 152Q452 139 442 137Q453 135 454 121"/></g>
+</svg>

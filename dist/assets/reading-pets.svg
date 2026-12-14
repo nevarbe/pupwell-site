@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+ <defs>
+  <g id="flower" stroke="#284539" stroke-width="3"><path d="M0-10c-18-8-24 10-11 15-5 15 10 20 16 7 12 10 21-5 11-12 8-12-6-21-16-10" fill="#fff9ef"/><circle cx="2" cy="1" r="6" fill="#ffbf42"/></g>
+  <g id="cloud" fill="#fff9f3"><path d="M-67 0q-4-26 26-23 17-49 53-13 35-21 41 12Q79-18 70 0Z"/></g>
+ </defs>
+ <rect width="600" height="360" fill="#c9e6ff"/>
+ <use href="#cloud" x="73" y="80"/><use href="#cloud" x="551" y="65"/>
+ <path d="M-10 159Q126 56 274 174Q444 23 604 122V355H0Z" fill="#90c697"/>
+ <path d="M0 192Q133 127 278 193Q489 245 608 168V363H0Z" fill="#cce69c"/>
+ <path d="M0 310Q149 272 289 307Q431 345 600 284V360H0Z" fill="#b5d785"/>
+ <g fill="#537848" opacity=".32"><ellipse cx="169" cy="288" rx="104" ry="13"/><ellipse cx="423" cy="288" rx="116" ry="13"/></g>
+ <g stroke="#243831" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+  <path d="M151 251v33m-16 2 16-2 10 4m40-37v33m-14 2 14-2 10 4" fill="none"/>
+  <path d="M96 197q-64-5-46 17 14 17 57 18" fill="#a993dd"/>
+  <path d="M93 166q-4-68 55-80-13-33 15-5 7-39 22-1 52 3 63 67 11 97-52 114-56 13-90-19-21-23-13-76Z" fill="#ccbff7"/>
+  <path d="M138 225q5-63 64-55 31 4 39 38-13 61-78 51-26-7-25-34" fill="#fff8ea" stroke="none"/>
+  <path d="M126 180q-33 10-51 42 20 29 58 4 12-6 11-23" fill="#ab97e0"/>
+  <g stroke="none"><ellipse cx="166" cy="142" rx="7" ry="11" fill="#243831"/><ellipse cx="221" cy="140" rx="6" ry="10" fill="#243831"/><ellipse cx="155" cy="164" rx="12" ry="6" fill="#ff9993"/></g>
+  <path d="M190 158q9-12 21 0-13 17-21 0z" fill="#ffbe58" stroke-width="3.7"/>
+  <path d="M299 108q-49-34-28-50 13-11 28 6 12-17 26-5 20 15-26 49Z" fill="#ff918e" stroke-width="4"/>
+  <path d="M20 303l6 8 3-16m246 42 5 11 7-14m259-68 7 7 5-16" stroke="#508553" stroke-width="3" fill="none"/>
+ </g>
+ <use href="#flower" x="49" y="261"/><use href="#flower" x="560" y="302"/><use href="#flower" transform="translate(90 336)scale(.75)"/><use href="#flower" transform="translate(299 256)scale(.69)"/>
+</svg>
