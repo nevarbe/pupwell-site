@@ -7,11 +7,11 @@ Publish directory: dist. No build command is required.
 
 ## Website languages
 
-Edit the shared HTML in `templates/` and the matching text in `locales/en.json`, `de.json`, `es.json` and `ja.json`. Keep inline markup, links and placeholder keys consistent. Run `python build-pages.py` and commit the generated pages, sitemap and Netlify redirects in `dist/` alongside the source changes. Netlify publishes this directory directly.
+Edit the shared HTML in `templates/` and the matching text in `locales/en.json`, `de.json`, `es.json`, `ja.json`, `fr.json` and `tr.json`. Keep inline markup, links and placeholder keys consistent. Run `python build-pages.py` and commit the generated pages, sitemap and Netlify redirects in `dist/` alongside the source changes. Netlify publishes this directory directly.
 
-Use `/en/`, `/de/`, `/es/` or `/ja/` to share a particular language. `/jp/` redirects to `/ja/`. Support, Privacy and Terms follow each locale prefix. The language controls stay on the corresponding page and preserve query parameters and fragments. A selection is part of the URL, so it works with cookies disabled.
+Use `/en/`, `/de/`, `/es/`, `/ja/`, `/fr/` or `/tr/` to share a particular language. `/jp/` redirects to `/ja/`. Support, Privacy and Terms follow each locale prefix. The language controls stay on the corresponding page and preserve query parameters and fragments. A selection is part of the URL, so it works with cookies disabled.
 
-Only unprefixed entry points use Netlify language and country detection. A primary German, Spanish or Japanese browser language wins. Otherwise a matching country selects one of those languages. All other visitors get the original English page. The country lists live in `build-pages.py`. No separate location API or client location permission is needed.
+Only unprefixed entry points use Netlify language and country detection. A primary German, Spanish, Japanese, French or Turkish browser language wins. Otherwise a matching country selects one of those languages, including for English-language browsers. All other visitors get the original English page. The country lists live in `build-pages.py`. No separate location API or client location permission is needed.
 
 ## Preview and tests
 

@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { server } from '../serve.mjs';
 
 const {chromium} = createRequire(import.meta.url)('playwright');
-const languages = ['en', 'de', 'es', 'ja'];
+const languages = ['en', 'de', 'es', 'ja', 'fr', 'tr'];
 const errors = [];
 const browser = await chromium.launch({channel: process.env.CHROME_CHANNEL || 'chrome', headless:true});
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -16,7 +16,9 @@ async function testRouting() {
   const checks = [
     ['de-DE,de;q=0.9,en;q=0.5','US','de'], ['de-CH','ES','de'], ['es-419','JP','es'],
     ['ja-JP','DE','ja'], ['en-US','DE','de'], ['en','JP','ja'], ['en','MX','es'],
-    ['tr-TR','ES','es'], ['fr','US','en'], ['en-GB','GB','en'], ['tr','TR','en'],
+    ['tr-TR','ES','tr'], ['fr-CA','US','fr'], ['en-GB','GB','en'], ['tr','TR','tr'],
+    ['fr-FR,fr;q=0.9','TR','fr'], ['tr-TR,tr;q=0.9','FR','tr'], ['en','FR','fr'],
+    ['en','TR','tr'], ['ar','TR','tr'], ['it','CA','en'], ['de','FR','de'],
   ];
   for (const [header, country, expected] of checks) {
     process.env.PREVIEW_COUNTRY=country;
@@ -25,6 +27,16 @@ async function testRouting() {
       assert.equal(response.status,200);
       assert.equal(new URL(response.url).search, '?utm_source=story');
       assert.ok((await response.text()).includes('<html lang="'+expected+'">'), header+' '+country+' '+path);
+    }
+  }
+  const sitemap = await (await fetch(base+'/sitemap.xml')).text();
+  process.env.PREVIEW_COUNTRY='TR';
+  for(const lang of languages) {
+    for (const path of ['', 'support/', 'privacy/', 'terms/']) {
+      const route='/'+lang+'/'+path;
+      const response=await fetch(base+route,{headers:{'Accept-Language':'fr-FR'},redirect:'manual'});
+      assert.equal(response.status,200,route+' must override country and language');
+      assert.ok(sitemap.includes('<loc>https://trypupwell.app'+route+'</loc>'),route+' missing from sitemap');
     }
   }
   delete process.env.PREVIEW_COUNTRY;
@@ -49,8 +61,11 @@ async function testLanguage(lang) {
     await page.evaluate(()=>document.fonts.ready);
     assert.equal(await page.getAttribute('html','lang'),lang);
     assert.equal(await page.getAttribute('.languages [aria-current]','hreflang'),lang);
-    assert.equal(await page.locator('.languages a').count(),4);
-    if (path!=='missing') assert.equal(await page.locator('link[hreflang]').count(),5);
+    assert.deepEqual(await page.locator('.languages a').evaluateAll(links=>links.map(a=>a.hreflang)),languages);
+    if (path!=='missing') {
+      assert.deepEqual(await page.locator('link[hreflang]').evaluateAll(links=>links.map(a=>a.hreflang)),[...languages,'x-default']);
+      assert.equal(await page.getAttribute('link[rel="canonical"]','href'),'https://trypupwell.app/'+lang+'/'+path.split(/[?#]/)[0]);
+    }
     const invalid=await page.evaluate(()=>[...document.querySelectorAll('a[href^="/"]:not(.languages a)')].filter(a=>!a.pathname.startsWith('/'+document.documentElement.lang+'/')).map(a=>a.href));
     assert.deepEqual(invalid,[]);
   };
@@ -60,6 +75,7 @@ async function testLanguage(lang) {
       const rect=s=>document.querySelector(s)?.getBoundingClientRect();
       const space=(a,b)=>{if(rect(a)?.right>rect(b)?.left&&rect(b)?.width)problems.push(a+' overlaps '+b)};
       if(document.documentElement.scrollWidth>innerWidth) problems.push('page wider than viewport');
+      if(rect('.languages').right>innerWidth) problems.push('language switcher off screen');
       space('.header .brand','.languages');
       space('.header .brand','.nav-download');
       space('.nav-download','.languages');
@@ -89,7 +105,7 @@ async function testLanguage(lang) {
     assert.equal(await page.locator('[data-goal-count]').textContent(),count+' / 3');
     assert.equal(await page.locator('.demo-feedback').textContent(),count===3?data.all_wins:count?data.one_win:data.home_66);
   }
-  for(const width of [320,360,375,390,430,540,700,720,768,930,1100,1440]){
+  for(const width of [320,351,360,375,390,421,430,540,621,700,720,768,930,1100,1440]){
     await page.setViewportSize({width,height:870});
     for(const tab of ['care','focus','journal']){
       await page.locator('#tab-'+tab).click();
@@ -104,14 +120,14 @@ async function testLanguage(lang) {
   }
   for (const path of ['support/','terms/','privacy/','missing']) {
     await visit(path);
-    for (const width of [320,390,768,1024]) {
+    for (const width of [320,390,621,768,1024]) {
       await page.setViewportSize({width,height:850});
       if (path==='support/') await page.evaluate(()=>document.querySelectorAll('details').forEach(el=>el.open=true));
       await check(path+width);
     }
   }
   await visit('privacy/?utm_source=test#account-deletion');
-  const next = languages[(languages.indexOf(lang)+1)%4];
+  const next = languages[(languages.indexOf(lang)+1)%languages.length];
   await page.locator('.languages [hreflang="'+next+'"]').click();
   await page.waitForURL(base+'/'+next+'/privacy/?utm_source=test#account-deletion');
   assert.equal(await page.getAttribute('html','lang'),next);
@@ -120,7 +136,9 @@ async function testLanguage(lang) {
 }
 try {
   await testRouting();
-  await Promise.all(languages.map(testLanguage));
+  for (let i=0; i<languages.length; i+=2) {
+    await Promise.all(languages.slice(i,i+2).map(testLanguage));
+  }
   assert.deepEqual(errors,[]);
 } finally {
   await browser.close();

@@ -37,7 +37,7 @@ export const server = http.createServer(async (req, res) => {
     const bytes = await readFile(path);
     res.writeHead(200, {'Content-Type': types[extname(path)] || 'application/octet-stream'}).end(bytes);
   } catch {
-    const locale = url.pathname.match(/^\/(en|de|es|ja)\//)?.[1] || 'en';
+    const locale = url.pathname.match(/^\/(en|de|es|ja|fr|tr)\//)?.[1] || 'en';
     res.writeHead(404, {'Content-Type': types['.html']}).end(await readFile(resolve(root, locale, '404.html')));
   }
 });

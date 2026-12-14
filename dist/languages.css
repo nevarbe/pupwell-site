@@ -1,4 +1,4 @@
-/* The four direct links remain visible and keyboard accessible without JavaScript. */
+/* Direct links remain visible and keyboard accessible without JavaScript. */
 .header { gap: clamp(12px, 2vw, 28px); }
 .header > nav { margin-inline: auto; }
 .header .brand, .nav-download, .nav-button { flex-shrink: 0; white-space: nowrap; }
@@ -62,13 +62,15 @@ html:lang(ja) .policy h3 { font-size: 21px; }
   .footer.wrap > div { flex-basis: 100%; }
   .footer.wrap nav { padding-top: 0; }
 }
-@media (max-width: 560px) {
+@media (max-width: 620px) {
   .header .nav-button { display: none; }
   .header .nav-download { width: 38px; height: 38px; padding: 0; justify-content: center; }
   .header .nav-download span { display: none; }
   .header .nav-download svg { width: 15px; height: 18px; }
   .header .brand { font-size: 21px; gap: 6px; }
   .header .brand img { width: 30px; height: 30px; }
+}
+@media (max-width: 560px) {
   .hero h1 { font-size: clamp(36px, 11.4vw, 63px); }
   .hero-description { text-wrap: balance; }
   .product-tabs button { gap: 4px; padding-inline: 5px; }
@@ -80,18 +82,26 @@ html:lang(ja) .policy h3 { font-size: 21px; }
   html:lang(ja) .hero h1 { font-size: clamp(37px, 11vw, 56px); }
   html:lang(ja) :is(.section-intro h2,.closing h2,.together-copy h2) { font-size: clamp(30px, 9vw, 43px); }
 }
-@media (max-width: 370px) {
+@media (max-width: 700px) {
+  html:lang(fr) .hero h1 { font-size: clamp(26px, 9.35vw, 63px); }
+}
+@media (max-width: 430px) {
   .header { width: calc(100% - 24px); gap: 6px; }
+  .languages a { min-width: clamp(28px, 7.6vw, 32px); min-height: 32px; }
+}
+@media (max-width: 370px) {
   .header .brand { font-size: 19px; letter-spacing: -1px; }
   .header .brand img { width: 26px; height: 26px; }
-  .languages a { min-width: 32px; min-height: 32px; }
   .header .nav-download { width: 34px; height: 34px; }
   .product-tabs button > span { display: none; }
   .product-tabs button { font-size: 9px; }
   .section-intro h2, .together-copy h2 { font-size: 32px; }
   .hello-hint { left: calc(100% - 50px); }
 }
-@media (max-width: 310px) {
-  .header .brand img { display: none; }
+@media (max-width: 350px) {
+  .header .brand > span { display: none; }
+  .header .brand img { width: 34px; height: 34px; }
+}
+@media (max-width: 290px) {
   .header .nav-download { display: none; }
 }

@@ -9,12 +9,15 @@ from seo.render import generate
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
 ORIGIN = 'https://trypupwell.app'
-LANGUAGES = {'en': 'English', 'de': 'Deutsch', 'es': 'Español', 'ja': '日本語'}
+LANGUAGES = {'en': 'English', 'de': 'Deutsch', 'es': 'Español', 'ja': '日本語',
+             'fr': 'Français', 'tr': 'Türkçe'}
 PAGES = {'home': '', 'support': 'support/', 'privacy': 'privacy/', 'terms': 'terms/'}
 COUNTRIES = {
     'de': 'DE,AT,LI,CH',
     'es': 'ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE',
     'ja': 'JP',
+    'fr': 'FR,MC,GP,GF,MQ,RE,YT,BL,MF,PM,NC,PF,WF',
+    'tr': 'TR',
 }
 
 
@@ -92,7 +95,7 @@ def redirects():
              'https://www.trypupwell.app/* https://trypupwell.app/:splat 301!',
              '/jp /ja/ 301!', '/jp/* /ja/:splat 301!', '',
              '# Only the four unprefixed pages negotiate language.',
-             '# Primary DE/ES/JA language takes precedence over country. Explicit URLs always win.']
+             '# Non-English language matches precede country rules. Explicit URLs always win.']
     for path in PAGES.values():
         source = '/' + path
         for lang in COUNTRIES:
