@@ -1,31 +1,68 @@
-/* Direct links remain visible and keyboard accessible without JavaScript. */
+/* Native disclosure keeps direct language links usable without JavaScript. */
 .header { gap: clamp(12px, 2vw, 28px); }
 .header > nav { margin-inline: auto; }
 .header .brand, .nav-download, .nav-button { flex-shrink: 0; white-space: nowrap; }
 .languages {
-  display: flex;
+  position: relative;
   flex: none;
+  font: 700 13px/1.35 Manrope, system-ui, sans-serif;
+  color: var(--ink);
+}
+.languages summary {
+  display: flex;
   align-items: center;
-  gap: 1px;
-  padding: 3px;
-  margin: 0;
+  gap: 7px;
+  cursor: pointer;
+  list-style: none;
+  padding: 0 14px;
+  min-height: 42px;
+  font-size: 12px;
   background: #efeee3;
   border: 1px solid #e2e4d8;
   border-radius: 30px;
-  font: 700 11px/1 Manrope, system-ui, sans-serif;
+}
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: -3px 1px 0 2px;
+  border-right: 1.75px solid;
+  border-bottom: 1.75px solid;
+  transform: rotate(45deg);
+}
+.languages[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+.languages[open] summary, .languages summary:hover { background: #e1ebd8; }
+.language-list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(344px, 100vw - 28px);
+  max-height: calc(100vh - 112px);
+  max-height: calc(100dvh - 112px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 8px;
+  border: 1px solid #dadfce;
+  border-radius: 21px;
+  background: #fffef9;
+  box-shadow: 0 10px 36px #23382a20;
 }
 .languages a {
-  display: grid;
-  place-items: center;
-  min-width: 38px;
-  min-height: 34px;
-  border-radius: 30px;
-  color: #52614e;
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  min-height: 44px;
+  border-radius: 13px;
+  color: #384d36;
   text-decoration: none;
 }
 .languages a:hover { background: #dbe6cf; }
 .languages a[aria-current] { background: var(--ink); color: #fffef9; }
-.languages a:focus-visible { outline-offset: 2px; }
+.languages :is(a, summary):focus-visible { outline: 2px solid #739766; outline-offset: 1px; }
 .policy, .footer, .error-page, .phone-stage { overflow-wrap: anywhere; }
 .footer nav { flex-wrap: wrap; row-gap: 10px; }
 .policy h1, .policy h2, .error-page h1 { hyphens: auto; }
@@ -55,8 +92,7 @@ html:lang(ja) .policy h3 { font-size: 21px; }
 }
 @media (max-width: 760px) {
   .header { gap: 8px; }
-  .languages { padding: 2px; }
-  .languages a { min-width: 35px; min-height: 34px; }
+  .languages summary { min-height: 40px; padding: 0 11px; }
   .header .brand { font-size: 23px; gap: 7px; }
   .policy h1, .error-page h1 { font-size: clamp(38px, 10vw, 54px); line-height: 1.04; }
   .footer.wrap > div { flex-basis: 100%; }
@@ -84,10 +120,11 @@ html:lang(ja) .policy h3 { font-size: 21px; }
 }
 @media (max-width: 700px) {
   html:lang(fr) .hero h1 { font-size: clamp(26px, 9.35vw, 63px); }
+  html:lang(nl) .hero h1 { font-size: clamp(28px, 10.45vw, 63px); }
 }
 @media (max-width: 430px) {
   .header { width: calc(100% - 24px); gap: 6px; }
-  .languages a { min-width: clamp(28px, 7.6vw, 32px); min-height: 32px; }
+  .languages a { padding-inline: 9px; }
 }
 @media (max-width: 370px) {
   .header .brand { font-size: 19px; letter-spacing: -1px; }
@@ -98,7 +135,7 @@ html:lang(ja) .policy h3 { font-size: 21px; }
   .section-intro h2, .together-copy h2 { font-size: 32px; }
   .hello-hint { left: calc(100% - 50px); }
 }
-@media (max-width: 350px) {
+@media (max-width: 300px) {
   .header .brand > span { display: none; }
   .header .brand img { width: 34px; height: 34px; }
 }

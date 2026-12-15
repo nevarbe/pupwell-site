@@ -7,11 +7,11 @@ Publish directory: dist. No build command is required.
 
 ## Website languages
 
-Edit the shared HTML in `templates/` and the matching text in `locales/en.json`, `de.json`, `es.json`, `ja.json`, `fr.json` and `tr.json`. Keep inline markup, links and placeholder keys consistent. Run `python build-pages.py` and commit the generated pages, sitemap and Netlify redirects in `dist/` alongside the source changes. Netlify publishes this directory directly.
+Edit the shared HTML in `templates/` and the matching JSON catalogs in `locales/`. Each catalog includes the homepage, demos, support, privacy, terms and error text. Keep inline markup, links and placeholder keys consistent. Run `python build-pages.py` and commit the generated pages, sitemap and Netlify redirects in `dist/` alongside the source changes. Netlify publishes this directory directly.
 
-Use `/en/`, `/de/`, `/es/`, `/ja/`, `/fr/` or `/tr/` to share a particular language. `/jp/` redirects to `/ja/`. Support, Privacy and Terms follow each locale prefix. The language controls stay on the corresponding page and preserve query parameters and fragments. A selection is part of the URL, so it works with cookies disabled.
+Use `/en/`, `/de/`, `/es/`, `/ja/`, `/fr/`, `/tr/`, `/nl/`, `/pl/`, `/pt/` or `/it/` to share a particular language. Brazilian Portuguese uses the short path `/pt/` and the language tag `pt-BR`. The aliases `/jp/` and `/pt-br/` redirect to `/ja/` and `/pt/`. Support, Privacy and Terms follow each locale prefix. The header uses a native disclosure with a direct link for each language and works without cookies or JavaScript. JavaScript also preserves query parameters and fragments and closes the list on Escape or an outside click.
 
-Only unprefixed entry points use Netlify language and country detection. A primary German, Spanish, Japanese, French or Turkish browser language wins. Otherwise a matching country selects one of those languages, including for English-language browsers. All other visitors get the original English page. The country lists live in `build-pages.py`. No separate location API or client location permission is needed.
+Only unprefixed entry points use Netlify language and country detection. A supported non-English browser language wins. Otherwise a matching country selects a language, including for English-language browsers. All other visitors get the original English page. The country lists live in `build-pages.py`. For example, an English browser in Belgium gets Dutch, a French browser in Belgium gets French, and an explicit `/en/` link stays in English. No separate location API or client location permission is needed.
 
 ## Preview and tests
 

@@ -9,8 +9,10 @@ const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/
   '.xml':'application/xml','.txt':'text/plain'};
 
 // Local preview only. The live site uses Netlify's language and GeoIP conditions.
-const routes = (await readFile(resolve(root,'_redirects'),'utf8')).split(/\r?\n/)
-  .filter(line => line.startsWith('/') && line.includes('!')).map(line => line.split(/\s+/));
+const rules = (await readFile(resolve(root,'_redirects'),'utf8')).split(/\r?\n/)
+  .filter(line => line.startsWith('/')).map(line => line.split(/\s+/));
+const routes = rules.filter(([, , status]) => status.endsWith('!'));
+const errorLocales = new Set(rules.filter(([, , status]) => status === '404').map(([path]) => path.split('/')[1]));
 function destination(req, url) {
   const path = url.pathname.replace(/\/$/, '') || '/';
   const preferred = (req.headers['accept-language'] || '').split(/[-,;]/)[0].toLowerCase();
@@ -37,7 +39,8 @@ export const server = http.createServer(async (req, res) => {
     const bytes = await readFile(path);
     res.writeHead(200, {'Content-Type': types[extname(path)] || 'application/octet-stream'}).end(bytes);
   } catch {
-    const locale = url.pathname.match(/^\/(en|de|es|ja|fr|tr)\//)?.[1] || 'en';
+    const prefix = url.pathname.split('/')[1];
+    const locale = errorLocales.has(prefix) ? prefix : 'en';
     res.writeHead(404, {'Content-Type': types['.html']}).end(await readFile(resolve(root, locale, '404.html')));
   }
 });

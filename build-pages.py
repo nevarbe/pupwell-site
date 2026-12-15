@@ -10,7 +10,10 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
 ORIGIN = 'https://trypupwell.app'
 LANGUAGES = {'en': 'English', 'de': 'Deutsch', 'es': 'Español', 'ja': '日本語',
-             'fr': 'Français', 'tr': 'Türkçe'}
+             'fr': 'Français', 'tr': 'Türkçe', 'nl': 'Nederlands', 'pl': 'Polski',
+             'pt': 'Português (Brasil)', 'it': 'Italiano'}
+# Keep short paths for sharing while identifying the regional copy for screen readers.
+LOCALE_TAGS = {'pt': 'pt-BR'}
 PAGES = {'home': '', 'support': 'support/', 'privacy': 'privacy/', 'terms': 'terms/'}
 COUNTRIES = {
     'de': 'DE,AT,LI,CH',
@@ -18,6 +21,10 @@ COUNTRIES = {
     'ja': 'JP',
     'fr': 'FR,MC,GP,GF,MQ,RE,YT,BL,MF,PM,NC,PF,WF',
     'tr': 'TR',
+    'nl': 'NL,BE,SR,AW,CW,BQ,SX',
+    'pl': 'PL',
+    'pt': 'BR,PT,AO,MZ,CV,GW,ST,TL',
+    'it': 'IT,SM,VA',
 }
 
 
@@ -52,16 +59,21 @@ def switcher(code, path, label):
     items = []
     for lang, name in LANGUAGES.items():
         current = ' aria-current="page"' if lang == code else ''
-        items.append(f'<a href="/{lang}/{path}" hreflang="{lang}" lang="{lang}" '
-                     f'aria-label="{name}" title="{name}"{current}>{lang.upper()}</a>')
-    return (f'<div class="languages" role="group" aria-label="{escape(label)}">'
-            + ''.join(items) + '</div>')
+        tag = LOCALE_TAGS.get(lang, lang)
+        items.append(f'<a href="/{lang}/{path}" hreflang="{tag}" lang="{tag}"{current}>{name}</a>')
+    return (f'<details class="languages"><summary aria-label="{escape(label)} · {LANGUAGES[code]}">'
+            '<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" '
+            'stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/>'
+            '<ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>'
+            f'{code.upper()}</summary><div class="language-list" role="group" aria-label="{escape(label)}">'
+            + ''.join(items) + '</div></details>')
 
 
 def metadata(code, path):
     tags = [f'<link rel="canonical" href="{ORIGIN}/{code}/{path}">']
     for lang in LANGUAGES:
-        tags.append(f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN}/{lang}/{path}">')
+        tag = LOCALE_TAGS.get(lang, lang)
+        tags.append(f'<link rel="alternate" hreflang="{tag}" href="{ORIGIN}/{lang}/{path}">')
     tags.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/{path}">')
     return '\n'.join(tags)
 
@@ -73,14 +85,14 @@ def render(page, code, strings):
         value = strings[match[2]]
         return '="' + escape(value) + '"' if match[1] else value
     html = re.sub(r'(=")?\{\{(\w+)\}\}(?(1)")', from_catalog, template)
-    html = html.replace('<html lang="en">', f'<html lang="{code}">')
+    html = html.replace('<html lang="en">', f'<html lang="{LOCALE_TAGS.get(code, code)}">')
     # All internal links (including links within policy text) keep the chosen language.
     html = re.sub(r'href="/((?:(?:support|privacy|terms)/)?)(?=["#])',
                   rf'href="/{code}/\1', html)
     html = re.sub(r'<link rel="canonical"[^>]*>', metadata(code, path), html)
     html = html.replace('</header>', switcher(code, path, strings['choose_language']) + '</header>')
-    html = html.replace('</head>', '<link rel="stylesheet" href="/languages.css">'
-                        '<script defer src="/languages.js"></script></head>')
+    html = html.replace('</head>', '<link rel="stylesheet" href="/languages.css?v=2">'
+                        '<script defer src="/languages.js?v=2"></script></head>')
     if page == 'error':
         html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
     if code == 'en' and page == 'support':
@@ -93,7 +105,8 @@ def render(page, code, strings):
 def redirects():
     rules = ['https://pupwell.netlify.app/* https://trypupwell.app/:splat 301!',
              'https://www.trypupwell.app/* https://trypupwell.app/:splat 301!',
-             '/jp /ja/ 301!', '/jp/* /ja/:splat 301!', '',
+             '/jp /ja/ 301!', '/jp/* /ja/:splat 301!',
+             '/pt-br /pt/ 301!', '/pt-br/* /pt/:splat 301!', '',
              '# Only the four unprefixed pages negotiate language.',
              '# Non-English language matches precede country rules. Explicit URLs always win.']
     for path in PAGES.values():

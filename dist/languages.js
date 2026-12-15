@@ -11,6 +11,21 @@ function syncLanguageLinks() {
 syncLanguageLinks();
 addEventListener('hashchange', syncLanguageLinks);
 
+const selector = document.querySelector('details.languages');
+if (selector) {
+  function closeOutside(event) {
+    if (selector.open && !selector.contains(event.target)) selector.open = false;
+  }
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && selector.open) {
+      selector.open = false;
+      selector.querySelector('summary').focus();
+    }
+  });
+}
+
 function showTopic() {
   const topic = document.getElementById(location.hash.slice(1));
   if (topic?.matches('details')) topic.open = true;

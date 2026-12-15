@@ -2,6 +2,8 @@ https://pupwell.netlify.app/* https://trypupwell.app/:splat 301!
 https://www.trypupwell.app/* https://trypupwell.app/:splat 301!
 /jp /ja/ 301!
 /jp/* /ja/:splat 301!
+/pt-br /pt/ 301!
+/pt-br/* /pt/:splat 301!
 
 # Only the four unprefixed pages negotiate language.
 # Non-English language matches precede country rules. Explicit URLs always win.
@@ -10,41 +12,73 @@ https://www.trypupwell.app/* https://trypupwell.app/:splat 301!
 / /ja/ 302! Language=ja
 / /fr/ 302! Language=fr
 / /tr/ 302! Language=tr
+/ /nl/ 302! Language=nl
+/ /pl/ 302! Language=pl
+/ /pt/ 302! Language=pt
+/ /it/ 302! Language=it
 / /de/ 302! Country=DE,AT,LI,CH
 / /es/ 302! Country=ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE
 / /ja/ 302! Country=JP
 / /fr/ 302! Country=FR,MC,GP,GF,MQ,RE,YT,BL,MF,PM,NC,PF,WF
 / /tr/ 302! Country=TR
+/ /nl/ 302! Country=NL,BE,SR,AW,CW,BQ,SX
+/ /pl/ 302! Country=PL
+/ /pt/ 302! Country=BR,PT,AO,MZ,CV,GW,ST,TL
+/ /it/ 302! Country=IT,SM,VA
 /support/ /de/support/ 302! Language=de
 /support/ /es/support/ 302! Language=es
 /support/ /ja/support/ 302! Language=ja
 /support/ /fr/support/ 302! Language=fr
 /support/ /tr/support/ 302! Language=tr
+/support/ /nl/support/ 302! Language=nl
+/support/ /pl/support/ 302! Language=pl
+/support/ /pt/support/ 302! Language=pt
+/support/ /it/support/ 302! Language=it
 /support/ /de/support/ 302! Country=DE,AT,LI,CH
 /support/ /es/support/ 302! Country=ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE
 /support/ /ja/support/ 302! Country=JP
 /support/ /fr/support/ 302! Country=FR,MC,GP,GF,MQ,RE,YT,BL,MF,PM,NC,PF,WF
 /support/ /tr/support/ 302! Country=TR
+/support/ /nl/support/ 302! Country=NL,BE,SR,AW,CW,BQ,SX
+/support/ /pl/support/ 302! Country=PL
+/support/ /pt/support/ 302! Country=BR,PT,AO,MZ,CV,GW,ST,TL
+/support/ /it/support/ 302! Country=IT,SM,VA
 /privacy/ /de/privacy/ 302! Language=de
 /privacy/ /es/privacy/ 302! Language=es
 /privacy/ /ja/privacy/ 302! Language=ja
 /privacy/ /fr/privacy/ 302! Language=fr
 /privacy/ /tr/privacy/ 302! Language=tr
+/privacy/ /nl/privacy/ 302! Language=nl
+/privacy/ /pl/privacy/ 302! Language=pl
+/privacy/ /pt/privacy/ 302! Language=pt
+/privacy/ /it/privacy/ 302! Language=it
 /privacy/ /de/privacy/ 302! Country=DE,AT,LI,CH
 /privacy/ /es/privacy/ 302! Country=ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE
 /privacy/ /ja/privacy/ 302! Country=JP
 /privacy/ /fr/privacy/ 302! Country=FR,MC,GP,GF,MQ,RE,YT,BL,MF,PM,NC,PF,WF
 /privacy/ /tr/privacy/ 302! Country=TR
+/privacy/ /nl/privacy/ 302! Country=NL,BE,SR,AW,CW,BQ,SX
+/privacy/ /pl/privacy/ 302! Country=PL
+/privacy/ /pt/privacy/ 302! Country=BR,PT,AO,MZ,CV,GW,ST,TL
+/privacy/ /it/privacy/ 302! Country=IT,SM,VA
 /terms/ /de/terms/ 302! Language=de
 /terms/ /es/terms/ 302! Language=es
 /terms/ /ja/terms/ 302! Language=ja
 /terms/ /fr/terms/ 302! Language=fr
 /terms/ /tr/terms/ 302! Language=tr
+/terms/ /nl/terms/ 302! Language=nl
+/terms/ /pl/terms/ 302! Language=pl
+/terms/ /pt/terms/ 302! Language=pt
+/terms/ /it/terms/ 302! Language=it
 /terms/ /de/terms/ 302! Country=DE,AT,LI,CH
 /terms/ /es/terms/ 302! Country=ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE
 /terms/ /ja/terms/ 302! Country=JP
 /terms/ /fr/terms/ 302! Country=FR,MC,GP,GF,MQ,RE,YT,BL,MF,PM,NC,PF,WF
 /terms/ /tr/terms/ 302! Country=TR
+/terms/ /nl/terms/ 302! Country=NL,BE,SR,AW,CW,BQ,SX
+/terms/ /pl/terms/ 302! Country=PL
+/terms/ /pt/terms/ 302! Country=BR,PT,AO,MZ,CV,GW,ST,TL
+/terms/ /it/terms/ 302! Country=IT,SM,VA
 
 # Existing files take priority over these localized error pages.
 /en/* /en/404.html 404
@@ -53,3 +87,7 @@ https://www.trypupwell.app/* https://trypupwell.app/:splat 301!
 /ja/* /ja/404.html 404
 /fr/* /fr/404.html 404
 /tr/* /tr/404.html 404
+/nl/* /nl/404.html 404
+/pl/* /pl/404.html 404
+/pt/* /pt/404.html 404
+/it/* /it/404.html 404
