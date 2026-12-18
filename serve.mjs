@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('./dist/', import.meta.url));
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
-  '.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf',
+  '.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.woff2':'font/woff2',
   '.xml':'application/xml','.txt':'text/plain'};
 
 // Local preview only. The live site uses Netlify's language and GeoIP conditions.

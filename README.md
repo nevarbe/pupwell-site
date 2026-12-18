@@ -7,9 +7,11 @@ Publish directory: dist. No build command is required.
 
 ## Website languages
 
-Edit the shared HTML in `templates/` and the matching JSON catalogs in `locales/`. Each catalog includes the homepage, demos, support, privacy, terms and error text. Keep inline markup, links and placeholder keys consistent. Run `python build-pages.py` and commit the generated pages, sitemap and Netlify redirects in `dist/` alongside the source changes. Netlify publishes this directory directly.
+Edit the shared HTML in `templates/` and the matching JSON catalogs in `locales/`. Full catalogs include the homepage, demos, support, privacy, terms and error text. Arabic in `locales/ar.json` covers only the homepage, all three demos and the language selector. Keep inline markup, links and placeholder keys consistent. Run `python build-pages.py` and commit the generated pages, sitemap and Netlify redirects in `dist/` alongside the source changes. Netlify publishes this directory directly.
 
 Use `/en/`, `/de/`, `/es/`, `/ja/`, `/fr/`, `/tr/`, `/nl/`, `/pl/`, `/pt/` or `/it/` to share a particular language. Brazilian Portuguese uses the short path `/pt/` and the language tag `pt-BR`. The aliases `/jp/` and `/pt-br/` redirect to `/ja/` and `/pt/`. Support, Privacy and Terms follow each locale prefix. The header uses a native disclosure with a direct link for each language and works without cookies or JavaScript. JavaScript also preserves query parameters and fragments and closes the list on Escape or an outside click.
+
+The Arabic homepage at `/ar/` has a right-to-left layout and links to English support and policies. Only homepage language menus, homepage alternates and root redirects include Arabic. Test country routing with `PREVIEW_COUNTRY=QA` and an English browser. The Arabic font is served locally with its license in `dist/assets/alexandria-OFL.txt`.
 
 Only unprefixed entry points use Netlify language and country detection. A supported non-English browser language wins. Otherwise a matching country selects a language, including for English-language browsers. All other visitors get the original English page. The country lists live in `build-pages.py`. For example, an English browser in Belgium gets Dutch, a French browser in Belgium gets French, and an explicit `/en/` link stays in English. No separate location API or client location permission is needed.
 

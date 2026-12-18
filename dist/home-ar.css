@@ -1,0 +1,72 @@
+/* Arabic is available on the homepage only. The font is served locally. */
+@font-face {
+  font-family: Alexandria;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/alexandria-ar.woff2') format('woff2');
+}
+body { font-family: Alexandria, Manrope, Tahoma, sans-serif; font-weight: 450; }
+.languages { font-family: Manrope, Alexandria, system-ui, sans-serif; }
+.languages .language-list { right: auto; left: 0; }
+.languages a { unicode-bidi: isolate; }
+.languages a:not([lang="ar"]) { direction: ltr; justify-content: flex-end; }
+.brand, .scene-brand, .phone-status, [data-goal-count], .campfire-bottom,
+.footer > small, a[href^="mailto:"], .voice-note strong, .focus-controls strong, .store-button strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: Manrope, Alexandria, sans-serif;
+}
+.campfire-bottom span { unicode-bidi: isolate; }
+.hero h1, .section-intro h2, .product-copy h3, .together-copy h2, .little-extras h3,
+.closing h2, .journal-ui h4 { line-height: 1.4; letter-spacing: normal; }
+.hero-description, .eyebrow, .explore-link, .scene-footnote, .campfire-label,
+.focus-controls p, .phone-heading, .journal-kicker, .voice-label { letter-spacing: normal; }
+.hero h1 { font-size: clamp(42px, 5.3vw, 70px); }
+.hero-description { line-height: 1.95; margin-block: 15px 23px; }
+.hello-hint { font-size: 13px; line-height: 1.35; }
+.hello-hint > span { width: 24px; margin: 1px auto 0 0; line-height: 1; }
+.hello-reply { line-height: 1.65; font-size: 12px; }
+.store-button small { line-height: 1.7; letter-spacing: normal; }
+.store-button { justify-content: center; }
+.release-status, .eyebrow, .scene-footnote, .together-copy > small, .footer p { font-size: 11px; }
+.product-tabs button, .footer nav { font-size: 13px; }
+.product-copy > p:not(.eyebrow), .together-copy > p:not(.eyebrow), .little-extras p { font-size: 14px; line-height: 1.95; }
+.mini-benefit { font-size: 12px; }
+.inline-link span { transform: scaleX(-1); }
+.demo-goal { text-align: start; font-size: 10px; padding-block: 6px; line-height: 1.55; }
+.demo-goal small { font-size: 8.5px; }
+.demo-feedback, .voice-save, .focus-controls p, .journal-kicker, .voice-label { font-size: 9px; }
+.phone-heading > span { font-size: 10px; }
+.journal-ui h4 { font-size: 22px; }
+.journal-mascot > span { border-radius: 12px 12px 0 12px; font-size: 10px; }
+.journal-tags, .camp-note, .campfire-bottom { font-size: 10px; }
+@media (min-width: 701px) {
+  .journal-ui { padding-top: 46px; }
+  .voice-note { padding-block: 10px 13px; }
+  .waveform { margin-block: 8px; }
+  .product-copy { padding-inline: clamp(35px, 5vw, 66px) 20px; }
+  .phone-stage { padding-inline: 0 clamp(16px, 2vw, 30px); }
+}
+@media (max-width: 925px) {
+  .header .nav-download { margin-left: 0; margin-right: auto; }
+}
+@media (max-width: 700px) {
+  .hero h1 { font-size: clamp(32px, 10vw, 56px); }
+  .hero-description { font-size: 14px; }
+  .hello-hint { font-size: 10px; }
+  .little-extras article { text-align: start; }
+  .together-copy h2, .section-intro h2, .closing h2 { font-size: clamp(26px, 7.7vw, 43px); }
+  .product-copy h3 { font-size: clamp(24px, 6.8vw, 34px); }
+  .product-tabs button { font-size: clamp(10px, 2.9vw, 13px); }
+  .product-tabs button[aria-controls="panel-focus"] { flex-grow: 1; }
+  .phone-goals { padding-top: 12px; }
+  .phone-heading { margin-bottom: 7px; }
+  .journal-ui { padding-top: 43px; }
+  .journal-ui h4 { margin-top: 5px; }
+  .voice-note { padding-block: 10px 12px; }
+  .waveform { margin-block: 8px; }
+  .journal-tags { font-size: 9px; margin-top: 10px; }
+  .camp-note { font-size: 9px; }
+  .demo-feedback { margin-top: 7px; }
+  .hello-reply { font-size: 10px; }
+}

@@ -16,6 +16,7 @@ https://www.trypupwell.app/* https://trypupwell.app/:splat 301!
 / /pl/ 302! Language=pl
 / /pt/ 302! Language=pt
 / /it/ 302! Language=it
+/ /ar/ 302! Language=ar
 / /de/ 302! Country=DE,AT,LI,CH
 / /es/ 302! Country=ES,MX,AR,BO,CL,CO,CR,CU,DO,EC,SV,GQ,GT,HN,NI,PA,PY,PE,PR,UY,VE
 / /ja/ 302! Country=JP
@@ -25,6 +26,7 @@ https://www.trypupwell.app/* https://trypupwell.app/:splat 301!
 / /pl/ 302! Country=PL
 / /pt/ 302! Country=BR,PT,AO,MZ,CV,GW,ST,TL
 / /it/ 302! Country=IT,SM,VA
+/ /ar/ 302! Country=QA,SA,AE,BH,OM,KW,EG,JO,LB,IQ,PS,SY,YE,MA,DZ,TN,LY,SD,MR
 /support/ /de/support/ 302! Language=de
 /support/ /es/support/ 302! Language=es
 /support/ /ja/support/ 302! Language=ja

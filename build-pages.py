@@ -12,6 +12,7 @@ ORIGIN = 'https://trypupwell.app'
 LANGUAGES = {'en': 'English', 'de': 'Deutsch', 'es': 'Español', 'ja': '日本語',
              'fr': 'Français', 'tr': 'Türkçe', 'nl': 'Nederlands', 'pl': 'Polski',
              'pt': 'Português (Brasil)', 'it': 'Italiano'}
+HOME_LANGUAGES = {**LANGUAGES, 'ar': 'العربية'}
 # Keep short paths for sharing while identifying the regional copy for screen readers.
 LOCALE_TAGS = {'pt': 'pt-BR'}
 PAGES = {'home': '', 'support': 'support/', 'privacy': 'privacy/', 'terms': 'terms/'}
@@ -25,6 +26,7 @@ COUNTRIES = {
     'pl': 'PL',
     'pt': 'BR,PT,AO,MZ,CV,GW,ST,TL',
     'it': 'IT,SM,VA',
+    'ar': 'QA,SA,AE,BH,OM,KW,EG,JO,LB,IQ,PS,SY,YE,MA,DZ,TN,LY,SD,MR',
 }
 
 
@@ -55,13 +57,13 @@ def validate(code, words, english):
             raise ValueError(f'{code}: missing copy or changed markup at {key}')
 
 
-def switcher(code, path, label):
+def switcher(code, path, label, available):
     items = []
-    for lang, name in LANGUAGES.items():
+    for lang, name in available.items():
         current = ' aria-current="page"' if lang == code else ''
         tag = LOCALE_TAGS.get(lang, lang)
         items.append(f'<a href="/{lang}/{path}" hreflang="{tag}" lang="{tag}"{current}>{name}</a>')
-    return (f'<details class="languages"><summary aria-label="{escape(label)} · {LANGUAGES[code]}">'
+    return (f'<details class="languages"><summary aria-label="{escape(label)} · {available[code]}">'
             '<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" '
             'stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/>'
             '<ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>'
@@ -69,9 +71,9 @@ def switcher(code, path, label):
             + ''.join(items) + '</div></details>')
 
 
-def metadata(code, path):
+def metadata(code, path, available):
     tags = [f'<link rel="canonical" href="{ORIGIN}/{code}/{path}">']
-    for lang in LANGUAGES:
+    for lang in available:
         tag = LOCALE_TAGS.get(lang, lang)
         tags.append(f'<link rel="alternate" hreflang="{tag}" href="{ORIGIN}/{lang}/{path}">')
     tags.append(f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/{path}">')
@@ -80,19 +82,26 @@ def metadata(code, path):
 
 def render(page, code, strings):
     path = PAGES.get(page, '')
+    available = HOME_LANGUAGES if page == 'home' else LANGUAGES
     template = (ROOT / 'templates' / (page + '.html')).read_text(encoding='utf-8')
     def from_catalog(match):
         value = strings[match[2]]
         return '="' + escape(value) + '"' if match[1] else value
     html = re.sub(r'(=")?\{\{(\w+)\}\}(?(1)")', from_catalog, template)
-    html = html.replace('<html lang="en">', f'<html lang="{LOCALE_TAGS.get(code, code)}">')
-    # All internal links (including links within policy text) keep the chosen language.
-    html = re.sub(r'href="/((?:(?:support|privacy|terms)/)?)(?=["#])',
-                  rf'href="/{code}/\1', html)
-    html = re.sub(r'<link rel="canonical"[^>]*>', metadata(code, path), html)
-    html = html.replace('</header>', switcher(code, path, strings['choose_language']) + '</header>')
+    direction = ' dir="rtl"' if code == 'ar' else ''
+    html = html.replace('<html lang="en">', f'<html lang="{LOCALE_TAGS.get(code, code)}"{direction}>')
+    # Homepage-only languages link directly to the existing English help and policy pages.
+    def localized_link(match):
+        lang = code if not match[1] or code in LANGUAGES else 'en'
+        return f'href="/{lang}/{match[1]}'
+    html = re.sub(r'href="/((?:(?:support|privacy|terms)/)?)(?=["#])', localized_link, html)
+    html = re.sub(r'<link rel="canonical"[^>]*>', metadata(code, path, available), html)
+    html = html.replace('</header>', switcher(code, path, strings['choose_language'], available) + '</header>')
     html = html.replace('</head>', '<link rel="stylesheet" href="/languages.css?v=2">'
                         '<script defer src="/languages.js?v=2"></script></head>')
+    if code == 'ar':
+        html = html.replace('</head>', '<link rel="preload" href="/assets/alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>'
+                            '<link rel="stylesheet" href="/home-ar.css"></head>')
     if page == 'error':
         html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
     if page == 'support' and code in ('es','fr','ja'):
@@ -127,10 +136,12 @@ def redirects():
              '# Non-English language matches precede country rules. Explicit URLs always win.']
     for path in PAGES.values():
         source = '/' + path
-        for lang in COUNTRIES:
+        available = LANGUAGES if path else HOME_LANGUAGES
+        localized = [lang for lang in COUNTRIES if lang in available]
+        for lang in localized:
             rules.append(f'{source} /{lang}/{path} 302! Language={lang}')
-        for lang, countries in COUNTRIES.items():
-            rules.append(f'{source} /{lang}/{path} 302! Country={countries}')
+        for lang in localized:
+            rules.append(f'{source} /{lang}/{path} 302! Country={COUNTRIES[lang]}')
     rules += ['', '# Existing files take priority over these localized error pages.']
     for lang in LANGUAGES:
         rules.append(f'/{lang}/* /{lang}/404.html 404')
@@ -138,18 +149,24 @@ def redirects():
 
 
 def main():
-    translations = {code: messages(code) for code in LANGUAGES}
+    translations = {code: messages(code) for code in HOME_LANGUAGES}
+    home_template = (ROOT / 'templates/home.html').read_text(encoding='utf-8')
+    home_keys = set(re.findall(r'\{\{(\w+)\}\}', home_template)) | {'choose_language'}
+    home_english = {key: translations['en'][key] for key in home_keys}
     for code, strings in translations.items():
-        validate(code, strings, translations['en'])
+        validate(code, strings, translations['en'] if code in LANGUAGES else home_english)
     urls = []
     for code, strings in translations.items():
-        for page, path in PAGES.items():
+        pages = PAGES if code in LANGUAGES else {'home': ''}
+        for page, path in pages.items():
             doc = render(page, code, strings)
             save(OUT / code / path / 'index.html', doc)
             urls.append(f'  <url><loc>{ORIGIN}/{code}/{path}</loc></url>')
             if code == 'en':
                 # Keep English at the original URLs as a static fallback.
                 save(OUT / path / 'index.html', doc)
+        if code not in LANGUAGES:
+            continue
         error = render('error', code, strings)
         save(OUT / code / '404.html', error)
         if code == 'en':

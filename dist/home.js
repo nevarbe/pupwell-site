@@ -49,8 +49,9 @@ tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => selectTab(tab));
   tab.addEventListener('keydown', event => {
     let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-    if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+    const step = document.dir === 'rtl' ? -1 : 1;
+    if (event.key === 'ArrowRight') next = (index + step + tabs.length) % tabs.length;
+    if (event.key === 'ArrowLeft') next = (index - step + tabs.length) % tabs.length;
     if (event.key === 'Home') next = 0;
     if (event.key === 'End') next = tabs.length - 1;
     if (next !== undefined) { event.preventDefault(); selectTab(tabs[next], true); }
