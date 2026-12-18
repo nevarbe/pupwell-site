@@ -41,35 +41,46 @@ def art(slug):
     images=''.join(f'<img class="layer-{i}" src="/assets/{file}" alt="" draggable="false">' for i,file in enumerate(LAYERS[slug]))
     return f'<div class="scene scene-{COVERS[slug][0]}" aria-hidden="true">{images}</div>'
 
-def showcase(pages):
+def showcase(pages,lang='en'):
+    from .editions import LABELS, scene
+    from .render import TYPES
+    de=lang=='de'
+    kinds={p['kind'] for p in pages.values()}
+    labels = {'all':'Alle' if de else 'All',**LABELS.get(lang,TYPES)}
     filters = ''.join(f'<a href="#{key}" data-kind-filter="{key}">{icon(key)}{name}</a>'
-                      for key,name in [('all','All'),('guides','Guides'),('compare','Comparisons')])
+                      for key,name in labels.items() if key=='all' or key in kinds)
     featured=[]
     for a in pages.values():
         slug,kind = a['slug'],a['kind']
-        name,topic,action = COVERS[slug]
+        if 'scene' in a:
+            topic,action,image = a['topic'],a['action'],scene(a)
+        else:
+            _,topic,action = COVERS[slug]
+            image = art(slug)
         data=e(' '.join([a['keyword'],a['description'],a['topic'],action]))
         featured.append(f'''<a href="{a["path"]}" class="feature story-card" data-kind="{kind}" data-find="{data}">
-        {art(slug)}<div class="story-copy"><span class="tag">{icon(kind)} {topic}</span>
-        <h2>{e(a['title'])}</h2><span class="link-action">{action} {ARROW}</span></div></a>''')
+        {image}<div class="story-copy"><span class="tag">{icon(kind)} {e(topic)}</span>
+        <h2>{e(a['title'])}</h2><span class="link-action">{e(action)} {ARROW}</span></div></a>''')
+    anchors=''.join(f'<span id="{k}" class="sr-only">{labels[k]}</span>' for k in labels if k in kinds and k!='guides')
+    description = 'Finde eine Morgenroutine, probiere eine Schreibidee aus oder plane deine Woche.' if de else 'A quiet place to pick a first step, from getting in the shower to opening a textbook.'
     return f'''<section class="banner">
     <div class="land" aria-hidden="true"><img src="/assets/mascot-notes-poster.png" alt="" fetchpriority="high" width="540" height="540"></div>
-    <div class="hero-copy"><span class="eyebrow"><span class="dot"></span> Pupwell resources</span>
-    <h1>Little wins library<span>.</span></h1><p>A quiet place to pick a first step, from getting in the shower to opening a textbook.</p>
-    <div role="search" class="finder">{icon('search')}<input type="search" id="query" placeholder="Search the library…" aria-label="Search all resources" autocomplete="off"><button id="clear-search" aria-label="Clear search" hidden>×</button></div>
+    <div class="hero-copy"><span class="eyebrow"><span class="dot"></span> {'Pupwell Bibliothek' if de else 'Pupwell resources'}</span>
+    <h1>{'Kleine Erfolge' if de else 'Little wins library'}<span>.</span></h1><p>{description}</p>
+    <div role="search" class="finder">{icon('search')}<input type="search" id="query" placeholder="{'Bibliothek durchsuchen…' if de else 'Search the library…'}" aria-label="{'Bibliothek durchsuchen' if de else 'Search all resources'}" autocomplete="off"><button id="clear-search" aria-label="{'Suche löschen' if de else 'Clear search'}" hidden>×</button></div>
     <noscript><style>.finder,.bar{{display:none}}</style></noscript></div></section>
-    <div id="all" class="bar"><nav class="filters" aria-label="Filter by format">{filters}</nav><span id="matches" role="status">{len(pages)} resources</span></div>
-    <section class="group shelf" id="guides"><h2 class="sr-only" id="compare">Guides and comparisons</h2>{''.join(featured)}</section>
-    <div id="empty" hidden><h2>Let’s try a different word.</h2><p>Try “shower”, “friend” or “study”.</p><button class="primary" id="clear">Show all resources</button></div>
-    <a class="backtop" href="#main">Back to the top ↑</a>'''
+    <div id="all" class="bar"><nav class="filters" aria-label="{'Nach Format filtern' if de else 'Filter by format'}">{filters}</nav><span id="matches" role="status">{len(pages)} {'Beiträge' if de else 'resources'}</span></div>
+    <section class="group shelf" id="guides"><h2 class="sr-only">{'Alle Beiträge' if de else 'All resources'}</h2>{anchors}{''.join(featured)}</section>
+    <div id="empty" hidden><h2>{'Versuch ein anderes Wort.' if de else 'Let’s try a different word.'}</h2><p>{'Zum Beispiel „Morgen“ oder „Woche“.' if de else 'Try “shower”, “friend” or “study”.'}</p><button class="primary" id="clear">{'Alle Beiträge zeigen' if de else 'Show all resources'}</button></div>
+    <a class="backtop" href="#main">{'Nach oben' if de else 'Back to the top'} ↑</a>'''
 
 def switches(names, label, kind):
     buttons = ''.join(f'<button type="button" aria-pressed="{str(i==0).lower()}" data-option="{i}">{e(n)}</button>' for i,n in enumerate(names))
     return f'<div class="tabs {kind}" role="group" aria-label="{e(label)}" hidden>{buttons}</div>'
 
-def choices(plans,label):
+def choices(plans,label,lang='en'):
     tabs=switches([option[0] for option in plans],label,'plan-tabs')
-    board=checklist(dict(steps=plans[0][2]),plans[0][1],options=tabs)
+    board=checklist(dict(steps=plans[0][2]),plans[0][1],options=tabs,lang=lang)
     alternatives=''
     for name,title,steps in plans[1:]:
         items=''.join(f'<li><label><input type="checkbox"><span>{e(s)}</span></label></li>' for s in steps)
@@ -175,8 +186,15 @@ def middle(p,idx):
 
 def prose(p):
     blocks = []
+    de=p.get('lang')=='de'
+    prompts=[q for _,group in p.get('prompts',[]) for q in group]
+    def paragraph(part):
+        question = next((q for q in prompts if part.startswith(q)),None)
+        if question:
+            return f'<p class="prompt-example"><strong>{e(question)}</strong>{e(part[len(question):])}</p>'
+        return f'<p>{e(part)}</p>'
     for i,s in enumerate(p['sections']):
-        paragraphs=''.join(f'<p>{e(part.strip())}</p>' for part in s['body'].split('\n\n') if part.strip())
+        paragraphs=''.join(paragraph(part.strip()) for part in s['body'].split('\n\n') if part.strip())
         blocks.append(f'<section id="part-{i+1}"><h2>{e(s["heading"])}</h2>{paragraphs}{middle(p,i)}</section>')
         if i==len(p['sections'])//2:
             blocks.append(f'<aside class="tip"><img loading="lazy" src="/assets/mascot-tail-poster.png" width="95" height="95" alt=""><p>{e(p["tip"])}</p></aside>')
@@ -184,10 +202,10 @@ def prose(p):
         blocks.append(checklist(p,'Before you call'))
     qs = [dict(question=p['question'],answer=p['answer'])]+p['faqs']
     questions = ''.join(f'<details><summary>{e(item["question"])}</summary><p>{e(item["answer"])}</p></details>' for item in qs)
-    blocks.append(f'<section class="qa"><h2>Common questions</h2>{questions}</section>')
+    blocks.append(f'<section class="qa"><h2>{"Häufige Fragen" if de else "Common questions"}</h2>{questions}</section>')
     if p['sources']:
         citations=''.join(f'<a href="{e(s["url"])}">{e(s["label"])} ↗</a>' for s in p["sources"])
-        blocks.append(f'<section class="sources" id="sources"><h2>Sources</h2>{citations}</section>')
+        blocks.append(f'<section class="sources" id="sources"><h2>{"Quellen" if de else "Sources"}</h2>{citations}</section>')
     return ''.join(blocks)
 
 def story(p,pages,links):

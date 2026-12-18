@@ -29,19 +29,21 @@ try {
   const hub='/en/resources/';
   await p.goto(base+hub);
   const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
-  const pages = (await readdir(new URL('../seo/content/',import.meta.url))).filter(x=>x.endsWith('.json'));
-  assert.equal(paths.length,pages.length);
+  const old = (await readdir(new URL('../seo/content/',import.meta.url))).filter(x=>x.endsWith('.json'));
+  const editions = (await readdir(new URL('../seo/features/',import.meta.url),{withFileTypes:true})).filter(f=>f.isDirectory());
+  assert.equal(paths.length,old.length+editions.length);
   assert.equal(new Set(paths).size,paths.length);
   const map = await (await fetch(base+'/sitemap.xml')).text();
   for(const path of [hub,...paths]) assert.ok(map.includes('<loc>https://trypupwell.app'+path+'</loc>'));
-  for(const [tab,num] of [['compare',paths.filter(x=>x.includes('/compare/')).length],['guides',paths.filter(x=>x.includes('/guides/')).length],['all',paths.length]]){
+  for(const [tab,num] of [['compare',paths.filter(x=>x.includes('/compare/')).length],['guides',paths.filter(x=>x.includes('/guides/')).length],['checklists',paths.filter(x=>x.includes('/checklists/')).length],['all',paths.length]]){
     await p.click('[data-kind-filter="'+tab+'"]');
     assert.equal(await p.locator('a.story-card:visible').count(),num);
   }
   await p.fill('#query','finch');assert.equal(await p.locator('.story-card:visible').count(),1);
   await p.fill('#query','moonbeams');await p.click('#clear');assert.equal(await p.locator('.story-card:visible').count(),paths.length);
   const shot=async name=>{if(process.env.SAVE_PREVIEWS)await p.screenshot({path:'proof/pilot-'+name+'.png'})};
-  for (const [i,path] of [hub,...paths].entries()){
+  for (const path of [hub,...paths]){
+    const i=[hub,'/en/guides/adhd-shower-routine/','/en/compare/finch-alternative/','/en/guides/start-a-task-when-overwhelmed/','/en/guides/body-doubling-with-a-friend/','/en/guides/how-long-to-set-a-study-timer/'].indexOf(path);
     const name=path.split('/').at(-2);
     const response=await p.goto(base+path);
     assert.equal(response.status(),200);
@@ -69,7 +71,7 @@ try {
       assert.ok(await p.locator('details[open] p').isVisible());
       await p.locator('.qa summary').first().click();
       await p.emulateMedia({media:'print'});
-      assert.ok(await p.locator('.board').isVisible());
+      assert.ok(await p.locator('.board:visible,.all-prompts:visible,.week:visible').first().isVisible());
       await p.emulateMedia({media:'screen'});
     }
     for (const width of [320,375,390,480,660,768,820,970,1024,1280]){
@@ -157,7 +159,7 @@ try {
   assert.deepEqual(errors,[]);
   assert.equal((await fetch(base+'/en/tools/water-tracker/')).status,404);
   const nojs=await browser.newPage({javaScriptEnabled:false});
-  await nojs.goto(base+paths[0]);
+  await nojs.goto(base+'/en/guides/adhd-shower-routine/');
   assert.equal(await nojs.locator('.steps li').count(),12);
   assert.equal(await nojs.locator('.story-layout .prose section').count()>=6,true);
   console.log(paths.length,'stories + hub pass at 10 widths. Filters, verification, sitemap, metadata, cards, jump links, print, laundry times, study setups, restart plan, lists, image dialog, invitation (mock clipboard), countdown, no-JS shower, no external loads and draft exclusion OK.');

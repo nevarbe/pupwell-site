@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="twilight" x2="1" y2=".3">
+      <stop stop-color="#f6d1c6"/><stop offset=".48" stop-color="#e8cdea"/><stop offset="1" stop-color="#b9b5e5"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#404273"/><stop offset="1" stop-color="#8f89c5"/>
+    </linearGradient>
+    <linearGradient id="birch" x2="0" y2="1">
+      <stop stop-color="#e8a36f"/><stop offset="1" stop-color="#ffdb9b"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff9c0"/><stop offset=".5" stop-color="#ffec9c" stop-opacity=".65"/><stop offset="1" stop-color="#ffeba1" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#fff6c2"/>
+    <g id="coil" stroke="#3e3541">
+      <circle cy="6" r="4.6" fill="#efcc95" stroke-width="2.4"/>
+      <rect x="-3" y="-7" width="6" height="16" rx="3" fill="#fff3b0" stroke-width="2.5"/>
+    </g>
+  </defs>
+  <path d="M0 0H600V240H0Z" fill="url(#twilight)"/>
+  <path d="M18 0V227M65 0V227M112 0V227M159 0V227M206 0V227M253 0V227M300 0V227M347 0V227M394 0V227M441 0V227M488 0V227M535 0V227M582 0V227" stroke="#fff" opacity=".19" stroke-width="12"/>
+  <rect y="222" width="600" height="138" fill="url(#birch)"/>
+  <path d="M0 222H600" stroke="#63473c" stroke-width="4"/>
+  <path d="M0 227H600" stroke="#b86b48" stroke-width="6" opacity=".51"/>
+  <path d="M0 266H600M0 333H600M180 222L162 266M495 333L516 360" stroke="#b7744d" stroke-width="2.5" opacity=".44"/>
+  <path d="M147 234H194M203 234H210M11 319H45M22 346H80M123 347H151M398 248H421M428 248H435M326 345H392M544 347H589" stroke="#ad6941" stroke-width="2.5" opacity=".5"/>
+
+  <!-- A last sliver of moonlight over the rooftops -->
+  <g transform="translate(422 29)">
+    <rect x="6" y="7" width="145" height="150" rx="19" fill="#806894" opacity=".32"/>
+    <rect width="145" height="150" rx="16" fill="#fff3d8" stroke="#3b3641" stroke-width="4"/>
+    <rect x="11" y="11" width="123" height="128" rx="9" fill="url(#sky)" stroke="#393652" stroke-width="3.5"/>
+    <circle cx="98" cy="43" r="33" fill="#fff6ba" opacity=".1"/>
+    <path d="M96 20A23 23 0 1 0 120 52Q85 60 96 20Z" fill="#fff4aa" stroke="#ffeab6" stroke-width="2"/>
+    <use xlink:href="#star" x="48" y="30"/>
+    <use xlink:href="#star" transform="translate(26 62) scale(.65)"/>
+    <use xlink:href="#star" transform="translate(92 86) scale(.78)"/>
+    <g fill="#fff6dc">
+      <circle cx="26" cy="38" r="2.1"/><circle cx="42" cy="51" r="1.8"/><circle cx="61" cy="59" r="2.1"/>
+      <circle cx="74" cy="22" r="2"/><circle cx="115" cy="31" r="2.2"/><circle cx="69" cy="72" r="1.7"/>
+      <circle cx="46" cy="74" r="2.1"/><circle cx="28" cy="83" r="1.9"/><circle cx="114" cy="76" r="1.8"/>
+    </g>
+    <path d="M13 108L34 91L56 110L78 99L92 109L112 91L132 102V131Q132 137 126 137H19Q13 137 13 130Z" fill="#55537f"/>
+    <path d="M13 120L32 112L48 121L72 105L99 122V111H132V129Q132 137 125 137H20Q13 137 13 129Z" fill="#393857"/>
+    <path d="M26 124V128M38 124V128M65 119V124M77 119V124M109 121V126M120 121V126" stroke="#ffd787" stroke-width="5"/>
+    <rect x="-9" y="141" width="163" height="15" rx="6" fill="#ffdb9e" stroke="#413b3d" stroke-width="4"/>
+    <path d="M4 147H42M50 147H58" stroke="#fff4c2" stroke-width="3"/>
+  </g>
+
+  <circle cx="138" cy="161" r="152" fill="url(#glow)"/>
+  <path d="M103 112L55 252Q126 317 310 251L165 101Z" fill="#fffab8" opacity=".42"/>
+  <ellipse cx="177" cy="254" rx="135" ry="38" fill="#ffef9d" opacity=".34"/>
+  <ellipse cx="175" cy="252" rx="92" ry="28" fill="#fff4ba" opacity=".42"/>
+  <ellipse cx="297" cy="313" rx="91" ry="14" fill="#9e6053" opacity=".26"/>
+
+  <!-- The mint reading lamp -->
+  <ellipse cx="86" cy="265" rx="67" ry="10" fill="#9e6244" opacity=".36"/>
+  <g stroke="#303d3f" stroke-width="4.5">
+    <path d="M73 246L40 139L114 70" stroke-width="17"/>
+    <path d="M73 246L40 139L114 70" stroke="#81baa5" stroke-width="9"/>
+    <path d="M49 170L73 163L65 116" stroke-width="3.5"/>
+    <path d="M34 251Q37 232 77 232Q119 232 123 251V259H34Z" fill="#99e1bf"/>
+    <rect x="27" y="251" width="103" height="14" rx="7" fill="#77baa5"/>
+    <path d="M44 245Q52 239 65 239" stroke="#dcffe1" stroke-width="4"/>
+    <circle cx="40" cy="139" r="15" fill="#a9dfbd"/>
+    <circle cx="40" cy="139" r="5" fill="#ffe299" stroke-width="3"/>
+    <g transform="translate(132 94) rotate(-24)">
+      <path d="M-15-29V-42Q-15-52-4-52H4Q15-52 15-42V-29" fill="#68ac93"/>
+      <path d="M-49 24C-34 2-42-35 0-35S35 3 49 24Z" fill="#91dcbf"/>
+      <path d="M-28-1Q-26-19-13-23M-30 8L-31 11" stroke="#d9ffe4" stroke-width="5"/>
+      <ellipse cy="24" rx="50" ry="11" fill="#ffda83"/>
+      <path d="M-19 24Q0 19 19 24C20 52-20 52-19 24Z" fill="#fffbc3" stroke-width="3.5"/>
+      <path d="M-34 49L-42 58M0 57V69M34 49L42 58" stroke="#fffbdb" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- A folded keepsake and the corner of a postcard -->
+  <g transform="translate(48 289) rotate(-10)" stroke="#453940" stroke-width="3.5">
+    <rect x="63" y="1" width="75" height="48" rx="5" fill="#bf8856" opacity=".38" stroke="none"/>
+    <rect x="59" y="-4" width="75" height="48" rx="5" fill="#efb3ce"/>
+    <path d="M62-2L93 22Q97 25 102 21L131-2M106 19L131 41M86 18L62 40" stroke-width="2.7"/>
+    <path d="M97 29Q82 19 89 14Q94 11 97 16Q102 10 106 15Q110 20 97 29Z" fill="#fc8979" stroke-width="2.5"/>
+    <g transform="rotate(17 30 22)">
+      <rect x="-2" y="-5" width="71" height="52" rx="5" fill="#fffae4"/>
+      <rect x="5" y="2" width="57" height="34" rx="2" fill="#aadce8" stroke-width="2.5"/>
+      <circle cx="43" cy="13" r="6" fill="#ffe17f" stroke="none"/>
+      <path d="M6 26Q26 13 41 32Q49 20 61 20V35H6Z" fill="#82c681" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- An unfinished notebook entry -->
+  <ellipse cx="490" cy="310" rx="93" ry="13" fill="#a06548" opacity=".36"/>
+  <g transform="translate(434 204) rotate(8 58 54)" stroke="#3e3541" stroke-width="4">
+    <rect x="2" y="9" width="121" height="106" rx="10" fill="#b8a1de"/>
+    <rect x="-3" y="5" width="122" height="103" rx="9" fill="#ecdcae" stroke-width="3.3"/>
+    <rect x="-5" y="0" width="122" height="102" rx="8" fill="#fffae3" stroke-width="3.5"/>
+    <use xlink:href="#coil" x="11"/><use xlink:href="#coil" x="29"/><use xlink:href="#coil" x="47"/>
+    <use xlink:href="#coil" x="65"/><use xlink:href="#coil" x="83"/><use xlink:href="#coil" x="101"/>
+    <path d="M10 28H101M10 42H101M10 56H101M10 70H101M10 84H101" stroke="#aec6d8" stroke-width="2.3"/>
+    <path d="M11 24Q15 16 20 22T30 22L36 24M45 23Q53 18 61 23L69 22M12 38Q18 31 22 38L32 36L40 37" stroke="#766581" stroke-width="3"/>
+    <path d="M19 76Q5 79 10 87Q14 92 25 90Q42 94 41 84Q41 79 33 76Q25 60 19 76Z" fill="#f5a994" stroke-width="2.8"/>
+    <g fill="#f5a994" stroke-width="2.3">
+      <ellipse cx="10" cy="67" rx="4" ry="5"/><ellipse cx="20" cy="61" rx="4" ry="5"/>
+      <ellipse cx="32" cy="61" rx="4" ry="5"/><ellipse cx="42" cy="67" rx="4" ry="5"/>
+    </g>
+    <g transform="translate(61 86) rotate(-44) scale(.91)">
+      <path d="M0 0L20-8H108Q117-8 117 0T108 8H20Z" fill="#ffda61"/>
+      <path d="M0 0L20-8Q15 0 20 8Z" fill="#ffe7bb" stroke-width="2.5"/>
+      <path d="M0 0L7-3V3Z" fill="#3e3541" stroke-width="2.5"/>
+      <path d="M98-8H108Q117-8 117 0T108 8H98Z" fill="#ff978c" stroke-width="3.5"/>
+      <path d="M91-8V8" stroke-width="3"/>
+      <path d="M26-2H84" stroke="#fff4ad" stroke-width="3"/>
+    </g>
+  </g>
+  <use xlink:href="#star" transform="translate(39 47) scale(1.25)"/>
+  <use xlink:href="#star" x="206" y="73"/>
+  <use xlink:href="#star" transform="translate(385 38) scale(.75)"/>
+  <use xlink:href="#star" transform="translate(155 203) scale(.9)"/>
+  <use xlink:href="#star" transform="translate(578 207) scale(.8)"/>
+</svg>

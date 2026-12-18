@@ -11,10 +11,13 @@ const base = 'http://127.0.0.1:'+server.address().port;
 try{
   const page = await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1,reducedMotion:'reduce'});
   await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
-  await page.goto(base+'/en/resources/');
+  const rendered = new Set();
+  let expected = 0;
+  for (const hub of ['/en/resources/','/de/ressourcen/']) {
+  await page.goto(base+hub);
   await page.addStyleTag({content:'.share{position:absolute;top:0;left:0;width:1200px;height:630px;overflow:hidden;background:var(--canvas);display:grid;grid-template-columns:495px 570px;gap:35px;align-items:center;padding:50px}.share .brand{font-size:38px;gap:12px;margin-bottom:55px}.share .brand img{width:53px;height:53px}.share .scene{border-radius:32px}.share h2{font-size:49px;line-height:1.12;letter-spacing:-.052em;text-wrap:balance;margin:16px 0 0}.share .tag{font-size:17px}.share .tag .ico{width:23px}.share .link-action{font-size:21px;line-height:1.3;margin-top:32px;display:flex;align-items:center;gap:15px;color:var(--green);font-weight:700}.share .link-action .arrow{width:25px}'});
   const cards=page.locator('.story-card');
-  const rendered = new Set();
+  expected += await cards.count();
   for (const card of await cards.all()){
     const key = (await card.getAttribute('href')).split('/').filter(Boolean).pop();
     if(selected.size && !selected.has(key)) continue;
@@ -30,6 +33,13 @@ try{
     await page.evaluate(()=>document.fonts.ready);
     await page.evaluate(()=>Promise.all(Array.from(document.querySelectorAll('.share img'),im=>im.decode())));
     const hero=page.locator('.share');
+    await hero.evaluate(el=>{
+      const heading=el.querySelector('h2');
+      for(let px=49;px>=36;px--){
+        heading.style.fontSize=px+'px';
+        if(el.firstElementChild.offsetHeight<540 && heading.scrollWidth<=heading.clientWidth) break;
+      }
+    });
     const {width,height}=await hero.boundingBox();
     assert.deepEqual([width,height],[1200,630]);
     assert.ok(await hero.evaluate(el=>el.firstElementChild.offsetHeight<555));
@@ -37,7 +47,8 @@ try{
     rendered.add(slug);
     await hero.evaluate(el=>el.remove());
   }
-  assert.equal(rendered.size, selected.size || await cards.count());
+  }
+  assert.equal(rendered.size, selected.size || expected);
   console.log('Rendered',rendered.size,'local 1200 x 630 share previews.');
 }finally{
   await browser.close(); server.close();

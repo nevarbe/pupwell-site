@@ -52,18 +52,21 @@ def crumbs(p):
     return f'<nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="{HUB}">Resources</a> / <a href="{HUB}#{p["kind"]}">{TYPES[p["kind"]]}</a></nav>'
 
 def seo_head(origin, p, articles):
+    from .editions import HUBS
     slug, kind, url = p['slug'], p['kind'], origin+p['path']
-    title = TITLES.get(slug,p['title'])+' | Pupwell'
+    lang=p.get('lang','en')
+    title = TITLES.get(slug,p.get('metaTitle',p['title']))+' | Pupwell'
     desc = p['description']
-    image = origin+('/assets/card-'+slug+'.png' if slug in PUBLISHED else '/assets/app-icon.png')
-    image_alt = p['title'] if slug in PUBLISHED else 'Pupwell puppy'
-    card = 'summary_large_image' if slug in PUBLISHED else 'summary'
-    size_tags = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if slug in PUBLISHED else ''
-    items = [('Home','/en/'),('Resources',HUB)]
+    is_story = slug in PUBLISHED or 'scene' in p
+    image = origin+('/assets/card-'+slug+'.png' if is_story else '/assets/app-icon.png')
+    image_alt = p['title'] if is_story else ('Pupwell-Welpe' if lang=='de' else 'Pupwell puppy')
+    card = 'summary_large_image' if is_story else 'summary'
+    size_tags = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if is_story else ''
+    items = [('Startseite','/de/'),('Bibliothek',HUBS[lang])] if lang=='de' else [('Home','/en/'),('Resources',HUB)]
     if kind != 'hub':
         items += [(p['title'],p['path'])]
-    org = {'@type':'Organization', 'name':'Pupwell', 'url':origin+'/en/', 'logo':origin+'/assets/app-icon.png'}
-    node = {'@type':'WebPage', 'name':p['title'], 'url':url, 'description':desc, 'inLanguage':'en', 'publisher':org}
+    org = {'@type':'Organization', 'name':'Pupwell', 'url':origin+'/'+lang+'/', 'logo':origin+'/assets/app-icon.png'}
+    node = {'@type':'WebPage', 'name':p['title'], 'url':url, 'description':desc, 'inLanguage':lang, 'publisher':org}
     if kind == 'hub':
         node.update({'@type':'CollectionPage','mainEntity':{'@type':'ItemList','numberOfItems':len(articles),
             'itemListElement':[{'@type':'ListItem','position':i,'name':a['title'],'url':origin+a['path']} for i,a in enumerate(articles.values(),1)]}})
@@ -76,18 +79,26 @@ def seo_head(origin, p, articles):
                      'mainEntityOfPage':url, 'isAccessibleForFree': True})
         if p.get('sources'):
             node['citation']=[s['url'] for s in p['sources']]
-        if slug in PUBLISHED:
+        if is_story:
             node['image'] = image
+        if p.get('date'):
+            node['datePublished'] = p['date']
     schema={'@context':'https://schema.org','@graph':[node,
         {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':label,'item':origin+path} for i,(label,path) in enumerate(items,1)]}]}
     data = json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     extra = '<script src="/tool-widgets.js" defer></script>' if kind == 'tools' or slug == PUBLISHED[4] else ''
-    if slug in PUBLISHED or kind == 'hub':
+    if is_story or kind == 'hub':
         extra += '<link rel="stylesheet" href="/stories.css">'
-    if slug in PUBLISHED:
+    if is_story:
         extra += '<script defer src="/stories.js"></script>'
+    if 'alternates' in p:
+        alternatives = {**p['alternates'],'x-default':p['alternates']['en']}
+        extra += ''.join(f'<link rel="alternate" hreflang="{code}" href="{origin}{path}">' for code,path in alternatives.items())
+        extra += '<link rel="stylesheet" href="/editions.css">'
+        if is_story:
+            extra += '<script defer src="/editions.js"></script>'
     return f'''<!doctype html>
-<html lang="en"><head>
+<html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}"><meta name="robots" content="index,follow,max-image-preview:large">
@@ -103,18 +114,32 @@ def seo_head(origin, p, articles):
 <script type="application/ld+json">{data}</script></head>'''
 
 def frame(origin, p, allpages, apple, main):
+    from .editions import HUBS, LABELS
     app = apple_link(p['slug'])
+    lang=p.get('lang','en')
+    de=lang=='de'
+    hub=HUBS[lang]
+    brand = BRAND.replace('/en/',f'/{lang}/').replace('Pupwell home','Pupwell Startseite') if de else BRAND
     kinds = {a['kind'] for a in allpages.values()}
-    nav = ''.join(f'<a href="{HUB}#{k}">{v}</a>' for k,v in TYPES.items() if k in kinds)
+    nav = ''.join(f'<a href="{hub}#{k}">{v}</a>' for k,v in LABELS.get(lang,TYPES).items() if k in kinds)
+    download = 'App laden' if de else 'Get the app'
+    h2 = 'Nimm deinen Welpen mit.' if de else 'Take a puppy along.'
+    pitch = 'Finde mit Pupwell kleine Routinen für deinen Alltag auf dem iPhone. Starte kostenlos. Plus ist optional.' if de else 'Build little routines with Pupwell on iPhone. Start for free, with optional Plus features.'
+    library,privacy,terms=('Bibliothek','Datenschutz','Nutzungsbedingungen') if de else ('Resources','Privacy','Terms')
+    switch=''
+    if 'alternates' in p:
+        target='en' if de else 'de'
+        name='English' if de else 'Deutsch'
+        switch=f'<a class="edition-switch" lang="{target}" hreflang="{target}" href="{p["alternates"][target]}" aria-label="{name}"><span>{name}</span><b>{target.upper()}</b></a>'
     return f'''{seo_head(origin, p, allpages)}
-<body class="{p['kind']}" data-page="{p['slug']}"><a href="#main" class="skip">Skip to content</a>
-<header class="wrap topbar">{BRAND}<nav aria-label="Browse resources">{nav}</nav>
-<a class="primary download" href="{app}" data-store="header"><svg viewBox="0 0 24 28" aria-hidden="true">{apple}</svg>Get the app</a></header>
+<body class="{p['kind']}" data-page="{p['slug']}"><a href="#main" class="skip">{'Zum Inhalt' if de else 'Skip to content'}</a>
+<header class="wrap topbar">{brand}<nav aria-label="{'Bibliothek' if de else 'Browse resources'}">{nav}</nav>{switch}
+<a class="primary download" href="{app}" data-store="header"><svg viewBox="0 0 24 28" aria-hidden="true">{apple}</svg>{download}</a></header>
 <main id="main" class="wrap">{main}</main>
-<aside class="wrap promo" aria-label="Pupwell for iPhone"><img loading="lazy" src="/assets/pupwell-hero-poster.webp" width="140" height="140" alt="">
-<div><h2>Take a puppy along.</h2><p>Build little routines with Pupwell on iPhone. Start for free, with optional Plus features.</p></div>
-<a class="primary" data-store="footer" href="{app}">Get Pupwell {ARROW}</a></aside>
-<footer class="wrap bottom">{BRAND}<nav aria-label="More links"><a href="{HUB}">Resources</a><a href="/en/support/">Support</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a></nav><small>© 2026 Pupwell</small></footer></body></html>'''
+<aside class="wrap promo" aria-label="{'Pupwell fürs iPhone' if de else 'Pupwell for iPhone'}"><img loading="lazy" src="/assets/pupwell-hero-poster.webp" width="140" height="140" alt="">
+<div><h2>{h2}</h2><p>{pitch}</p></div>
+<a class="primary" data-store="footer" href="{app}">{'Pupwell laden' if de else 'Get Pupwell'} {ARROW}</a></aside>
+<footer class="wrap bottom">{brand}<nav aria-label="{'Weitere Links' if de else 'More links'}"><a href="{hub}">{library}</a><a href="/{lang}/support/">Support</a><a href="/{lang}/privacy/">{privacy}</a><a href="/{lang}/terms/">{terms}</a></nav><small>© 2026 Pupwell</small></footer></body></html>'''
 
 def entry(a):
     t,slug = a['kind'],a['slug']
@@ -124,14 +149,15 @@ def entry(a):
     return f'''<a class="entry {t}" href="{a["path"]}" {data}><span class="tile">{icon(t)}</span>
     <span class="info"><span class="meta">{label} <i>·</i> {e(meta)}</span><span class="name">{e(a['title'])}</span></span>{ARROW}</a>'''
 
-def checklist(p, heading, edit=False, options=''):
+def checklist(p, heading, edit=False, options='', lang='en'):
+    de=lang=='de'
     rows = ''.join(f'<li><label><input type="checkbox"><span>{e(text)}</span></label></li>' for text in p['steps'])
     desc = '<p class="fine">Tap a step to edit it. Print a copy to keep your changes.</p>' if edit else ''
     return f'''<section class="board widget" data-editor="{'yes' if edit else 'no'}">
     {options}<div class="row heading"><h2 id="board-title">{e(heading)}</h2><span class="score" role="status" hidden></span></div>
-    <progress value="0" max="{len(p['steps'])}" aria-label="Steps completed" hidden></progress>{desc}
+    <progress value="0" max="{len(p['steps'])}" aria-label="{'Erledigte Schritte' if de else 'Steps completed'}" hidden></progress>{desc}
     <ul class="steps">{rows}</ul>
-    <div class="actions" hidden><button class="reset">Uncheck all</button><button class="print primary">Print or save PDF</button></div>
+    <div class="actions" hidden><button class="reset">{'Häkchen entfernen' if de else 'Uncheck all'}</button><button class="print primary">{'Drucken oder als PDF speichern' if de else 'Print or save PDF'}</button></div>
     </section>'''
 
 def comparison(p):
@@ -144,6 +170,7 @@ def comparison(p):
 
 def generate(out, origin, save):
     from .stories import showcase, story
+    from .editions import article as feature, editions, HUBS
     pages = {}
     for slug in PUBLISHED:
         article = load('content/' + slug + '.json')
@@ -155,14 +182,23 @@ def generate(out, origin, save):
         article['path'] = '/en/' + kind + '/' + slug + '/'
         pages[slug] = article
     apple = re.search(r'<symbol id="apple"[^>]*>(.*?)</symbol>',(out/'en/index.html').read_text(encoding='utf-8'))[1]
-    directory = dict(path=HUB, slug='resources', kind='hub', title='Little Wins Library — Free Guides & Checklists',
-        description='Try a shower checklist, study with a puppy timer, or invite a friend to work alongside you. Explore quick ways to start when a task feels too big.')
-    def emit(p, body):
-        save(out / p['path'].strip('/') / 'index.html', frame(origin,p,pages,apple,body))
-    emit(directory, showcase(pages))
-    for slug, p in pages.items():
-        related = p['related']
-        if slug in related or not set(related) <= pages.keys() or len(set(related)) != 3:
-            raise ValueError('Check related articles for ' + slug)
-        emit(p, story(p,pages,related))
-    return [HUB] + [p['path'] for p in pages.values()]
+    urls=[]
+    def emit(p, body, catalog):
+        if p['path'] in urls:
+            raise ValueError('Duplicate public URL '+p['path'])
+        save(out / p['path'].strip('/') / 'index.html', frame(origin,p,catalog,apple,body))
+        urls.append(p['path'])
+    for lang,catalog in editions(pages).items():
+        de=lang=='de'
+        directory = dict(path=HUBS[lang], slug='resources', kind='hub', lang=lang, alternates=HUBS,
+            title='Kleine Erfolge – Ratgeber und Checklisten' if de else 'Little Wins Library — Free Guides & Checklists',
+            description='Erstelle deine Morgenroutine, finde eine Frage fürs Tagebuch oder drucke deinen Wochenplan aus. Kostenlose Hilfen für deinen Alltag.' if de else
+            'Try a printable morning routine, a habit tracker, journal prompts or a study timer. Find practical guides to everyday tasks and build a plan that fits.')
+        emit(directory, showcase(catalog,lang),catalog)
+        for key, p in catalog.items():
+            related = p['related']
+            if key in related or not set(related) <= catalog.keys() or len(set(related)) != len(related) or not related:
+                raise ValueError('Check related articles for ' + key)
+            body = feature(p,catalog) if 'scene' in p else story(p,catalog,related)
+            emit(p,body,catalog)
+    return urls

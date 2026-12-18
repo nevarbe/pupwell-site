@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="dawn" x2="0" y2="1">
+      <stop stop-color="#f7b9b2"/><stop offset=".47" stop-color="#ffd693"/><stop offset="1" stop-color="#fff8cf"/>
+    </linearGradient>
+    <linearGradient id="wood" x2=".15" y2="1">
+      <stop stop-color="#f7bb82"/><stop offset="1" stop-color="#ffe6b4"/>
+    </linearGradient>
+    <linearGradient id="curtain" x2="1" y2=".3">
+      <stop stop-color="#83c8b1"/><stop offset="1" stop-color="#c7eab7"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#fff3a8"/><stop offset="1" stop-color="#fff3a8" stop-opacity="0"/>
+    </radialGradient>
+    <g id="drape">
+      <path d="M-8-8H142C125 57 94 91 41 122C65 151 71 179 82 241H-8Z" fill="url(#curtain)" stroke="#435d52" stroke-width="4"/>
+      <path d="M28-4Q32 65 13 114M105-6Q83 65 32 112M111 11L106 24M32 134Q50 172 52 204" stroke="#669f89" stroke-width="5"/>
+      <path d="M63-8Q57 61 27 99M126 5Q105 71 55 96M11 139L14 185" stroke="#e4f4c3" stroke-width="6"/>
+      <path d="M-6 110Q14 116 39 108Q51 106 51 117Q51 127 42 129Q19 138-8 128" fill="#ffbd5f" stroke="#484131" stroke-width="4"/>
+      <path d="M9 119L37 117" stroke="#fff4b7" stroke-width="4"/>
+    </g>
+    <path id="spark" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12Z" fill="#fffef0"/>
+    <path id="bird" d="M-12 0Q-5-2 0 5Q4-2 12 0" stroke="#955953" stroke-width="3.5"/>
+    <g id="house" stroke="#8a685a" stroke-width="2.6">
+      <path d="M-24 0V-37L0-57L24-37V0" fill="#fff0c9"/>
+      <path d="M-30-37L0-63L30-37L26-32L0-53L-26-32Z" fill="#ec9481"/>
+      <path d="M-15-31h10v13h-10ZM5-31h10v13H5Z" fill="#abd5cf"/>
+      <path d="M-6 0V-10Q0-16 6-10V0" fill="#ac7b62"/>
+    </g>
+    <g id="tree">
+      <path d="M0-54C-20-53-26-8-5-7C21-5 16-55 0-54Z" fill="#8db98a" stroke="#779672" stroke-width="2.5"/>
+      <path d="M0 2V-35M0-18L-8-26M0-24L6-31" stroke="#667e60" stroke-width="3"/>
+    </g>
+    <g id="bell" stroke="#383a33" stroke-width="4">
+      <path d="M0-5V18" stroke-width="7"/>
+      <path d="M-24 0C-24-33 24-33 24 0Z" fill="#ff9377"/>
+      <rect x="-30" y="-3" width="60" height="9" rx="4.5" fill="#ffd58d"/>
+      <path d="M-14-11Q-10-17-3-17" stroke="#ffe6c2" stroke-width="4"/>
+    </g>
+    <path id="tick" d="M0-44V-39" stroke="#343c35" stroke-width="3.5"/>
+  </defs>
+  <!-- Early sun above the rooftops -->
+  <path d="M0 0H600V238H0Z" fill="url(#dawn)"/>
+  <circle cx="295" cy="79" r="136" fill="url(#haze)"/>
+  <g stroke="#fff3b9" stroke-width="5">
+    <path d="M295 19V6M263 26L256 14M239 50L226 43M231 79H218M238 109L224 116M327 26L334 14M350 49L364 42M360 79H373M352 107L367 115"/>
+  </g>
+  <circle cx="295" cy="79" r="46" fill="#fff9c4" stroke="#fff8dc" stroke-width="5"/>
+  <path d="M256 72Q262 44 287 41" stroke="#fffef1" stroke-width="6"/>
+  <path d="M41 90Q49 71 77 75Q83 59 105 63Q124 26 158 52Q169 62 169 75Q194 68 207 90ZM382 110Q397 88 421 93C427 55 476 49 489 84Q496 80 507 88Q530 88 542 110Z" fill="#ffefdb"/>
+  <path d="M154 100H194M86 100H143M393 120H429M437 120H449" stroke="#fff0d8" stroke-width="4"/>
+  <use xlink:href="#bird" transform="translate(393 51) rotate(-15)"/>
+  <use xlink:href="#bird" transform="translate(418 30) scale(.75) rotate(9)"/>
+  <use xlink:href="#bird" transform="translate(186 32) scale(.8) rotate(14)"/>
+  <path d="M0 143Q117 87 230 148Q413 68 600 134V224H0Z" fill="#e9ab8b"/>
+  <path d="M0 129Q194 101 315 171Q472 109 600 148V224H0Z" fill="#b8d18b"/>
+  <use xlink:href="#house" transform="translate(217 183) scale(.77)"/>
+  <use xlink:href="#tree" transform="translate(248 175) scale(.85)"/>
+  <use xlink:href="#house" transform="translate(426 178) scale(1.07)"/>
+  <use xlink:href="#tree" transform="translate(470 173) scale(1.06)"/>
+  <path d="M0 176Q46 134 103 154Q153 176 193 170Q253 161 328 196Q438 145 502 164Q552 147 600 159V229H0Z" fill="#95be83"/>
+  <path d="M0 201Q106 153 209 194Q316 220 414 181Q499 163 600 193V224H0Z" fill="#7ba580"/>
+  <!-- Sill and curtains -->
+  <g stroke="#6d5344" stroke-width="4">
+    <path d="M75-1V214H92V-1M508-1V214H525V-1" fill="#ffdf9f"/>
+    <path d="M0 207H600V238H0Z" fill="#ffcb84"/>
+    <path d="M0 214H600" stroke="#ffe8b5" stroke-width="6"/>
+  </g>
+  <use xlink:href="#drape"/>
+  <use xlink:href="#drape" transform="translate(600 0) scale(-1 1)"/>
+  <path d="M0 229H600V360H0Z" fill="url(#wood)"/>
+  <path d="M0 229H600M0 234H600" stroke="#815f46" stroke-width="3"/>
+  <path d="M0 276H600M0 321H600M304 277L306 321M92 322L70 360M397 322L416 360M13 341H33M44 341H53M187 333H239M251 333H264M437 348H453M535 337H575M192 290H214" stroke="#da9666" stroke-width="2.6" opacity=".65"/>
+  <path d="M217 236H284L124 360H27ZM308 236H355L268 360H146ZM389 236H459L507 360H413Z" fill="#fff1c1" opacity=".62"/>
+  <!-- Alarm clock, a quarter past seven -->
+  <ellipse cx="108" cy="293" rx="91" ry="12" fill="#a5694b" opacity=".23"/>
+  <g transform="translate(109 218)">
+    <g stroke="#393a34" stroke-width="4.5">
+      <path d="M-36 45L-49 69Q-51 76-39 75L-18 52M34 44L47 69Q50 76 38 75L15 53" fill="#ffcc74"/>
+      <path d="M-36-55V-70Q-36-97 0-97Q36-97 36-70V-55"/>
+      <path d="M0-66V-79" stroke-width="6"/>
+      <rect x="-11" y="-83" width="22" height="8" rx="4" fill="#ffce63"/>
+      <use xlink:href="#bell" transform="translate(-53 -55) rotate(-43)"/>
+      <use xlink:href="#bell" transform="translate(53 -55) rotate(43)"/>
+      <circle r="68" fill="#ff8d76"/>
+      <circle r="54" fill="#fff9e6"/>
+      <path d="M-54-30Q-44-49-26-55" stroke="#ffdfc8" stroke-width="5"/>
+      <path d="M27 55Q47 46 56 25" stroke="#d35d51" stroke-width="5"/>
+      <use xlink:href="#tick"/><use xlink:href="#tick" transform="rotate(30)"/>
+      <use xlink:href="#tick" transform="rotate(60)"/><use xlink:href="#tick" transform="rotate(90)"/>
+      <use xlink:href="#tick" transform="rotate(120)"/><use xlink:href="#tick" transform="rotate(150)"/>
+      <use xlink:href="#tick" transform="rotate(180)"/><use xlink:href="#tick" transform="rotate(210)"/>
+      <use xlink:href="#tick" transform="rotate(240)"/><use xlink:href="#tick" transform="rotate(270)"/>
+      <use xlink:href="#tick" transform="rotate(300)"/><use xlink:href="#tick" transform="rotate(330)"/>
+      <path d="M-14 19L0 0H33" stroke-width="6"/>
+      <circle r="6" fill="#ffc966" stroke-width="3.5"/>
+    </g>
+  </g>
+  <!-- A warm drink and buttered toast -->
+  <ellipse cx="498" cy="295" rx="91" ry="14" fill="#a96950" opacity=".25"/>
+  <g stroke="#393b36" stroke-width="4.3">
+    <path d="M523 188Q576 169 576 206Q576 237 531 237L531 222Q560 222 561 206Q563 191 532 203Z" fill="#bda5e7"/>
+    <path d="M431 179Q433 243 447 252Q475 267 517 254Q534 249 535 179Z" fill="#c7b0ed"/>
+    <path d="M443 197Q444 226 451 237" stroke="#fbeaff" stroke-width="6"/>
+    <path d="M520 207Q519 233 510 241" stroke="#a585c9" stroke-width="6"/>
+    <ellipse cx="483" cy="179" rx="52" ry="12" fill="#fffcf2"/>
+    <path d="M443 183Q478 171 523 183Q484 194 443 183" fill="#995a42" stroke="none"/>
+    <path d="M468 211Q472 204 481 210Q490 200 497 210Q504 219 483 235Q463 223 468 211Z" fill="#ff9f97" stroke-width="3.4"/>
+    <path d="M461 153C448 139 474 135 464 118M487 151C473 135 500 131 485 106" stroke="#fffce8" stroke-width="5"/>
+    <ellipse cx="495" cy="279" rx="83" ry="20" fill="#fef9e9"/>
+    <ellipse cx="495" cy="278" rx="70" ry="13" stroke="#8bc9b8" stroke-width="3"/>
+    <g transform="translate(493 266) rotate(-8)">
+      <path d="M-48 0C-73-16-44-33-12-25Q27-35 46-18Q54-8 45 1L34 20Q30 25 18 24L-41 18Q-51 17-48 0Z" fill="#d68c4c"/>
+      <path d="M-39-3C-56-17-29-22-11-18Q31-26 37-11Q38-6 34-3L26 13L-39 8Z" fill="#ffe099" stroke="#a46736" stroke-width="2.5"/>
+      <path d="M-13-13L8-11L13 2L-9 1Z" fill="#fff27a" stroke="#ae6e33" stroke-width="2.4"/>
+    </g>
+    <path d="M540 279L543 277M555 275H556M433 273L436 274" stroke="#bb7744" stroke-width="3"/>
+  </g>
+  <use xlink:href="#spark" transform="translate(219 93)"/>
+  <use xlink:href="#spark" transform="translate(381 102) scale(.7)"/>
+  <use xlink:href="#spark" transform="translate(203 232) scale(.78)"/>
+  <ellipse cx="300" cy="305" rx="94" ry="13" fill="#a96950" opacity=".24"/>
+</svg>

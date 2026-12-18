@@ -1,0 +1,77 @@
+/* Localized guides and printable worksheets */
+.scene-morning .layer-1{width:43%;left:28.5%;bottom:3.5%}
+.scene-prompts .layer-1{width:52%;left:24%;bottom:5.2%}
+.scene-tracker .layer-1{width:49%;left:0;bottom:1%}
+.story-morning{--wash:#fff0cf;--accent:#774615}
+.story-prompts{--wash:#ede6ff;--accent:#52427d}
+.story-tracker{--wash:#daf2e4;--accent:#255a45}
+.topbar{gap:12px}
+.edition-switch{font-size:14px;font-weight:700;margin-left:auto;padding:8px 12px;border-radius:24px;background:#f0f2e8;color:#385239}
+.edition-switch b{display:none}
+.topbar nav{margin-left:auto}
+.edition-switch:hover{background:#dce9d5}
+.edition,.story-card,.banner,.bottom,.promo,.related{overflow-wrap:anywhere}
+.edition .jump .go-tool{color:white;background:var(--accent)}
+.edition .jump .go-tool:hover{background:var(--ink)}
+.edition .story-layout .do-it{position:static}
+.edition .widget+.widget{margin-top:24px}
+.edition .do-it h2{line-height:1.2;letter-spacing:-.035em;font-size:clamp(21px,2.1vw,28px)}
+.edition .story-intro h1{letter-spacing:-.044em}
+.edition .story-layout .prose h2{letter-spacing:-.03em}
+.edition .story-layout .prose p.prompt-example{position:relative;padding-left:18px;border-left:3px solid #dfd5f6;margin-top:24px}
+.prompt-example strong{display:block;line-height:1.55;margin-bottom:5px}
+.edition .widget:is(.prompt-picker,.week){background:linear-gradient(155deg,var(--wash),#fffefa 60%)}
+.prompt-picker label{display:block;font-size:13px;margin:17px 0 0;font-weight:700}
+.prompt-picker select{margin-top:6px;width:100%;min-width:0;max-width:100%;color:var(--ink);border-radius:13px;border:1px solid #cac7da;background:#fff;padding:11px;font:500 16px Manrope,system-ui,sans-serif}
+.prompt-picker p{font-size:20px;line-height:1.48;font-weight:700;letter-spacing:-.02em;margin:19px 0 23px}
+.prompt-picker .primary,.print-week{width:100%;background:var(--accent);border-color:var(--accent)}
+.prompt-picker .arrow{width:16px}
+.prompt-picker .print-questions{width:100%;margin-top:10px}
+.all-prompts,.story-tracker .board .print,.story-prompts .board .print{display:none}
+.story-prompts .widget.board{margin-top:24px}
+.week .fine{font-size:14px;line-height:1.55;margin:10px 0 17px}
+.week fieldset{border:0;min-inline-size:0;padding:0;margin:0 0 18px}
+.habit-title{display:flex;align-items:center;gap:8px}
+.week.widget input[type=text]{min-width:0;flex:1;padding:8px 12px;border-radius:12px}
+.habit-title output{min-width:33px;height:33px;border-radius:100%;display:grid;place-items:center;color:#164532;background:#d6eedf;font-weight:800;font-size:15px}
+.seven{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:8px 0 0}
+.seven label{cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;color:#375c4b;font-size:12px;font-weight:700;line-height:1.4}
+.seven input{appearance:none;display:grid;place-items:center;cursor:pointer;width:min(100%,36px);aspect-ratio:1;background:white;border:1px solid #afc4b2;border-radius:10px;margin:0}
+.seven input:checked{background:#caebc8;border-color:#699466}
+.seven input:checked::after{content:'';width:26%;height:48%;border:solid #214a29;border-width:0 2px 2px 0;transform:translateY(-8%) rotate(45deg)}
+.print-name{display:none}
+@media(min-width:806px){
+ .more:has(>a:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .edition-switch span{display:none}
+ .edition-switch b{display:block}
+ .edition-switch{font-size:12px;padding:10px 11px}
+ .topbar{gap:7px}
+ .filters{justify-content:flex-start}
+ .edition .story-intro .jump a{padding:9px 12px}
+ .story-copy h2{letter-spacing:-.025em}
+ .story .week.widget{padding:18px}
+}
+@media(max-width:370px){
+ .topbar .brand{gap:4px;font-size:19px}
+ .topbar .brand img{width:28px;height:28px}
+ .topbar .download{font-size:12px;padding-inline:11px}
+ .filters a .ico{display:none}
+ .edition .heading{flex-wrap:wrap}
+}
+@media print{
+ .edition-switch,.prompt-picker,.print-week,.week .fine,.week .habit-title input,.story-tracker .board,.story-prompts .board,.edition .story-layout .prose{display:none!important}
+ .all-prompts,.checklists .edition .board h2{display:block}
+ .all-prompts h3{font-size:12pt;margin:10pt 0 4pt}
+ .all-prompts ul{padding-left:14pt;font:500 10.5pt/1.4 Manrope,sans-serif}
+ .all-prompts li{margin:2pt 0;break-inside:avoid}
+ .edition .story-layout,.edition .story-layout .do-it{display:block}
+ .edition .week{border:0;padding:0;box-shadow:none;background:white}
+ .print-name{display:block;margin-right:auto;font-size:14pt}
+ .week fieldset{break-inside:avoid;padding:15pt 0;border-bottom:1px solid #999}
+ .seven{grid-template-columns:repeat(7,1fr);gap:2pt;max-width:390pt}
+ .seven input{print-color-adjust:exact;width:24pt;height:24pt;border-color:#555}
+ .edition .story-layout .board{break-inside:avoid}
+ .edition .steps label{font-size:12pt;line-height:1.4;padding:4pt 0}
+}

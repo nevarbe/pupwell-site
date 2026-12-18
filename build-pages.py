@@ -95,6 +95,8 @@ def render(page, code, strings):
                         '<script defer src="/languages.js?v=2"></script></head>')
     if page == 'error':
         html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
+    if code == 'de' and page == 'support':
+        html = html.replace('</main>', '<p>Suchst du eine Idee für den Alltag? <a href="/de/ressourcen/">Hier findest du kostenlose Ratgeber und Checklisten.</a></p></main>')
     if code == 'en' and page == 'support':
         topics = '<div class="support-topics">'
         html = html.replace(topics, topics + '''
