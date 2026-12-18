@@ -29,19 +29,36 @@ try {
   const hub='/en/resources/';
   await p.goto(base+hub);
   const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
-  assert.equal(paths.length,5);
-  for(const [tab,num] of [['compare',1],['guides',4],['all',5]]){
+  const pages = (await readdir(new URL('../seo/content/',import.meta.url))).filter(x=>x.endsWith('.json'));
+  assert.equal(paths.length,pages.length);
+  assert.equal(new Set(paths).size,paths.length);
+  const map = await (await fetch(base+'/sitemap.xml')).text();
+  for(const path of [hub,...paths]) assert.ok(map.includes('<loc>https://trypupwell.app'+path+'</loc>'));
+  for(const [tab,num] of [['compare',paths.filter(x=>x.includes('/compare/')).length],['guides',paths.filter(x=>x.includes('/guides/')).length],['all',paths.length]]){
     await p.click('[data-kind-filter="'+tab+'"]');
     assert.equal(await p.locator('a.story-card:visible').count(),num);
   }
   await p.fill('#query','finch');assert.equal(await p.locator('.story-card:visible').count(),1);
-  await p.fill('#query','moonbeams');await p.click('#clear');assert.equal(await p.locator('.story-card:visible').count(),5);
+  await p.fill('#query','moonbeams');await p.click('#clear');assert.equal(await p.locator('.story-card:visible').count(),paths.length);
   const shot=async name=>{if(process.env.SAVE_PREVIEWS)await p.screenshot({path:'proof/pilot-'+name+'.png'})};
   for (const [i,path] of [hub,...paths].entries()){
-    const name=['hub','shower','compare','task','buddy','study'][i];
+    const name=path.split('/').at(-2);
     const response=await p.goto(base+path);
     assert.equal(response.status(),200);
     assert.equal(p.url(),base+path);
+    assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://trypupwell.app'+path);
+    const schema=JSON.parse(await p.locator('script[type="application/ld+json"]').textContent())['@graph'][0];
+    assert.equal(schema.url,'https://trypupwell.app'+path);
+    if(i) {
+      assert.equal(schema['@type'],'Article');
+      const card=await fetch(base+new URL(schema.image).pathname);
+      assert.equal(card.status,200);
+      const png=Buffer.from(await card.arrayBuffer());
+      assert.equal(png.readUInt32BE(16),1200);
+      assert.equal(png.readUInt32BE(20),630);
+      for (const a of await p.locator('.jump a').all()) assert.equal(await p.locator(await a.getAttribute('href')).count(),1);
+      for (const a of await p.locator('.related .entry').all()) assert.ok(paths.includes(await a.getAttribute('href')));
+    }
     await p.evaluate(()=>document.fonts.ready);
     await p.evaluate(()=>Promise.all(Array.from(document.querySelectorAll('.scene img,.pool img'),img=>img.decode())));
     if (i) {
@@ -69,6 +86,34 @@ try {
       }
     }
     await p.setViewportSize({width:375,height:812});
+    if(name==='finish-a-load-of-laundry'){
+      const times=()=>p.locator('#wash-plan output span').allTextContents();
+      assert.deepEqual(await times(),['Start washing3:00 pm','Move the load3:45 pm','Check the dryer4:40 pm']);
+      await p.fill('#finish-by','01:00');
+      assert.equal((await times())[0],'Start washing11:00 pm the day before');
+      await p.fill('#wash-min','');
+      assert.match(await p.locator('#wash-plan output').innerText(),/whole minutes/);
+      await p.fill('#wash-min','15');
+      await p.fill('#dry-min','20');
+      assert.equal((await times())[0],'Start washing12:00 am');
+    }
+    if(name==='study-without-checking-your-phone'){
+      for(const btn of await p.locator('[data-task]').all()){
+        await btn.click();
+        assert.equal(await p.locator('.plan-tabs button[aria-pressed=true]').getAttribute('data-option'),await btn.getAttribute('data-task'));
+        assert.equal(await p.textContent('.score'),'0 / 5');
+        await p.locator('.steps input').last().check();
+        assert.equal(await p.textContent('.score'),'1 / 5');
+      }
+    }
+    if(name==='restart-a-habit-after-a-break'){
+      await p.fill('#habit-when','finish lunch');
+      await p.fill('#habit-what','read a page');
+      await p.emulateMedia({media:'print'});
+      assert.ok(await p.locator('.try-print').isVisible());
+      assert.equal(await p.locator('.try-print').innerText(),'The next time I finish lunch, I’ll read a page.');
+      await p.emulateMedia({media:'screen'});
+    }
     if (i===1 || i===3) {
       const choices=p.locator('.plan-tabs button');
       await p.locator('.steps input').first().check();
@@ -115,7 +160,7 @@ try {
   await nojs.goto(base+paths[0]);
   assert.equal(await nojs.locator('.steps li').count(),12);
   assert.equal(await nojs.locator('.story-layout .prose section').count()>=6,true);
-  console.log('5 stories + hub pass at 10 widths. Filters, verification, print, lists, image dialog, invitation (mock clipboard), countdown, no-JS shower, no external loads and draft exclusion OK.');
+  console.log(paths.length,'stories + hub pass at 10 widths. Filters, verification, sitemap, metadata, cards, jump links, print, laundry times, study setups, restart plan, lists, image dialog, invitation (mock clipboard), countdown, no-JS shower, no external loads and draft exclusion OK.');
 }finally{
   await browser.close();
   server.close();

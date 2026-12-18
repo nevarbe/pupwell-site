@@ -9,7 +9,8 @@ from .widgets import widget
 HERE = Path(__file__).parent
 HUB = '/en/resources/'
 PUBLISHED = ('adhd-shower-routine', 'finch-alternative', 'start-a-task-when-overwhelmed',
-         'body-doubling-with-a-friend', 'how-long-to-set-a-study-timer')
+         'body-doubling-with-a-friend', 'how-long-to-set-a-study-timer',
+         'finish-a-load-of-laundry', 'study-without-checking-your-phone', 'restart-a-habit-after-a-break')
 TYPES = {'guides': 'Guides', 'tools': 'Free tools', 'checklists': 'Checklists', 'compare': 'Comparisons'}
 SINGULAR = dict(guides='Guide', tools='Free tool', checklists='Checklist', compare='Comparison')
 TITLES = {
@@ -18,6 +19,9 @@ TITLES = {
           PUBLISHED[2]:'How to Start a Task When You Feel Overwhelmed',
           PUBLISHED[3]:'Body Doubling with a Friend in 15 Minutes',
           PUBLISHED[4]:'Study Timer — Choose 5, 15, 25 or 45 Minutes',
+          'finish-a-load-of-laundry':'How to Finish Laundry in One Day with a Time Planner',
+          'study-without-checking-your-phone':'How to Stop Checking Your Phone While Studying',
+          'restart-a-habit-after-a-break':'How to Restart a Habit After a Break in Small Steps',
 }
 BRAND = '<a class="brand" href="/en/" aria-label="Pupwell home"><img src="/assets/app-icon.webp" width="39" height="39" alt=""><span>Pupwell<b>.</b></span></a>'
 ARROW = '<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'

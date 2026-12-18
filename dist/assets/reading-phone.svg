@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="butter" x2=".5" y2="1">
+      <stop stop-color="#fff2bc"/><stop offset="1" stop-color="#ffd59e"/>
+    </linearGradient>
+    <linearGradient id="maple" x2="0" y2="1">
+      <stop stop-color="#f7af80"/><stop offset="1" stop-color="#ffe1ad"/>
+    </linearGradient>
+    <path id="glint" d="M0-12Q1-2 10 0Q1 1 0 12Q-1 1-10 0Q-1-2 0-12Z" fill="#fffbea"/>
+  </defs>
+  <path fill="url(#butter)" d="M0 0H600V360H0Z"/>
+  <path fill="#fff9da" opacity=".53" d="M-18 0H74L302 225H212ZM98 0H143L370 225H326Z"/>
+  <path fill="url(#maple)" d="M0 225H600V360H0Z"/>
+  <path fill="#ffecb2" opacity=".66" d="M211 226H302L170 360H78ZM326 226H370L240 360H194Z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-2 229H602" stroke="#dc905d" stroke-width="5"/>
+    <path d="M-2 225H602" stroke="#544132" stroke-width="4"/>
+    <path d="M0 271H600M0 327H600M73 271L49 327M310 327L317 360M493 271L513 327" stroke="#d38858" stroke-width="2.4" opacity=".65"/>
+    <path d="M7 254H37M44 254H53M68 294H85M16 345H47M55 345H60M275 310H290M462 339H487M549 309H570M578 309H586" stroke="#c87f4c" stroke-width="2.5" opacity=".65"/>
+    <ellipse cx="195" cy="322" rx="95" ry="12" fill="#a55837" opacity=".28"/>
+    <ellipse cx="467" cy="284" rx="109" ry="15" fill="#a55837" opacity=".32"/>
+    <ellipse cx="380" cy="306" rx="80" ry="12" fill="#a55837" opacity=".34"/>
+    <!-- A paw print held up with a strip of tape -->
+    <g transform="translate(31 39) rotate(-9 39 35)">
+      <rect x="4" y="6" width="79" height="73" rx="5" fill="#b97744" opacity=".23"/>
+      <rect width="79" height="73" rx="5" fill="#fffaf1" stroke="#604531" stroke-width="3.4"/>
+      <path d="M18-7H61L58 1L61 9H18L21 1Z" fill="#bfa5e2" stroke="#5b4857" stroke-width="2.3"/>
+      <g fill="#ee9274" stroke="#503e36" stroke-width="2.4">
+        <path d="M27 46Q31 37 39 37Q47 37 51 46C57 55 51 61 44 58Q39 56 34 58C26 61 21 54 27 46Z"/>
+        <ellipse cx="21" cy="36" rx="4.4" ry="6" transform="rotate(-29 21 36)"/>
+        <ellipse cx="32" cy="26" rx="4.6" ry="6.5" transform="rotate(-13 32 26)"/>
+        <ellipse cx="46" cy="26" rx="4.6" ry="6.5" transform="rotate(13 46 26)"/>
+        <ellipse cx="57" cy="36" rx="4.4" ry="6" transform="rotate(29 57 36)"/>
+      </g>
+    </g>
+    <!-- Three books with a ribbon and two index tabs -->
+    <g stroke="#32372e" stroke-width="4.5">
+      <path d="M396 241H555Q561 241 561 247V277Q561 283 555 283H396Q379 283 379 262T396 241Z" fill="#90d6b2"/>
+      <path d="M398 250H558Q551 262 558 274H398Q388 274 388 262T398 250Z" fill="#fffae1" stroke-width="3"/>
+      <path d="M423 260H471M481 260H511M510 266H548" stroke="#e4c899" stroke-width="2.4"/>
+      <path d="M486 260H504V297L495 290L486 297Z" fill="#ff9786" stroke-width="3"/>
+      <path d="M386 198H547Q567 198 567 219Q567 241 547 241H386Z" fill="#bba4ed"/>
+      <path d="M405 207H546Q557 207 557 219Q557 232 546 232H405Z" fill="#fff7da" stroke-width="3"/>
+      <path d="M435 214H456M463 214H537M424 224H477M512 224H549" stroke="#e4c899" stroke-width="2.4"/>
+      <path d="M470 214H495V225H470Z" fill="#ffda5c" stroke-width="2.4"/>
+      <path d="M513 222H536V233H513Z" fill="#75c6d7" stroke-width="2.4"/>
+      <path d="M391 154H541Q546 154 546 159V193Q546 198 541 198H391Z" fill="#ff9981"/>
+      <path d="M404 163H542Q534 176 542 189H404Z" fill="#fffae1" stroke-width="3"/>
+      <path d="M436 174H500M509 174H525M461 182H530" stroke="#e4c899" stroke-width="2.4"/>
+    </g>
+    <!-- An open lesson on the water cycle -->
+    <g transform="matrix(1 0 -.15 1 344 81)" stroke="#292f2d" stroke-width="4.5">
+      <rect x="8" width="122" height="226" rx="21" fill="#829599"/>
+      <rect width="122" height="226" rx="21" fill="#485457"/>
+      <rect x="8" y="8" width="106" height="210" rx="14" fill="#fffced" stroke-width="3"/>
+      <rect x="44" y="14" width="34" height="7" rx="3.5" fill="#292f2d" stroke="none"/>
+      <path d="M36 37H86" stroke="#46545a" stroke-width="7"/>
+      <rect x="18" y="50" width="86" height="99" rx="10" fill="#b6ecf2" stroke-width="3"/>
+      <circle cx="82" cy="72" r="12" fill="#ffda5c" stroke-width="2.7"/>
+      <path d="M36 90C24 90 24 73 36 73C38 59 57 59 61 71C77 66 79 90 66 90Z" fill="#fffef7" stroke-width="2.8"/>
+      <path d="M18 125Q30 117 40 125T61 125Q72 117 83 125T104 125V139Q104 149 94 149H28Q18 149 18 139Z" fill="#69bfd8" stroke-width="3"/>
+      <path d="M30 136H40M62 140H74M84 135H91" stroke="#efffff" stroke-width="3"/>
+      <path d="M44 98V115M37 108L44 115L51 108M81 114V96M74 103L81 96L88 103" stroke="#364b54" stroke-width="3.3"/>
+      <path d="M22 164H100M22 175H54M62 175H99M22 186H75" stroke="#74827e" stroke-width="4.4"/>
+      <path d="M45 207H77" stroke-width="4"/>
+    </g>
+    <path d="M499 117L512 103M507 131L530 125M484 112L489 90" stroke="#a76834" stroke-width="5.4"/>
+    <use href="#glint" transform="translate(61 170)"/>
+    <use href="#glint" transform="translate(191 46) scale(.76)"/>
+    <use href="#glint" transform="translate(305 114) scale(.84)"/>
+    <use href="#glint" transform="translate(407 43) scale(.68)"/>
+    <use href="#glint" transform="translate(549 66) scale(1.2)"/>
+  </g>
+</svg>

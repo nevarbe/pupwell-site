@@ -96,6 +96,14 @@ def render(page, code, strings):
     if page == 'error':
         html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
     if code == 'en' and page == 'support':
+        topics = '<div class="support-topics">'
+        html = html.replace(topics, topics + '''
+<details id="android"><summary>How can I get Pupwell on Android?</summary>
+<p>If you have a testing invitation, open it on your Android phone with the Google account you shared with us. Join the test, then follow the link to Google Play. If you see an access error, check that the Play Store is using that same account.</p>
+<p>Looking for the public Android release? <a href="mailto:hello@trypupwell.app?subject=Pupwell%20on%20Android">Ask us about availability</a>. In the meantime, you can <a href="/en/guides/how-long-to-set-a-study-timer/">try the puppy focus timer</a> in your browser without installing anything.</p></details>
+<details id="free"><summary>What can I do in Pupwell for free?</summary>
+<p>On iPhone, you can care for your puppy, keep up to five routines active and write journal entries for free. Choose the free option on the Plus screen to continue without starting a trial.</p>
+<p>For example, you can track two glasses of water as one routine with a daily target of two. That leaves four slots for other goals. Plus adds unlimited routines, voice journaling and a shared Campfire. Both people need Plus to connect.</p></details>''')
         html = html.replace('</main>', '<p>Looking for a small step to try? <a href="/en/resources/">Browse free tools, printable checklists and guides</a>.</p></main>')
     if '{{' in html or '}}' in html:
         raise ValueError(f'{page} {code}: unresolved markup')

@@ -3,6 +3,49 @@
   'use strict';
   const one = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const wash = one('#wash-plan');
+  if (wash) {
+    const [finish, washing, drying] = all('input', wash);
+    const output = one('output', wash);
+    const clock = minutes => {
+      const day = Math.floor(minutes / 1440);
+      const time = minutes - day * 1440;
+      const hour = Math.floor(time / 60);
+      return (hour % 12 || 12) + ':' + String(time % 60).padStart(2,'0') +
+        (hour < 12 ? ' am' : ' pm') + (day === 0 ? '' : day === -1 ? ' the day before' : ' two days before');
+    };
+    const updateWash = () => {
+      if (![finish, washing, drying].every(field => field.validity.valid)) {
+        output.textContent = 'Choose a finish time and enter 1 to 720 whole minutes for each cycle.';
+        return;
+      }
+      const check = finish.valueAsNumber / 60000 - 20;
+      const move = check - drying.valueAsNumber - 5;
+      const start = move - washing.valueAsNumber;
+      output.replaceChildren();
+      for (const [name, time] of [['Start washing', start], ['Move the load', move], ['Check the dryer', check]]) {
+        const row = document.createElement('span');
+        const label = document.createElement('strong');
+        label.textContent = name;
+        row.append(label,clock(time));
+        output.append(row);
+      }
+    };
+    one('.wash-fields', wash).hidden = false;
+    wash.addEventListener('input', updateWash);
+    updateWash();
+  }
+  const retry = one('.next-try');
+  if (retry) {
+    const printPlan = () => {
+      const [when, what] = all('input', retry).map(field => field.value.trim() || '________________');
+      one('.try-print').textContent = 'The next time I ' + when + ', I’ll ' + what + '.';
+    };
+    retry.hidden = false;
+    retry.addEventListener('input', printPlan);
+    window.addEventListener('beforeprint',printPlan);
+    printPlan();
+  }
   function switches(root, select) {
     const buttons = all('button',root);
     buttons.forEach((button,i) => button.addEventListener('click',()=>{

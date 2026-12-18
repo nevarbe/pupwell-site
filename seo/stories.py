@@ -2,7 +2,7 @@
 from html import escape as e
 from .render import ARROW, PUBLISHED, SINGULAR, HUB, icon, crumbs, entry, checklist, comparison, widget
 
-SHOWER, FINCH, TASK, BUDDY, STUDY = PUBLISHED
+SHOWER, FINCH, TASK, BUDDY, STUDY, LAUNDRY, PHONE, RESTART = PUBLISHED
 # illustration, short label, reader's next action
 COVERS = {
     SHOWER: ('shower', 'Everyday care', 'Choose a shower checklist'),
@@ -10,6 +10,9 @@ COVERS = {
     TASK: ('task', 'Getting started', 'Try a two-minute task'),
     BUDDY: ('buddy', 'Working together', 'Copy a friendly invitation'),
     STUDY: ('study', 'Study skills', 'Set a study timer'),
+    LAUNDRY: ('laundry', 'Everyday care', 'Plan when to start a load'),
+    PHONE: ('phone', 'Focus & study', 'Choose a desk setup'),
+    RESTART: ('restart', 'Habits', 'Make a plan for one small step'),
 }
 LAYERS = {
     SHOWER: ['reading-shower.svg','mascot-wave-poster.png','reading-foam.svg'],
@@ -17,6 +20,9 @@ LAYERS = {
     TASK: ['reading-task.svg','mascot-notes-poster.png'],
     BUDDY: ['reading-buddy.svg','mascot-tail-poster.png','mascot-wave-poster.png'],
     STUDY: ['pool.webp','float.svg'],
+    LAUNDRY: ['reading-laundry.svg','mascot-tail-poster.png'],
+    PHONE: ['reading-phone.svg','mascot-notes-poster.png'],
+    RESTART: ['reading-restart.svg','mascot-wave-poster.png'],
 }
 DURATIONS = [(5,'Get set up'),(15,'Test your memory'),(25,'Solve one problem'),(45,'Draft a page')]
 CASES = [
@@ -76,9 +82,13 @@ def jump(slug):
         FINCH:[('Free features','comparison'),('With friends',1),('Routine limits',2)],
         BUDDY:[('The invitation','activity'),('15-minute plan','timeline'),('Wrapping up',3)],
         TASK:[('Dishes',1),('Studying',2),('An email',3),('A job application',4)],
-        STUDY:[('Getting set up',0),('Recall',1),('Problem sets',2),('Writing',3)]
+        STUDY:[('Getting set up',0),('Recall',1),('Problem sets',2),('Writing',3)],
+        LAUNDRY:[('Plan the timing','wash-plan'),('Remember wet clothes',2),('Put it away',4)],
+        PHONE:[('Reading',1),('Calculator or codes',2),('Staying reachable',3),('After scrolling',5)],
+        RESTART:[('My plan','activity'),('A sample week',3),('Missed a day',4)]
     }
     title={SHOWER:'Which part feels hard today?',FINCH:'What matters to you?',BUDDY:'Plan a first session',TASK:'Where are you stuck?',STUDY:'What are you working on?'}
+    title.update({LAUNDRY:'Where do you lose track?', PHONE:'What do you need your phone for?', RESTART:'Where would you like to begin?'})
     def link(label,ref):
         target = f'part-{ref+1}' if isinstance(ref,int) else ref
         return f'<a href="#{target}">{label}</a>'
@@ -106,6 +116,19 @@ def gallery():
       <div class="gallery-links">{links}</div></div></aside>
       <dialog id="gallery"><form method="dialog"><button type="submit" aria-label="Close screenshot" autofocus>×</button></form><img alt=""></dialog>'''
 
+def wash_plan():
+    return '''<div class="widget wash-plan" id="wash-plan">
+        <h3>When should I start the wash?</h3>
+        <p class="fine">Allow five minutes to move the load, ten to put it away and ten to spare. Change the times to fit your machines.</p>
+        <div class="wash-fields" hidden>
+          <label>Finish by<input id="finish-by" type="time" value="17:00" required></label>
+          <label>Wash (min)<input id="wash-min" type="number" inputmode="numeric" value="45" min="1" max="720" required></label>
+          <label>Dry (min)<input id="dry-min" type="number" inputmode="numeric" value="50" min="1" max="720" required></label>
+        </div>
+        <output for="finish-by wash-min dry-min" aria-live="polite" aria-atomic="true">For a 5 pm finish with a 45-minute wash and 50-minute dry, start at 3 pm. Move the load at 3:45 pm and check the dryer at 4:40 pm.</output>
+        <noscript>Subtract the wash and dry times plus 25 minutes from your deadline.</noscript>
+    </div>'''
+
 def activity(p):
     slug=p['slug']
     if slug == SHOWER:
@@ -114,10 +137,30 @@ def activity(p):
         return choices([*CASES, ('Something else','A plan for any task',p['steps'])],'Pick a task')
     if slug == BUDDY:
         return invitation()
+    if slug == LAUNDRY:
+        return checklist(p,'Finish one load')
+    if slug == PHONE:
+        return choices([
+            ('Basics','Set up for study',p['steps']),
+            ('Reading','Phone as a textbook',['Open the chapter and prop up the phone.','Pick a diagram or heading to stop at.','Write one question beside your notes.','Read to your stopping point.','Answer from memory, then check the page.']),
+            ('Tools','For quick lookups',['Sign in before you start.','Park the phone at the far corner of your desk.','Write down the calculation you need.','Copy the result into your notes.','Return the phone to its spot.']),
+            ('Calls','Stay reachable',['Check that you can hear your phone ring.','Quiet the busy group chat if you can.','Put the phone face down within earshot.','Pick a time to check for texts.','Mark your place before taking a call.']),
+        ],'Choose how you’ll use your phone')
+    if slug == RESTART:
+        prompt = '''<div class="next-try" hidden>
+            <label>The next time I<input maxlength="70" id="habit-when" placeholder="make tea" autocomplete="off"></label>
+            <label>I’ll<input maxlength="70" id="habit-what" placeholder="read a page while it cools" autocomplete="off"></label>
+            <p class="fine">Your plan stays in this tab. Print or save a copy before leaving.</p>
+        </div><p class="try-print"></p>'''
+        return checklist(p,'My restart plan',options=prompt)
     return checklist(p,'Try the same goal in both' if slug==FINCH else 'My study plan')
 
 def middle(p,idx):
     slug=p['slug']
+    if slug==LAUNDRY and idx==1:
+        return wash_plan()
+    if slug==PHONE and 1<=idx<=3:
+        return f'<button class="pick-task" data-task="{idx}" hidden>Try this desk setup {ARROW}</button>'
     if idx==0:
         if slug==BUDDY: return timeline()
         if slug==FINCH: return gallery()
