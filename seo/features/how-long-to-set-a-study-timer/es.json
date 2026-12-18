@@ -1,0 +1,78 @@
+{
+  "slug": "cuanto-tiempo-estudiar-con-temporizador",
+  "title": "¿Cuánto tiempo estudiar? Prueba con 5, 15, 25 o 45 minutos",
+  "metaTitle": "Cuánto tiempo estudiar con temporizador según la tarea",
+  "keyword": "cuánto tiempo poner el temporizador para estudiar",
+  "description": "Elige cuánto tiempo estudiar según la tarea. Mira qué cabe en 5, 15, 25 o 45 minutos y cómo ajustar la siguiente sesión después de un descanso.",
+  "topic": "Concentración y estudio",
+  "action": "Pon el temporizador",
+  "jump": [
+    [
+      "5 minutos",
+      0
+    ],
+    [
+      "15 minutos",
+      1
+    ],
+    [
+      "25 minutos",
+      2
+    ]
+  ],
+  "intro": "Prueba con 5 minutos para prepararte, 15 para repasar de memoria, 25 para resolver un problema o 45 para escribir un borrador. Elige una sesión que quepa en el tiempo que de verdad tienes.",
+  "sections": [
+    {
+      "heading": "5 minutos para averiguar qué hay que entregar",
+      "body": "Llevas toda la tarde evitando la página del curso. Proponte entrar una sola vez. Abre la tarea, comprueba la fecha de entrega y lee la primera pregunta. Busca la página, el archivo o la clase que te servirá para responderla.\n\nAntes de que pasen los cinco minutos, anota lo primero que harás cuando vuelvas a sentarte. Con «Abrir el libro por la página 42 y poner los nombres en el diagrama» ya sabes dónde apoyar el lápiz."
+    },
+    {
+      "heading": "15 minutos para ver qué recuerdas",
+      "body": "Elige seis palabras de una lección de idiomas. Durante los primeros cinco minutos, tapa las definiciones y escribe lo que crees que significa cada palabra. Dedica los cinco siguientes a comparar tus respuestas con la lección y a corregir las que hayas confundido.\n\nEn los últimos cinco minutos, vuelve a cerrar el libro y escribe una frase con cada una de las dos palabras que más te costaron. Así funciona la práctica de recuperación. Primero intentas recordar una respuesta y después compruebas cuánto te acercaste. Deja esas dos palabras a mano para repasarlas otro día."
+    },
+    {
+      "heading": "25 minutos para un problema de varios pasos",
+      "body": "Busca un ejemplo resuelto en tus apuntes de matemáticas y tapa la solución. Haz un esquema del problema, apunta los datos que tienes e intenta el primer cálculo. Si te atascas, descubre una línea del ejemplo y mira hasta dónde puedes seguir por tu cuenta.\n\nReserva un par de minutos para comparar tu trabajo con la solución. Rodea la primera línea en la que los dos procedimientos se separan. Ahí tienes una buena pregunta para la próxima clase, aunque el resultado siga siendo un misterio."
+    },
+    {
+      "heading": "45 minutos para convertir tus apuntes en un borrador",
+      "body": "Prueba esta sesión cuando tengas los materiales preparados y un buen rato sin interrupciones. Para un ensayo breve, dedica unos diez minutos a elegir una idea que quieras defender y dos pruebas que la respalden. Escribe durante veinticinco minutos. Empieza por el ejemplo que te resulte más fácil explicar.\n\nUsa los últimos diez minutos para leer el borrador y señalar qué le falta. Una nota como «Buscar una cita para el segundo párrafo» te permite seguir adelante sin pasar media sesión buscando esa frase que recuerdas haber leído."
+    },
+    {
+      "heading": "Qué ajustar para la próxima sesión",
+      "body": "Si se te fue casi todo el tiempo buscando los apuntes, mañana dedica cinco minutos solo a preparar el material. Si mirabas el reloj a cada rato, prueba una sesión más corta con una meta más pequeña. Si el temporizador sonó justo cuando escribías con soltura, termina la idea y prueba una sesión más larga cuando tengas tiempo.\n\nTambién puedes terminar antes. Si ya repasaste las seis palabras y faltan tres minutos para que pase el autobús, ve a tomarlo."
+    }
+  ],
+  "steps": [
+    "Elige una tarea.",
+    "Decide qué parte quieres terminar.",
+    "Pon el temporizador y deja tiempo para un descanso.",
+    "Marca dónde te quedas al parar.",
+    "Decide si quieres cambiar la duración de la próxima sesión."
+  ],
+  "tip": "Una marca a lápiz junto a la línea exacta donde te quedaste puede ahorrarte releer toda una página.",
+  "question": "¿Cuánto debería descansar entre sesiones de estudio?",
+  "answer": "Prueba con cinco minutos para estirarte, volver a llenar el vaso o mirar por la ventana. Si necesitas comer o descansar más, hazlo antes de decidir si quieres seguir estudiando.",
+  "faqs": [
+    {
+      "question": "¿Y si solo tengo diez minutos?",
+      "answer": "Pon el temporizador en cinco minutos e intenta resolver una pregunta. Deja los otros cinco para comprobar la respuesta, marcar dónde te quedaste y recoger tus cosas."
+    },
+    {
+      "question": "¿Tengo que ir aumentando el tiempo hasta llegar a 45 minutos?",
+      "answer": "No. Para repasar vocabulario, quizá una sesión corta sea siempre la medida justa. Elige una más larga cuando prefieras pasar un buen rato seguido con la misma tarea."
+    }
+  ],
+  "sources": [
+    {
+      "label": "The Learning Scientists sobre la práctica de recuperación y la revisión de respuestas",
+      "url": "https://www.learningscientists.org/faq"
+    }
+  ],
+  "kind": "guides",
+  "related": [
+    "start-a-task-when-overwhelmed",
+    "body-doubling-with-a-friend",
+    "study-without-checking-your-phone"
+  ]
+}

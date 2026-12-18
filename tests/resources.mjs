@@ -30,7 +30,7 @@ try {
   await p.goto(base+hub);
   const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
   const old = (await readdir(new URL('../seo/content/',import.meta.url))).filter(x=>x.endsWith('.json'));
-  const editions = (await readdir(new URL('../seo/features/',import.meta.url),{withFileTypes:true})).filter(f=>f.isDirectory());
+  const editions = (await readdir(new URL('../seo/features/',import.meta.url),{withFileTypes:true})).filter(f=>f.isDirectory() && !old.includes(f.name+'.json'));
   assert.equal(paths.length,old.length+editions.length);
   assert.equal(new Set(paths).size,paths.length);
   const map = await (await fetch(base+'/sitemap.xml')).text();

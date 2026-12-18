@@ -11,6 +11,9 @@
   };
 
   function startClock() {
+    const ui=byId("study-clock")?.dataset;
+    const ctrl = ui?.control?.split("/") || ["Start","Reset","5 min break","Pause","Resume","Back to focus","Start again"];
+    const messages = ui?.status?.split("/") || ["Ready for a little focus time?","Ready for a break?","Focusing together.","A little time to yourself.","Focus paused.","Break paused.","Focus complete. Take a moment for yourself.","Break complete. Ready to return?"];
     const clock = byId("clock");
     const status = byId("clock-message");
     const toggle = byId("clock-toggle");
@@ -39,8 +42,8 @@
       showTime(remaining);
       if (remaining === 0) {
         stop();
-        toggle.textContent = "Start again";
-        status.textContent = onBreak ? "Break complete. Ready to return?" : "Focus complete. Take a moment for yourself.";
+        toggle.textContent = ctrl[6];
+        status.textContent = onBreak ? messages[7] : messages[6];
       }
     }
     function reset() {
@@ -48,15 +51,15 @@
       remaining = (onBreak ? 5 : Number(focus.dataset.minutes)) * 60000;
       showTime(remaining);
       select(choices, onBreak ? null : focus);
-      status.textContent = onBreak ? "Ready for a break?" : "Ready for a little focus time?";
-      rest.textContent = onBreak ? "Back to focus" : "5 min break";
-      toggle.textContent = "Start";
+      status.textContent = onBreak ? messages[1] : messages[0];
+      rest.textContent = onBreak ? ctrl[5] : ctrl[2];
+      toggle.textContent = ctrl[0];
     }
     function run() {
       if (remaining === 0) reset();
       deadline = Date.now() + remaining;
-      toggle.textContent = "Pause";
-      status.textContent = onBreak ? "A little time to yourself." : "Focusing together.";
+      toggle.textContent = ctrl[3];
+      status.textContent = onBreak ? messages[3] : messages[2];
       interval = setInterval(update, 250);
     }
     toggle.addEventListener("click", () => {
@@ -66,8 +69,8 @@
         update();
         if (remaining === 0) return;
         stop();
-        toggle.textContent = "Resume";
-        status.textContent = onBreak ? "Break paused." : "Focus paused.";
+        toggle.textContent = ctrl[4];
+        status.textContent = onBreak ? messages[5] : messages[4];
       }
     });
     byId("clock-reset").addEventListener("click", reset);

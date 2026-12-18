@@ -13,13 +13,15 @@ try{
   await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   const rendered = new Set();
   let expected = 0;
-  for (const hub of ['/en/resources/','/de/ressourcen/']) {
+  for (const hub of ['/en/resources/','/de/ressourcen/','/es/recursos/','/fr/ressources/','/ja/resources/']) {
   await page.goto(base+hub);
-  await page.addStyleTag({content:'.share{position:absolute;top:0;left:0;width:1200px;height:630px;overflow:hidden;background:var(--canvas);display:grid;grid-template-columns:495px 570px;gap:35px;align-items:center;padding:50px}.share .brand{font-size:38px;gap:12px;margin-bottom:55px}.share .brand img{width:53px;height:53px}.share .scene{border-radius:32px}.share h2{font-size:49px;line-height:1.12;letter-spacing:-.052em;text-wrap:balance;margin:16px 0 0}.share .tag{font-size:17px}.share .tag .ico{width:23px}.share .link-action{font-size:21px;line-height:1.3;margin-top:32px;display:flex;align-items:center;gap:15px;color:var(--green);font-weight:700}.share .link-action .arrow{width:25px}'});
+  await page.addStyleTag({content:'.share{position:absolute;z-index:10;top:0;left:0;width:1200px;height:630px;overflow:hidden;background:var(--canvas);display:grid;grid-template-columns:495px 570px;gap:35px;align-items:center;padding:50px}.share .brand{font-size:38px;gap:12px;margin-bottom:55px}.share .brand img{width:53px;height:53px}.share .scene{border-radius:32px}.share h2{font-size:49px;line-height:1.12;letter-spacing:-.052em;text-wrap:balance;margin:16px 0 0}.share .tag{font-size:17px}.share .tag .ico{width:23px}.share .link-action{font-size:21px;line-height:1.3;margin-top:32px;display:flex;align-items:center;gap:15px;color:var(--green);font-weight:700}.share .link-action .arrow{width:25px}'});
   const cards=page.locator('.story-card');
   expected += await cards.count();
   for (const card of await cards.all()){
-    const key = (await card.getAttribute('href')).split('/').filter(Boolean).pop();
+    const raw = (await card.getAttribute('href')).split('/').filter(Boolean).pop();
+    const lang=hub.split('/')[1];
+    const key=['en','de'].includes(lang)?raw:lang+'-'+raw;
     if(selected.size && !selected.has(key)) continue;
     const slug=await card.evaluate(el=>{
       const article=document.createElement('div'), text=document.createElement('div');
@@ -43,8 +45,8 @@ try{
     const {width,height}=await hero.boundingBox();
     assert.deepEqual([width,height],[1200,630]);
     assert.ok(await hero.evaluate(el=>el.firstElementChild.offsetHeight<555));
-    await hero.screenshot({path:fileURLToPath(new URL('../dist/assets/card-'+slug+'.png',import.meta.url)),animations:'disabled'});
-    rendered.add(slug);
+    await hero.screenshot({path:fileURLToPath(new URL('../dist/assets/card-'+key+'.png',import.meta.url)),animations:'disabled'});
+    rendered.add(key);
     await hero.evaluate(el=>el.remove());
   }
   }

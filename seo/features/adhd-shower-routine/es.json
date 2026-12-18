@@ -1,0 +1,95 @@
+{
+  "slug": "rutina-de-ducha-con-tdah",
+  "title": "Una rutina de ducha con TDAH para esos días en que cuesta empezar",
+  "metaTitle": "Rutina de ducha con TDAH para cuando cuesta empezar",
+  "keyword": "rutina de ducha con TDAH",
+  "description": "Empieza por la toalla. Elige entre una ducha rápida y un lavado de pelo, sigue una lista breve y prepara lo que necesitas para salir sin pasar frío.",
+  "topic": "Cuidado diario",
+  "action": "Elige tu ducha",
+  "jump": [
+    [
+      "Ir al baño",
+      0
+    ],
+    [
+      "Lavarse el pelo",
+      1
+    ],
+    [
+      "Salir sin pasar frío",
+      2
+    ]
+  ],
+  "intro": "Lleva una toalla limpia al baño y cuélgala donde la tengas a mano. Una vez allí, ya decidirás si te duchas.",
+  "sections": [
+    {
+      "heading": "Cómo llegar hasta el baño",
+      "body": "Llevas una hora pensando en ducharte. Qué bien te vendría el agua calentita. Aunque en el sofá también se está muy bien, sobre todo ahora que ya entraste en calor.\n\nSi tienes TDAH, cambiar de actividad y decidir por dónde empezar puede costarte bastante. Esa única tarea en tu lista quizá implique buscar ropa limpia, decidir qué hacer con el pelo y recordar dónde dejaste la toalla que más te gusta.\n\nAprovecha un momento en que ya estés de pie. La próxima vez que te levantes para llevar una taza a la cocina, recoge la toalla de camino al sofá. Si estás viendo una serie, ponla en pausa y deja listo el siguiente episodio. Así sabes qué te espera a la vuelta."
+    },
+    {
+      "heading": "¿Hoy toca lavarse el pelo?",
+      "body": "Piensa a qué hora quieres terminar y haz la cuenta hacia atrás. Si tienes una llamada dentro de diez minutos y sueles tardar veinte en secarte el pelo, ya tienes un buen motivo para usar el gorro de ducha.\n\nPara una ducha rápida, deja junto a la toalla lo que uses para que no se te moje el pelo. Si te lo vas a lavar, prepara también lo que sueles usar después. Deja el cepillo para desenredarlo justo donde te haga falta.\n\nQuizá lavarte el pelo implique deshacer un peinado protector, ir mechón por mechón o esperar un buen rato a que se seque. Reserva un momento de la semana para eso. Puedes ducharte esta noche y lavarte el pelo el sábado por la tarde."
+    },
+    {
+      "heading": "Cómo salir de la ducha sin pasar frío",
+      "body": "Imagínate el primer minuto después de cerrar el grifo. ¿Dónde vas a poner los pies? ¿Qué vas a buscar primero con la mano? ¿Cuánto tendrás que caminar antes de poder vestirte?\n\nSi sueles recorrer el pasillo a toda prisa y dejando un rastro de gotas, lleva al baño una bata o una camiseta suave. Déjala en un lugar seco, con los calcetines encima si te molesta tener los pies fríos.\n\nSi ya estabas a gusto en pijama, puedes volver a ponerte el mismo. Una ducha tampoco tiene por qué darte más ropa que lavar."
+    },
+    {
+      "heading": "Cuando te molesta un sonido, un olor o una textura",
+      "body": "Piensa en un momento de la ducha que te encantaría poder saltarte. A lo mejor te incomoda el chorro de agua en la cara o hay un gel de ducha cuyo olor te acompaña toda la noche.\n\nPrueba a cambiar solo esa parte. Ponte de espaldas al chorro y lávate la cara con una toallita suave. Usa un jabón que ya conozcas y te guste. Si en el baño todo suena demasiado fuerte, prueba con un chorro más suave. Quédate con lo que te sirva y deja el resto de tu rutina como está."
+    },
+    {
+      "heading": "Una ducha rápida en una noche con poco tiempo",
+      "body": "Ya casi es hora de dormir. El pelo puede esperar y acabas de acordarte de que las toallas siguen en la secadora.\n\nLleva la tuya directamente al baño. Las demás pueden esperar. Recógete el pelo, lávate, enjuágate y envuélvete en la toalla. En cuanto te pongas el pijama y cuelgues la toalla, ya está."
+    },
+    {
+      "heading": "Deja algo listo para mañana",
+      "body": "¿Tuviste que salir del baño a buscar algo? Si fue una goma para el pelo, deja otra en el asa del neceser. Si te costó encontrar una toalla, cuelga la próxima que tengas limpia en el gancho del baño.\n\nSi te viene bien un recordatorio, prueba a crear la meta «Dejar lista la toalla» en Pupwell. Márcala en cuanto la hayas dejado en su sitio. Esa era toda la meta."
+    }
+  ],
+  "steps": [
+    "Cuelga una toalla seca a tu alcance.",
+    "Deja lista la ropa o una bata.",
+    "Si quieres, recógete el pelo o ponte un gorro de ducha.",
+    "Lávate el cuerpo y enjuágate.",
+    "Sécate, vístete y cuelga la toalla."
+  ],
+  "hairSteps": [
+    "Prepara una toalla de baño y algo para secarte el pelo.",
+    "Deja la ropa limpia en un lugar seco.",
+    "Reúne los productos que usas para lavarte el pelo.",
+    "Lávate el pelo y enjuágalo como de costumbre.",
+    "Lávate el cuerpo y enjuágate.",
+    "Sécate, vístete y cuelga la toalla.",
+    "Termina de cuidar tu pelo como sueles hacerlo."
+  ],
+  "tip": "Si el recordatorio siempre suena en plena cena, prueba a cambiarlo a la hora en que sueles llevar el plato a la cocina.",
+  "question": "¿Cómo me organizo si comparto el baño?",
+  "answer": "Guarda lo que usas a diario en un neceser. Mientras esperas, dobla la toalla con una camiseta limpia y la ropa interior dentro. Cuando se desocupe el baño, podrás llevarlo todo de una vez.",
+  "faqs": [
+    {
+      "question": "¿Y si pierdo la noción del tiempo en la ducha?",
+      "answer": "Prueba con una lista corta de canciones que conozcas bien. Elige una de las últimas como señal para ver por dónde vas. Si tardas más cuando te lavas el pelo, prepara una lista más larga para esos días."
+    },
+    {
+      "question": "¿Y si hoy solo conseguí dejar lista la toalla?",
+      "answer": "Déjala ahí. Si te apetece refrescarte un poco, prueba a lavarte con una toallita y a ponerte una camiseta limpia. La próxima vez que entres en el baño, la toalla ya estará en su sitio."
+    }
+  ],
+  "sources": [
+    {
+      "label": "East London NHS Foundation Trust sobre rutinas diarias y recordatorios visuales para personas con TDAH",
+      "url": "https://www.elft.nhs.uk/adult-adhd-services/support-available"
+    },
+    {
+      "label": "NHS Cheshire and Merseyside sobre cómo planificar y dividir las tareas en pasos (PDF, pág. 8)",
+      "url": "https://cheshireandmerseyside.nhs.uk/media/cfsbzbdg/adult-adhd-information-pack-final.pdf#page=8"
+    }
+  ],
+  "kind": "guides",
+  "related": [
+    "start-a-task-when-overwhelmed",
+    "morning-routine",
+    "restart-a-habit-after-a-break"
+  ]
+}

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="wall" x2=".4" y2="1">
+      <stop stop-color="#baa8e9"/><stop offset=".54" stop-color="#e6bbec"/><stop offset="1" stop-color="#ffdbc5"/>
+    </linearGradient>
+    <linearGradient id="desk" x2="0" y2="1">
+      <stop stop-color="#ffb582"/><stop offset=".95" stop-color="#ffdaa1"/>
+    </linearGradient>
+    <linearGradient id="planet" x2=".5" y2="1">
+      <stop stop-color="#fff098"/><stop offset=".54" stop-color="#ffc363"/><stop offset="1" stop-color="#ff8a6b"/>
+    </linearGradient>
+    <path id="twinkle" d="M0-11Q2-1 9 0Q1 2 0 11Q-2 1-9 0Q-1-2 0-11Z" fill="#fffce6"/>
+    <g id="star" stroke="#463a4b" stroke-width="3.6">
+      <path d="M0-17Q3-17 7-7L17-5Q21-4 11 6L12 16Q12 19 0 13L-11 17Q-14 18-11 5L-18-3Q-21-7-7-8Q-3-18 0-17Z" fill="#ffdb77"/>
+      <path d="M-10-3L-5-4L-2-8" stroke="#fff2b0" stroke-width="3"/>
+    </g>
+    <g id="wire" stroke="#393545" stroke-width="3">
+      <circle cx="0" cy="8" r="6" fill="#8578ad"/>
+      <rect x="-4" y="-15" width="8" height="25" rx="4" fill="#8adacb"/>
+      <path d="M-1-11V-6" stroke="#e1fff6" stroke-width="2"/>
+    </g>
+    <clipPath id="sphere"><circle r="60"/></clipPath>
+  </defs>
+  <path fill="url(#wall)" d="M0 0H600V360H0Z"/>
+  <!-- A mobile above the little astronomer's desk. -->
+  <g stroke="#514764" stroke-width="3.6">
+    <path d="M55 0V72M147 0V22M225 0V53M261 0V113"/>
+    <circle cx="55" cy="37" r="6" fill="#99eee6"/>
+    <circle cx="225" cy="28" r="5" fill="#f89bac"/>
+    <g transform="translate(33 -2) scale(.78)">
+    <path d="M156 25Q130 76 186 80A46 46 0 1 1 156 25Z" fill="#a579a3" opacity=".45" stroke="none" transform="translate(1 5)"/>
+    <path d="M156 25Q130 76 186 80A46 46 0 1 1 156 25Z" fill="#ffe280" stroke="#403647" stroke-width="4"/>
+    <path d="M109 55Q115 38 131 33" stroke="#fff1b4" stroke-width="6"/>
+    <path d="M116 75q5 5 10-1" stroke="#664756"/>
+    <ellipse cx="120" cy="84" rx="6" ry="3.5" fill="#ffad84" stroke="none"/>
+    <rect x="141" y="17" width="12" height="8" rx="4" fill="#f8a368"/>
+    </g>
+  </g>
+  <use href="#star" transform="translate(55 85) rotate(-8)"/>
+  <use href="#star" transform="translate(225 67) scale(.86) rotate(13)"/>
+  <use href="#star" transform="translate(261 124) scale(.68) rotate(-13)"/>
+  <g fill="#fff9de" opacity=".95">
+    <circle cx="26" cy="108" r="3"/><circle cx="79" cy="48" r="3"/><circle cx="196" cy="43" r="3"/>
+    <circle cx="234" cy="156" r="2.7"/><circle cx="556" cy="34" r="4"/><circle cx="581" cy="147" r="3"/>
+    <use href="#twinkle" x="23" y="38"/><use href="#twinkle" x="76" y="136"/>
+    <use href="#twinkle" x="189" y="61"/><use href="#twinkle" x="222" y="94"/>
+    <use href="#twinkle" x="282" y="36"/><use href="#twinkle" x="579" y="81"/>
+    <use href="#twinkle" x="34" y="187"/><use href="#twinkle" x="577" y="190"/>
+  </g>
+  <path d="M0 234H600V360H0Z" fill="url(#desk)"/>
+  <path d="M0 234H600" stroke="#4b3d40" stroke-width="4"/>
+  <path d="M0 239H600" stroke="#e18a69" stroke-width="4"/>
+  <path d="M0 274H600M0 320H600M58 274L86 234M428 320L453 360" stroke="#d88162" stroke-width="2.5" opacity=".72"/>
+  <path d="M3 259H30M42 259H50M14 296H58M37 332H121M151 332H159M220 342H268M273 301H316M542 344H590M573 254H590" stroke="#cc795c" stroke-width="3" opacity=".7"/>
+  <ellipse cx="155" cy="292" rx="126" ry="15" fill="#994044" opacity=".25"/>
+  <ellipse cx="427" cy="285" rx="149" ry="16" fill="#994044" opacity=".27"/>
+  <!-- A spiral sketchpad. The dashed pencil line crosses the unfinished part of the rings. -->
+  <g transform="translate(308 43) rotate(4)" stroke="#413643" stroke-width="4">
+    <rect x="-3" y="0" width="254" height="232" rx="14" fill="#9474cd"/>
+    <rect x="0" y="1" width="243" height="223" rx="11" fill="#f4ccaa"/>
+    <rect width="243" height="217" rx="10" fill="#fffbed"/>
+    <path d="M14 25H228" stroke="#e5ccb8" stroke-width="2.5"/>
+    <use href="#wire" x="23"/><use href="#wire" x="56"/><use href="#wire" x="89"/>
+    <use href="#wire" x="122"/><use href="#wire" x="155"/><use href="#wire" x="188"/><use href="#wire" x="221"/>
+    <g transform="translate(122 116) rotate(-25)">
+      <ellipse rx="98" ry="25" fill="#ade8db"/>
+      <ellipse rx="80" ry="15" stroke-width="3" fill="#fffbed"/>
+      <circle r="60" fill="url(#planet)"/>
+      <g clip-path="url(#sphere)" stroke="none">
+        <path d="M-60-47Q1-28 61-47L61-32Q-5-14-60-33Z" fill="#ed9354"/>
+        <path d="M-65-27Q-4-12 65-25V-18Q-8-3-65-20Z" fill="#ffe897"/>
+        <path d="M-65 22Q-3 45 65 24V31Q7 52-65 35Z" fill="#ffdb81"/>
+        <path d="M15-60Q46-38 40-4Q41 37-22 62L65 64L64-62Z" fill="#ce5362" opacity=".25"/>
+        <path d="M-51-6Q-45-34-17-46" stroke="#fff3b5" stroke-width="6"/>
+      </g>
+      <circle r="60"/>
+      <path d="M-98 0A98 25 0 0 0 98 0H80A80 15 0 0 1-80 0Z" stroke="none" fill="#ade8db"/>
+      <path d="M-98 0A98 25 0 0 0 98 0"/>
+      <path d="M-80 0A80 15 0 0 0 80 0" stroke-width="3"/>
+      <path d="M-47 18Q-2 24 41 19" stroke="#e7fff2" stroke-width="3.5"/>
+      <path d="M-53-20Q-14-27 19-23" opacity=".54" stroke-width="2.3" stroke-dasharray="5 6"/>
+    </g>
+    <use href="#star" transform="translate(210 160) rotate(11) scale(.71)"/>
+    <path d="M41 69V87M33 78H49M176 187V197M171 192H181M213 37V49M207 43H219" stroke="#a797cc" stroke-width="3.5"/>
+    <path d="M47 188Q51 180 58 184Q65 188 66 182Q70 174 76 180M24 103L32 101M194 133L201 131" stroke="#a399ad" stroke-width="2.5"/>
+    <!-- A folded paper arrow pointing at the part to erase. -->
+    <g transform="translate(77 70) rotate(29)">
+      <path d="M-87-11H-4V-22L36 2L-4 26V15H-77Z" fill="#bb7a70" opacity=".32" stroke="none" transform="translate(2 5)"/>
+      <path d="M-85-12H-4V-25L34 0L-4 24V12H-78Z" fill="#ffdf5e" stroke-width="3.6"/>
+      <path d="M-85-12L-78 12L-57-12Z" fill="#ffab58" stroke-width="3"/>
+      <path d="M-46-5H-10" stroke="#fff5a2"/>
+    </g>
+  </g>
+  <!-- Pencil and eraser -->
+  <ellipse cx="375" cy="331" rx="102" ry="7" fill="#a04549" opacity=".23"/>
+  <g transform="translate(271 319) rotate(2)" stroke="#413643" stroke-width="3.6">
+    <path d="M0 0L34-10H183Q194-10 194 0Q194 10 183 10H34Z" fill="#61caca"/>
+    <path d="M0 0L34-10L31-5L35 0L31 6L34 10Z" fill="#ffedbb" stroke-width="2.5"/>
+    <path d="M0 0L12-3V3Z" fill="#423644" stroke-width="2.5"/>
+    <path d="M169-10H184Q194-10 194 0Q194 10 184 10H169Z" fill="#ff959b"/>
+    <path d="M155-10H169V10H155Z" fill="#ffe399" stroke-width="3"/>
+    <path d="M43-4H147" stroke="#b2f7eb"/>
+  </g>
+  <ellipse cx="522" cy="327" rx="38" ry="7" fill="#a04549" opacity=".23"/>
+  <g transform="translate(484 307) rotate(-10)" stroke="#453847" stroke-width="3.5">
+    <rect y="6" width="66" height="24" rx="8" fill="#db7688"/>
+    <rect width="66" height="24" rx="8" fill="#ffa6a0"/>
+    <path d="M27 0H54V30H27Z" fill="#fff0cd" stroke-width="2.8"/>
+    <path d="M7 6H18M34 6H46" stroke="#fff" stroke-width="3" opacity=".84"/>
+  </g>
+</svg>

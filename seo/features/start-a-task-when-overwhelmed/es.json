@@ -1,0 +1,77 @@
+{
+  "slug": "como-empezar-una-tarea-cuando-todo-te-abruma",
+  "title": "Cómo empezar una tarea cuando todo te abruma",
+  "metaTitle": "Cómo empezar una tarea cuando todo te abruma",
+  "keyword": "cómo empezar una tarea cuando todo te abruma",
+  "description": "Prueba un primer paso de dos minutos para lavar los platos, estudiar, contestar un correo atrasado o solicitar un empleo. Adapta la lista a tu día.",
+  "topic": "Concentración y estudio",
+  "action": "Elige el primer paso",
+  "jump": [
+    [
+      "Qué falta decidir",
+      0
+    ],
+    [
+      "Los platos",
+      1
+    ],
+    [
+      "El estudio",
+      2
+    ]
+  ],
+  "intro": "Piensa en algo que podría quedar un poco mejor en dos minutos. Una taza limpia. Una fecha de entrega en el calendario. La primera frase de una respuesta. Elige el ejemplo que más se parezca a lo que tienes por delante.",
+  "sections": [
+    {
+      "heading": "Averigua qué decisión se esconde en la tarea",
+      "body": "«Contestar ese correo» parece una sola tarea. Lo abres y recuerdas que para responder tienes que elegir una fecha, comprobar si hay trenes tan tarde y ver cómo decir que después prefieres irte a casa. Con razón lo cierras una y otra vez.\n\n¿Qué harías si alguien tomara una sola de esas decisiones por ti? Si supieras qué noche tienes libre, mirarías el horario del tren. Ya tienes por dónde empezar. Abre el calendario en la semana que te interesa y busca una noche libre. Lo demás puede esperar un minuto."
+    },
+    {
+      "heading": "El fregadero está lleno y no cabe ni un plato limpio",
+      "body": "Imagínate mañana por la mañana. ¿Qué vas a buscar primero? Si es tu taza favorita, hazle un sitio para que se seque. Si el escurridor está lleno, basta con doblar un paño de cocina y dejarlo al lado del fregadero.\n\nLava la taza, enjuágala y ponla sobre el paño. Si te apetece seguir, prueba con la cucharita que usas para revolver el café. Esa sartén que hay que frotar a fondo puede quedar para otro momento. Aunque pares aquí, mañana podrás prepararte el café."
+    },
+    {
+      "heading": "Una sesión de estudio que sigues dejando para después",
+      "body": "Abre la tarea y busca la primera instrucción. Si la hoja de ejercicios empieza con «Compara los dos gráficos», copia esas palabras en una hoja en blanco. Subraya «compara». ¿En qué podrías fijarte en los dos gráficos?\n\nPodrías escribir «¿Dónde empieza cada línea?». Ya tienes una pregunta que puedes responder mirando la página. Si los gráficos están en un libro que dejaste en la escuela, ponte un recordatorio para llevarlo a casa. Así te ahorras otra tarde de abrir el archivo y quedarte en el mismo punto."
+    },
+    {
+      "heading": "Un correo que lleva demasiado tiempo sin respuesta",
+      "body": "Lee una vez el último mensaje. Busca una pregunta que puedas contestar con lo que ya sabes. Escribe la respuesta en un borrador, aunque te resulte raro saltarte el saludo.\n\nPor ejemplo, «El jueves me viene bien. Puedo llegar a las seis». Si todavía falta decidir qué hacer para la cena, añade «Le pregunto a Álex por la comida y mañana te cuento». Elige un plazo que puedas cumplir. Si quieres, añade una disculpa breve. Revisa los detalles y decide si el borrador está listo para enviar."
+    },
+    {
+      "heading": "Una solicitud de empleo con mil detalles pendientes",
+      "body": "Ve directamente a la oferta que guardaste. Anota en el calendario el día y la hora de cierre de la convocatoria y pega el enlace en el mismo evento. Si no hay fecha límite, elige cuándo volver a mirarla.\n\nPara dar un segundo paso pequeño, busca un requisito que ya cumplas. Debajo de «Experiencia en atención al cliente» podrías escribir «Le enseñé a un cliente nuevo a repetir un pedido por teléfono». Guarda la frase bajo el nombre de la empresa. Cuando vuelvas a la carta de presentación, tendrás una experiencia concreta que contar."
+    },
+    {
+      "heading": "Cuando se cumplan los dos minutos",
+      "body": "Mira qué ha cambiado. ¿Te haría la vida más fácil dar un paso más o prefieres dejarlo aquí? Las dos opciones encajan en el plan. Si cada vez que pones el temporizador acabas trabajando una hora, la próxima vez que te prometas solo dos minutos quizá te cueste creértelo.\n\nPrueba a dejar una nota breve justo donde vas a retomar la tarea. «Abrir el segundo gráfico y comprobar dónde empieza la línea» te indica dónde mirar. En un día con poco tiempo, incluso un lápiz que apunte a la siguiente línea puede bastar."
+    }
+  ],
+  "steps": [
+    "Elige algo que vayas a usar o necesitar pronto.",
+    "Busca lo primero que puedas hacer aquí mismo.",
+    "Dedícale dos minutos como máximo.",
+    "Guarda lo que hayas hecho, aunque sea un borrador.",
+    "Decide si prefieres parar o dar otro paso."
+  ],
+  "tip": "Si pensar en toda la cocina te abruma, pregúntate qué te gustaría encontrar limpio mañana por la mañana. Puedes ir directamente a la taza.",
+  "question": "¿Y si todo lo de mi lista parece igual de urgente?",
+  "answer": "Piensa si hay alguien que necesite algo de ti para poder empezar. Enviar un archivo o confirmar una hora podría dejarle la tarde libre. Si nadie espera nada de ti, elige la tarea que te haría más fácil la próxima hora.",
+  "faqs": [
+    {
+      "question": "¿Y si me faltan datos?",
+      "answer": "Escribe la pregunta más breve que te permita avanzar. Con «¿Qué versión del formulario debo usar?» la otra persona ya sabe cómo ayudarte. Mientras esperas, deja un recordatorio junto al borrador para saber cuándo volver a preguntar."
+    },
+    {
+      "question": "¿Puedo probarlo sin temporizador?",
+      "answer": "Sí. Elige algo concreto que te indique cuándo parar. Puede ser una taza, un sobre o la primera frase de un documento. Cuando termines esa parte, deja lo que tengas en las manos un momento y decide qué te apetece hacer después."
+    }
+  ],
+  "sources": [],
+  "kind": "guides",
+  "related": [
+    "how-long-to-set-a-study-timer",
+    "finish-a-load-of-laundry",
+    "journal-prompts-for-a-busy-mind"
+  ]
+}

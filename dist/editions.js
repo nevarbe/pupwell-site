@@ -38,3 +38,15 @@
     update();
   }
 })();
+const localeMenu=document.querySelector('details.edition-switch');
+if(localeMenu){
+  document.addEventListener('click',event=>{
+    if(!localeMenu.contains(event.target)) localeMenu.open=false;
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && localeMenu.open){
+      localeMenu.open=false;
+      localeMenu.querySelector('summary').focus();
+    }
+  });
+}

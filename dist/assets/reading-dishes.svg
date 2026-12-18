@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="plaster" x2=".15" y2="1">
+      <stop stop-color="#ffefca"/><stop offset="1" stop-color="#ffcdac"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#efb078"/><stop offset="1" stop-color="#ffdc9b"/>
+    </linearGradient>
+    <linearGradient id="outdoors" x2="0" y2="1">
+      <stop stop-color="#87d1ea"/><stop offset="1" stop-color="#cff7f2"/>
+    </linearGradient>
+    <pattern id="backsplash" patternUnits="userSpaceOnUse" width="43" height="43" x="5" y="6">
+      <rect width="43" height="43" fill="#e1f4e0"/>
+      <rect x="1.25" y="1.25" width="40.5" height="40.5" fill="#96d8ba" rx="4"/>
+      <path d="M8 15V9Q8 8 10 8H23" stroke="#c0ecd0" stroke-width="2.6"/>
+    </pattern>
+    <path id="shine" fill="#ffffe4" d="M0-16Q2-2 11 0Q2 2 0 16Q-2 2-11 0Q-2-2 0-16Z"/>
+    <g id="plate" stroke="#34434e" stroke-width="4">
+      <path d="M-72 0Q-69 20-17 22H17Q69 20 72 0Z" fill="#d8ecf5"/>
+      <ellipse rx="72" ry="11" fill="#fffbee"/>
+      <ellipse rx="58" ry="6.5" stroke="#5999d5" stroke-width="3"/>
+    </g>
+    <g id="sprig" stroke="#355449" stroke-width="3.5">
+      <path d="M0 15C-41 9-26-26 0-15C26-26 41 9 0 15Z" fill="#74bf7a"/>
+      <path d="M0 23Q0 0-12-5M-2 7Q1-4 10-7"/>
+    </g>
+    <g id="flower" fill="#fffae7">
+      <path d="M-6-7C-13-24 13-24 6-7C21-16 26 7 10 4C24 17 2 26 0 10C-2 26-24 17-10 4C-26 7-21-16-6-7Z"/>
+      <circle r="6" fill="#ffca52"/>
+    </g>
+  </defs>
+  <!-- A sunny kitchen wall and a wooden tabletop -->
+  <rect width="600" height="238" fill="url(#plaster)"/>
+  <path d="M0 135H600V235H0Z" fill="url(#backsplash)"/>
+  <path d="M0 134H600" stroke="#6bb097" stroke-width="4"/>
+  <path d="M95 0H182L354 236H241ZM205 0H233L425 236H381Z" fill="#fffbd3" opacity=".52"/>
+  <path d="M0 229H600V360H0Z" fill="url(#wood)"/>
+  <path d="M0 229H600" stroke="#485651" stroke-width="4"/>
+  <path d="M0 238H600M0 274H600M0 324H600M105 274L63 324M450 274L411 238M387 324L408 360M193 310h22m9 0h7m195 29h29m9 0h10M35 345h45m11 0h15m60-10h17" stroke="#cb8755" opacity=".58" stroke-width="2.5"/>
+  <path d="M242 232H352L542 360H295ZM383 232H424L600 326V360Z" fill="#fff6c8" opacity=".53"/>
+  <!-- Open view through the window -->
+  <g stroke="#414b43" stroke-width="4">
+    <rect x="24" y="-20" width="192" height="145" rx="8" fill="#eca368"/>
+    <path d="M36-2V115H204V-2" fill="url(#outdoors)" stroke-width="3"/>
+    <circle cx="148" cy="39" r="23" fill="#fff3a0" stroke="none"/>
+    <path d="M37 59Q44 48 54 51C60 28 85 27 90 46Q110 45 111 61H37ZM151 73Q155 62 167 64Q178 42 196 56L203 54V73Z" fill="#fffef3" stroke="none"/>
+    <path d="M37 92L68 68L103 97L132 82L154 101L203 74V114H37Z" fill="#73bcb1" stroke="none"/>
+    <path d="M37 104Q55 82 76 102Q104 85 119 103Q148 84 171 105Q185 92 203 91V114H37Z" fill="#b8d984" stroke="none"/>
+    <path d="M88-4V115H99V-4" fill="#ffca82" stroke-width="3.5"/>
+    <rect x="14" y="117" width="211" height="15" rx="6" fill="#ffd594"/>
+  </g>
+  <!-- A hanging rail and a striped dish towel -->
+  <g stroke="#354849" stroke-width="4">
+    <rect x="399" y="27" width="220" height="12" rx="6" fill="#c5875e"/>
+    <rect x="414" y="24" width="15" height="20" rx="6" fill="#ffd692"/>
+    <path d="M495 36Q497 21 516 21H568Q581 21 581 39L574 154L492 147Z" fill="#6289bc"/>
+    <path d="M491 39Q492 20 507 20H570Q558 24 558 44L553 170L485 166Z" fill="#e0f3ff"/>
+    <path d="M489 145L550 149M489 155L550 159M510 28L505 122M529 28L524 122" stroke="#76a2da" stroke-width="5"/>
+    <path d="M461 33Q447 15 444 32Q442 43 451 48V59" stroke-width="3.6"/>
+    <path d="M445 64Q451 50 457 64L456 118C478 138 462 160 451 160C438 160 424 138 446 118Z" fill="#ffce84"/>
+    <path d="M451 73V111M445 141Q442 134 449 130" stroke="#c88045" stroke-width="3.4"/>
+  </g>
+  <use xlink:href="#shine" transform="translate(255 48)"/>
+  <use xlink:href="#shine" transform="translate(369 100) scale(.73)"/>
+  <use xlink:href="#shine" transform="translate(393 70) scale(.5)"/>
+  <!-- A little basil plant in the window -->
+  <g transform="translate(183 86)">
+    <use xlink:href="#sprig" transform="translate(-17 -6) rotate(-51) scale(.7)"/>
+    <use xlink:href="#sprig" transform="translate(19 -7) rotate(52) scale(.76)"/>
+    <use xlink:href="#sprig" transform="translate(0 -24) scale(.72)"/>
+    <g stroke="#3b4942" stroke-width="3.5">
+      <path d="M-21 7L-16 26Q-15 31-10 31H10Q15 31 16 26L21 7Z" fill="#e88767"/>
+      <rect x="-24" y="-1" width="48" height="12" rx="5" fill="#ffaa89"/>
+    </g>
+  </g>
+  <!-- A stack of porcelain plates and a coral breakfast bowl -->
+  <g transform="translate(106 259)">
+    <ellipse cy="24" rx="92" ry="15" fill="#a86247" opacity=".26"/>
+    <use xlink:href="#plate"/>
+    <use xlink:href="#plate" transform="translate(7 -13)"/>
+    <use xlink:href="#plate" transform="translate(1 -26)"/>
+    <g stroke="#36454c" stroke-width="4">
+      <rect x="-27" y="-39" width="55" height="14" rx="5" fill="#ffbb9e"/>
+      <path d="M-63-81Q-58-31 0-31Q58-31 63-81Z" fill="#f78072"/>
+      <path d="M-52-61Q-1-43 52-61" stroke="#ffc99d" stroke-width="5"/>
+      <path d="M-44-50Q0-35 44-50" stroke="#ffedbb" stroke-width="3"/>
+      <ellipse cy="-81" rx="63" ry="14" fill="#fff3e2"/>
+      <path d="M-49-82Q-1-96 49-82Q-1-67-49-82Z" fill="#f2bc9f" stroke="none"/>
+      <path d="M-13-78L-53-123Q-63-133-69-125Q-74-120-65-112L-29-77Z" fill="#cadfe4" stroke-width="3.6"/>
+      <path d="M-62-122L-52-112" stroke="white" stroke-width="3.5"/>
+    </g>
+  </g>
+  <!-- A little tray and a mug with a daisy -->
+  <g transform="translate(492 270)">
+    <ellipse cy="29" rx="97" ry="13" fill="#a86247" opacity=".25"/>
+    <g stroke="#374745" stroke-width="4">
+      <path d="M-78-16H63L94 10Q98 19 87 24H-81Q-97 23-92 10Z" fill="#bb7d4e"/>
+      <path d="M-71-21H62Q67-21 72-16L94 7Q99 15 84 15H-82Q-98 15-92 6L-80-15Q-77-21-71-21Z" fill="#ffe197"/>
+      <path d="M-68-12H60L76 5H-78Z" fill="#efaf61" stroke="#ca7d45" stroke-width="3"/>
+      <path d="M28-61C79-91 83-14 27-21L27-34C65-33 61-68 28-46Z" fill="#ffcc63"/>
+      <path d="M-57-72L-53-18Q-51-1-33 0H15Q32-1 33-18L37-72Z" fill="#ffc04e"/>
+      <path d="M25-63L22-22Q21-9 10-4H14Q29-4 30-19L33-63Z" fill="#ea9039" stroke="none"/>
+      <ellipse cx="-10" cy="-72" rx="47" ry="12" fill="#fff6df"/>
+      <ellipse cx="-10" cy="-72" rx="35" ry="6.3" fill="#e8a55a" stroke="none"/>
+      <path d="M-45-52L-43-28" stroke="#ffeda4" stroke-width="5.5"/>
+      <use xlink:href="#flower" transform="translate(-11 -34) rotate(10) scale(.94)" stroke="none"/>
+    </g>
+  </g>
+  <use xlink:href="#shine" transform="translate(179 158) scale(.75)"/>
+  <use xlink:href="#shine" transform="translate(418 194)"/>
+  <ellipse cx="304" cy="292" rx="105" ry="13" fill="#ac613e" opacity=".25"/>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#ffe1a7"/><stop offset="1" stop-color="#fff4d3"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#84d5e8"/><stop offset=".72" stop-color="#fff6d1"/>
+    </linearGradient>
+    <linearGradient id="seat" x2="0" y2="1">
+      <stop stop-color="#ea8d72"/><stop offset=".65" stop-color="#ffb994"/><stop offset="1" stop-color="#f48e7e"/>
+    </linearGradient>
+    <linearGradient id="bag" x1=".15" y1=".05" x2=".64" y2=".94">
+      <stop stop-color="#ffe07a"/><stop offset="1" stop-color="#eba640"/>
+    </linearGradient>
+    <linearGradient id="flask" x2="1" y2=".035">
+      <stop stop-color="#75cfdf"/><stop offset=".37" stop-color="#aff5eb"/><stop offset=".74" stop-color="#58cddf"/><stop offset="1" stop-color="#39adc8"/>
+    </linearGradient>
+    <clipPath id="window"><path d="M34 15H543V155Q543 185 513 185H69Q34 185 34 152Z"/></clipPath>
+    <path id="spark" d="M0-14Q2-1 11 0Q1 2 0 14Q-2 2-11 0Q-2-1 0-14Z" fill="#fffdf0"/>
+    <g id="building" stroke="#679998" stroke-width="2.3">
+      <path d="M-17 51V-6H17V51" fill="#f9efd0"/>
+      <path d="M-19-5V-12H19V-5Z" fill="#ec9781"/>
+      <path d="M-9 6H-4M5 6H9M-9 17H-4M5 17H9M-9 28H-4M5 28H9" stroke-width="5"/>
+    </g>
+    <g id="bush" stroke-width="2.7">
+      <path d="M-41 0Q-44-23-25-24Q-17-49 7-36Q19-33 20-19Q39-20 43 0" fill="#95cd89" stroke="#548d72"/>
+      <path d="M-18-21Q-15-29-5-29M-26-10L-23-14" stroke="#c9ed9f" stroke-width="4"/>
+    </g>
+  </defs>
+  <!-- A sunlit train window, with houses passing beyond the hedge. -->
+  <path d="M0 0H600V360H0Z" fill="url(#cream)"/>
+  <path d="M14-10V149Q14 206 67 206H510Q563 206 563 150V-10" stroke="#524f45" stroke-width="4.5" fill="#e6b475"/>
+  <path d="M23-8V149Q23 195 67 195H510Q553 195 553 149V-8" stroke="#986a4a" stroke-width="3" fill="#fff7de"/>
+  <g clip-path="url(#window)">
+    <path d="M33 0H545V185H33Z" fill="url(#sky)"/>
+    <circle cx="151" cy="62" r="56" fill="#fff9c6" opacity=".45"/>
+    <circle cx="151" cy="62" r="36" fill="#ffdc63" stroke="#c99945" stroke-width="3.2"/>
+    <path d="M128 47Q133 39 145 36" stroke="#fff8b5" stroke-width="5"/>
+    <path d="M27 79Q26 63 44 64Q47 37 74 42Q92 44 94 62Q110 54 119 70Q134 69 138 79ZM196 64Q198 47 214 50Q218 30 238 34Q247 35 253 47Q271 45 273 59L288 64Z" fill="#fffdf2"/>
+    <path d="M48 92H96M121 91H131M203 74H237" stroke="#fffdf2" stroke-width="4"/>
+    <path d="M28 125Q118 75 172 101T292 96Q359 60 425 97T555 76V189H28Z" fill="#9fccc0" stroke="#76ae9d" stroke-width="3"/>
+    <use xlink:href="#building" transform="translate(64 120)"/>
+    <use xlink:href="#building" transform="translate(108 104) scale(.91)"/>
+    <use xlink:href="#building" transform="translate(175 130)"/>
+    <use xlink:href="#building" transform="translate(226 106) scale(.92)"/>
+    <use xlink:href="#building" transform="translate(264 122)"/>
+    <path d="M33 145H550V189H33Z" fill="#95cd89"/>
+    <use xlink:href="#bush" transform="translate(51 161)"/>
+    <use xlink:href="#bush" transform="translate(115 168)"/>
+    <use xlink:href="#bush" transform="translate(183 151)"/>
+    <use xlink:href="#bush" transform="translate(247 174) scale(1.25)"/>
+    <path d="M42 157H75M224 169H255M263 169H279" stroke="#d7ee9c" stroke-width="4"/>
+    <path d="M92 10H121L11 145V110ZM135 10H144L22 166V152ZM371 10H422L287 196H230Z" fill="#fff" opacity=".19"/>
+  </g>
+  <path d="M34 0V152Q34 185 69 185H513Q543 185 543 155V0" stroke="#474b46" stroke-width="4"/>
+  <path d="M12 0H565V10H12Z" fill="#f7c786" stroke="#554438" stroke-width="3.5"/>
+  <path d="M582 2V189M572 51V85" stroke="#d49360" stroke-width="4"/>
+  <!-- Upholstered seat and two soft contact shadows. -->
+  <g stroke="#463938" stroke-width="4">
+    <path d="M-6 176Q125 170 288 176T606 176V260H-6Z" fill="#f09073"/>
+    <path d="M-4 186Q157 182 285 186T605 186" stroke="#ffd69c" stroke-width="6"/>
+    <path d="M15 212H584M17 218H570" stroke="#d36957" stroke-width="3"/>
+    <path d="M-9 256Q-9 237 10 237H590Q609 237 609 256V368H-9Z" fill="url(#seat)"/>
+    <path d="M-5 313Q150 317 286 312T604 313V368H-5Z" fill="#db705e"/>
+    <path d="M0 321Q152 325 286 320T600 321" stroke="#fb9e79" stroke-width="5"/>
+    <path d="M19 337H577" stroke="#ad5748" stroke-width="2.7" stroke-dasharray="10 11"/>
+  </g>
+  <ellipse cx="144" cy="283" rx="119" ry="15" fill="#8c4338" opacity=".28"/>
+  <ellipse cx="426" cy="289" rx="151" ry="16" fill="#8c4338" opacity=".32"/>
+  <!-- Canvas backpack, with the shoulder strap tucked behind it. -->
+  <g stroke="#38383d" stroke-width="4.5">
+    <path d="M401 52Q401 20 429 20Q456 20 457 53H443Q442 34 429 34Q416 34 416 52Z" fill="#746ba7"/>
+    <path d="M489 80Q552 75 562 151Q569 192 553 246L533 240Q549 181 539 141Q532 100 495 104Z" fill="#7971aa"/>
+    <path d="M528 108Q568 139 548 213" stroke="#b7a5d8" stroke-width="4"/>
+    <path d="M321 266L322 144Q327 50 416 43Q505 34 526 132L543 256Q546 283 520 286H351Q321 287 321 266Z" fill="#b18b49"/>
+    <path d="M360 257L362 151Q357 77 410 49Q498 31 523 121L543 255Q546 286 516 286H387Q359 286 360 257Z" fill="url(#bag)"/>
+    <path d="M388 151Q379 72 433 59Q493 54 509 131L516 169" stroke="#98623e" stroke-width="3.3"/>
+    <path d="M400 93Q424 47 471 76" stroke="#ffefab" stroke-width="6"/>
+    <path d="M360 256Q437 261 542 253V266Q539 287 519 287H385Q359 286 360 256Z" fill="#8077b9"/>
+    <path d="M496 88L507 105Q510 112 503 114L497 116Q491 117 489 110L486 97Z" fill="#e9f6e8" stroke-width="3.5"/>
+    <path d="M496 108L493 102" stroke-width="3"/>
+    <path d="M382 198Q382 169 405 165L491 161Q516 161 519 185L524 234Q524 252 504 253L407 257Q382 258 382 236Z" fill="#ffc963"/>
+    <path d="M391 190L518 185" stroke-width="3.5"/>
+    <path d="M408 176L480 172" stroke="#ffed94" stroke-width="5"/>
+    <path d="M477 187L472 206Q472 213 481 212L489 211Q495 210 492 203L485 187Z" fill="#fa9375" stroke-width="3"/>
+    <path d="M397 243Q455 248 515 240" stroke="#c77842" stroke-width="2.6" stroke-dasharray="5 7"/>
+    <!-- Stitched mountain badge. -->
+    <circle cx="446" cy="119" r="30" fill="#fff8df" stroke-width="3.6"/>
+    <circle cx="446" cy="119" r="23" fill="#a2dfde" stroke="#79664a" stroke-width="2.5"/>
+    <circle cx="455" cy="111" r="6" fill="#fff39c" stroke="none"/>
+    <path d="M424 125L439 105L452 122L460 116L468 125Q461 142 446 142Q430 142 424 125Z" fill="#78bd89" stroke-width="2.7"/>
+    <path d="M431 116L439 105L448 117L442 115L438 118Z" fill="#fffbef" stroke-width="2.1"/>
+  </g>
+  <!-- The aqua bottle goes into the side pocket. -->
+  <g transform="rotate(-5 337 200)" stroke="#333c40" stroke-width="4.6">
+    <path d="M302 85C292 72 269 72 271 48Q272 30 287 33Q304 37 317 67" stroke="#f58465" stroke-width="13"/>
+    <path d="M300 85C289 79 260 70 265 46Q268 24 287 26Q309 30 324 66M304 72Q276 61 278 48Q279 36 289 41Q295 43 305 65" stroke-width="3.9"/>
+    <path d="M303 109V91H361V109L377 128Q382 136 382 153V258Q382 276 366 276H297Q281 276 281 258V152Q281 135 286 129Z" fill="url(#flask)"/>
+    <path d="M295 163V144Q295 136 307 127M295 175V187" stroke="#e6fff0" stroke-width="7"/>
+    <path d="M369 150V192" stroke="#38adc1" stroke-width="5"/>
+    <path d="M300 108H364" stroke-width="3.4"/>
+    <rect x="294" y="63" width="76" height="36" rx="9" fill="#ff886e"/>
+    <path d="M296 89H368" stroke="#c15c4e" stroke-width="3"/>
+    <path d="M304 75H319M328 75H330" stroke="#ffd3a0" stroke-width="5.5"/>
+    <path d="M350 73V81M358 73V81" stroke="#b05145" stroke-width="3.2"/>
+    <path d="M331 133Q335 141 344 152C364 180 306 190 313 159Q315 153 331 133Z" fill="#fffceb" stroke-width="3.6"/>
+    <path d="M321 163Q321 170 328 170" stroke="#45bccb" stroke-width="3.7"/>
+  </g>
+  <g stroke="#3b3740" stroke-width="4.6">
+    <path d="M275 198Q327 211 389 192L392 261Q393 285 371 288H307Q283 287 280 263Z" fill="#9a8bcc"/>
+    <path d="M275 192Q325 204 389 187L392 204Q326 222 275 209Z" fill="#c4b2ee"/>
+    <path d="M294 224Q294 271 305 273M378 217L379 256" stroke="#71609f" stroke-width="3.3"/>
+    <path d="M308 278L372 277" stroke="#d7bff9" stroke-width="3.2" stroke-dasharray="5 8"/>
+    <path d="M332 229C320 210 298 234 334 254C367 229 343 214 332 229Z" fill="#ff967d" stroke-width="3.4"/>
+  </g>
+  <use xlink:href="#spark" transform="translate(258 110) scale(1.12)"/>
+  <use xlink:href="#spark" transform="translate(227 85) scale(.6)"/>
+  <use xlink:href="#spark" transform="translate(536 59)"/>
+  <use xlink:href="#spark" transform="translate(580 218) scale(.85)"/>
+  <use xlink:href="#spark" transform="translate(31 136) scale(.8)"/>
+</svg>

@@ -11,19 +11,23 @@
       const day = Math.floor(minutes / 1440);
       const time = minutes - day * 1440;
       const hour = Math.floor(time / 60);
+      if (wash.dataset.ago) return String(hour).padStart(2,'0') + ':' + String(time % 60).padStart(2,'0') +
+        (day < 0 ? ' ' + wash.dataset.ago.split('/')[-day-1] : '');
       return (hour % 12 || 12) + ':' + String(time % 60).padStart(2,'0') +
         (hour < 12 ? ' am' : ' pm') + (day === 0 ? '' : day === -1 ? ' the day before' : ' two days before');
     };
     const updateWash = () => {
       if (![finish, washing, drying].every(field => field.validity.valid)) {
-        output.textContent = 'Choose a finish time and enter 1 to 720 whole minutes for each cycle.';
+        output.textContent = wash.dataset.error || 'Choose a finish time and enter 1 to 720 whole minutes for each cycle.';
         return;
       }
       const check = finish.valueAsNumber / 60000 - 20;
       const move = check - drying.valueAsNumber - 5;
       const start = move - washing.valueAsNumber;
       output.replaceChildren();
-      for (const [name, time] of [['Start washing', start], ['Move the load', move], ['Check the dryer', check]]) {
+      const names = wash.dataset.labels?.split('/') || ['Start washing','Move the load','Check the dryer'];
+      for (const [i,time] of [start,move,check].entries()) {
+        const name = names[i];
         const row = document.createElement('span');
         const label = document.createElement('strong');
         label.textContent = name;
@@ -39,7 +43,10 @@
   if (retry) {
     const printPlan = () => {
       const [when, what] = all('input', retry).map(field => field.value.trim() || '________________');
-      one('.try-print').textContent = 'The next time I ' + when + ', I’ll ' + what + '.';
+      const labels = all('label',retry).map(l=>l.textContent.trim());
+      one('.try-print').textContent = document.documentElement.lang!=='en'
+        ? labels[0]+' '+when+' · '+labels[1]+' '+what
+        : 'The next time I ' + when + ', I’ll ' + what + '.';
     };
     retry.hidden = false;
     retry.addEventListener('input', printPlan);
@@ -101,7 +108,7 @@
       const message = messages[choice];
       try {
         await navigator.clipboard.writeText(message.textContent);
-        if (!message.hidden) status.textContent='Copied. Ready to paste.';
+        if (!message.hidden) status.textContent=status.dataset.success||'Copied. Ready to paste.';
       } catch {
         if (message.hidden) return;
         const range=document.createRange();
@@ -109,7 +116,7 @@
         const selection=window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        status.textContent='Text selected. Choose Copy on your device.';
+        status.textContent=status.dataset.fallback||'Text selected. Choose Copy on your device.';
       }
     });
   }

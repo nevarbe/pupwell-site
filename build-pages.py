@@ -95,6 +95,12 @@ def render(page, code, strings):
                         '<script defer src="/languages.js?v=2"></script></head>')
     if page == 'error':
         html = html.replace('<title>', '<meta name="robots" content="noindex"><title>')
+    if page == 'support' and code in ('es','fr','ja'):
+        resources = {'es':('/es/recursos/','Ver guías, listas y herramientas gratuitas'),
+                     'fr':('/fr/ressources/','Découvrir les guides, listes et outils gratuits'),
+                     'ja':('/ja/resources/','無料のガイドやチェックリスト、ツールを見る')}
+        path, label = resources[code]
+        html = html.replace('</main>', f'<p><a href="{path}">{label}</a></p></main>')
     if code == 'de' and page == 'support':
         html = html.replace('</main>', '<p>Suchst du eine Idee für den Alltag? <a href="/de/ressourcen/">Hier findest du kostenlose Ratgeber und Checklisten.</a></p></main>')
     if code == 'en' and page == 'support':

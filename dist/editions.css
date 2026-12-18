@@ -2,12 +2,31 @@
 .scene-morning .layer-1{width:43%;left:28.5%;bottom:3.5%}
 .scene-prompts .layer-1{width:52%;left:24%;bottom:5.2%}
 .scene-tracker .layer-1{width:49%;left:0;bottom:1%}
+.scene-bottle .layer-1{width:49%;left:0;bottom:7%}
+.scene-refocus .layer-1{width:41.17%;left:5.5%;top:18.33%;bottom:auto}
+.scene-dishes .layer-1{width:42%;left:29%;bottom:4%}
+.story-bottle{--wash:#dff3fa;--accent:#145571}
+.story-refocus{--wash:#ede6ff;--accent:#52427d}
+.story-dishes{--wash:#ffedd8;--accent:#774615}
 .story-morning{--wash:#fff0cf;--accent:#774615}
 .story-prompts{--wash:#ede6ff;--accent:#52427d}
 .story-tracker{--wash:#daf2e4;--accent:#255a45}
 .topbar{gap:12px}
 .edition-switch{font-size:14px;font-weight:700;margin-left:auto;padding:8px 12px;border-radius:24px;background:#f0f2e8;color:#385239}
+.edition-switch{position:relative;z-index:3;flex-shrink:0}
+.edition-switch summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none}
+.edition-switch summary::-webkit-details-marker{display:none}
+.edition-switch div{position:absolute;top:calc(100% + 7px);right:0;min-width:148px;padding:6px;background:#fffef9;border:1px solid #dad9cd;box-shadow:0 8px 24px #38250d18;border-radius:18px}
+.edition-switch div a{display:block;padding:12px;border-radius:12px}
+.edition-switch div a:is(:hover,:focus){background:#edf4e5}
 .edition-switch b{display:none}
+:lang(ja) :is(h1,h2,h3,p,a,label,button,summary){line-break:strict;word-break:normal;letter-spacing:normal}
+html:lang(ja) body{font-family:Manrope,"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",sans-serif}
+html:lang(ja) body :is(.story-intro,.story-copy,.hero-copy,.prose) :is(h1,h2,h3){letter-spacing:0;line-height:1.36;word-break:auto-phrase}
+html:lang(ja) body .prose p{line-height:1.95}
+.edition .timer-widget button{white-space:normal}
+.edition .jump a,.story .tabs button{max-width:100%}
+
 .topbar nav{margin-left:auto}
 .edition-switch:hover{background:#dce9d5}
 .edition,.story-card,.banner,.bottom,.promo,.related{overflow-wrap:anywhere}
@@ -44,6 +63,13 @@
  .more:has(>a:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
+ html:lang(ja) body .hero-copy h1{font-size:clamp(26px,7.9vw,36px);line-height:1.25}
+ html:lang(ja) body .story-copy h2{font-size:20px;line-height:1.45}
+ .edition .clock-panel .row,.edition .actions{flex-wrap:wrap}
+ .edition .tabs button{white-space:normal}
+ .edition .clock-panel .row button{min-height:44px}
+ .edition-switch summary{min-height:24px}
+ .edition-switch summary:focus-visible{outline-offset:4px;border-radius:14px}
  .edition-switch span{display:none}
  .edition-switch b{display:block}
  .edition-switch{font-size:12px;padding:10px 11px}
@@ -61,7 +87,7 @@
  .edition .heading{flex-wrap:wrap}
 }
 @media print{
- .edition-switch,.prompt-picker,.print-week,.week .fine,.week .habit-title input,.story-tracker .board,.story-prompts .board,.edition .story-layout .prose{display:none!important}
+ .edition-switch,.prompt-picker,.print-week,.week .fine,.week .habit-title input,.story-tracker .board,.story-prompts .board,.edition .story-layout .prose:not(:has(.board)){display:none!important}
  .all-prompts,.checklists .edition .board h2{display:block}
  .all-prompts h3{font-size:12pt;margin:10pt 0 4pt}
  .all-prompts ul{padding-left:14pt;font:500 10.5pt/1.4 Manrope,sans-serif}

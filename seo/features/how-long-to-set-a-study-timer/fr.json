@@ -1,0 +1,78 @@
+{
+  "slug": "duree-seance-revisions",
+  "title": "Combien de temps réviser ? Essaie 5, 15, 25 ou 45 minutes",
+  "keyword": "combien de temps réviser par séance",
+  "description": "Règle ton minuteur selon le travail à faire. Découvre quoi réviser en 5, 15, 25 ou 45 minutes et comment ajuster la séance suivante après une pause.",
+  "topic": "Concentration et études",
+  "intro": "Essaie 5 minutes pour te préparer, 15 pour tester ta mémoire, 25 pour résoudre un problème ou 45 pour rédiger un premier jet. Choisis une séance qui tient dans le temps dont tu disposes vraiment.",
+  "sections": [
+    {
+      "heading": "5 minutes pour savoir ce qu’il y a à rendre",
+      "body": "Ça fait tout l’après-midi que tu repousses le moment de te connecter au site du cours. Fais-y un seul tour. Ouvre le devoir, vérifie la date limite et lis la première question. Retrouve la page, le fichier ou le cours qui va avec.\n\nAvant la fin des cinq minutes, note ce que tu feras en premier en revenant à ton bureau. Avec « Ouvrir le livre à la page 42 et compléter la légende du schéma », tu sais déjà où poser la pointe du crayon."
+    },
+    {
+      "heading": "15 minutes pour voir ce que tu as retenu",
+      "body": "Choisis six mots dans ton cours de langue. Pendant cinq minutes, cache les définitions et note le sens de chaque mot de mémoire. Passe les cinq minutes suivantes à comparer tes réponses avec le cours et à corriger les confusions.\n\nPour les cinq dernières minutes, referme le livre et emploie les deux mots les plus difficiles dans des phrases. C’est une façon de pratiquer le rappel actif. Tu cherches d’abord la réponse dans ta mémoire, puis tu vérifies si tu as vu juste. Garde ces deux mots sous la main pour une autre séance."
+    },
+    {
+      "heading": "25 minutes pour un problème en plusieurs étapes",
+      "body": "Choisis un exercice corrigé dans ton cours de maths et cache la solution. Fais un croquis et note les données de l’énoncé. Tente le premier calcul. Si tu bloques, découvre une seule ligne du corrigé et vois jusqu’où tu peux aller sans autre indice.\n\nGarde deux minutes pour comparer ton raisonnement au corrigé. Entoure la première ligne où les deux versions diffèrent. Voilà une bonne question à poser en cours, même si le résultat reste un mystère."
+    },
+    {
+      "heading": "45 minutes pour passer des notes au brouillon",
+      "body": "Essaie cette durée si tu as tout sous la main et un peu de temps devant toi sans interruption. Pour un court texte argumentatif, consacre une dizaine de minutes à choisir une idée à défendre et deux éléments pour l’appuyer. Écris pendant vingt-cinq minutes, en commençant par l’exemple que tu trouves le plus facile à expliquer.\n\nGarde les dix dernières minutes pour relire ton brouillon et repérer ce qui manque. Une note comme « Trouver une citation pour le deuxième paragraphe » te permet de poursuivre sans passer la moitié de la séance à rechercher une phrase que tu as en tête."
+    },
+    {
+      "heading": "Ajuste la prochaine séance en fonction de la première",
+      "body": "Tu as passé le plus clair de ton temps à chercher tes notes ? Prévois cinq minutes rien que pour ça demain. Si tu regardais sans cesse l’heure, essaie une séance plus courte avec un objectif plus modeste. Si la sonnerie t’a coupé en plein élan, termine ton idée et prévois plus de temps pour écrire la prochaine fois.\n\nTu peux aussi t’arrêter en avance. Si tu as fini de revoir tes six mots et qu’il reste trois minutes avant le bus, va prendre ton bus."
+    }
+  ],
+  "steps": [
+    "Choisis un seul devoir.",
+    "Précise quelle partie tu veux terminer.",
+    "Règle le minuteur en gardant du temps pour une pause.",
+    "Marque l’endroit où tu t’arrêtes.",
+    "Décide si tu veux ajuster la durée de la prochaine séance."
+  ],
+  "tip": "Un petit trait de crayon à côté de la dernière ligne lue peut t’épargner une page entière à relire.",
+  "question": "Quelle durée de pause prévoir entre deux séances ?",
+  "answer": "Essaie cinq minutes pour t’étirer, remplir ton verre ou regarder par la fenêtre. Si tu as besoin de déjeuner ou de souffler plus longtemps, prends ce temps avant de décider si tu reprends.",
+  "faqs": [
+    {
+      "question": "Et si je n’ai que dix minutes ?",
+      "answer": "Règle le minuteur sur cinq minutes pour traiter une question. Garde les cinq autres pour vérifier ta réponse, marquer l’endroit où tu t’arrêtes et ranger tes affaires."
+    },
+    {
+      "question": "Le but est-il de finir par tenir 45 minutes ?",
+      "answer": "Non. Une courte séance peut très bien te convenir à chaque révision de vocabulaire. Choisis une durée plus longue quand tu as envie de rester sur le même travail un bon moment."
+    }
+  ],
+  "sources": [
+    {
+      "label": "The Learning Scientists sur le rappel actif et la vérification des réponses",
+      "url": "https://www.learningscientists.org/faq"
+    }
+  ],
+  "kind": "guides",
+  "related": [
+    "start-a-task-when-overwhelmed",
+    "body-doubling-with-a-friend",
+    "study-without-checking-your-phone"
+  ],
+  "metaTitle": "Combien de temps réviser ? 5, 15, 25 ou 45 minutes",
+  "action": "Choisir une durée",
+  "jump": [
+    [
+      "5 min pour démarrer",
+      0
+    ],
+    [
+      "15 min de vocabulaire",
+      1
+    ],
+    [
+      "25 min de maths",
+      2
+    ]
+  ]
+}

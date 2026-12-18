@@ -6,7 +6,6 @@
   function directory() {
     const query = $('#query'), filters = $$('[data-kind-filter]'), entries = $$('[data-find]');
     const matchCount = $('#matches');
-    const de = document.documentElement.lang === 'de';
     const normalize = str => str.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     const index = entries.map(el => [el, normalize(el.innerText + ' ' + el.dataset.find)]);
     let current = 'all';
@@ -24,8 +23,7 @@
       }
       $('#empty').hidden = total > 0;
       $('#clear-search').hidden = !query.value;
-      matchCount.textContent = total + (de ? (total===1?' Beitrag':' Beiträge') : (total===1?' resource':' resources'));
-      query.setAttribute('aria-label',de?'Bibliothek durchsuchen':current === 'all' ? 'Search all resources' : 'Search '+current);
+      matchCount.textContent = total + ' ' + (total===1 ? matchCount.dataset.one : matchCount.dataset.many);
     }
     function navigate(scroll) {
       const hash = location.hash.slice(1);

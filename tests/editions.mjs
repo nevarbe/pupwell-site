@@ -13,6 +13,7 @@ try {
    if(r.request().url().startsWith(base+'/') || r.request().url().startsWith('data:')) return r.continue();
    errors.push(r.request().url());return r.abort();
  });
+ await context.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.__copied=text}}}));
  const p=await context.newPage();
  p.setDefaultTimeout(3000);
  p.on('pageerror',err=>errors.push(err.message));
@@ -20,21 +21,21 @@ try {
  const sitemap=await (await fetch(base+'/sitemap.xml')).text();
  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
  assert.equal(new Set(urls).size,urls.length);
- const pairs=new Map();
+ const pairs=new Map(),visited=new Set();
  const preview=async name=>{
    if(process.env.SAVE_PREVIEWS) await p.screenshot({path:'proof/edition-'+name+'.png'});
  };
  const pdf=async name=>{
    const bytes=await p.pdf({format:'A4',margin:{top:'12mm',bottom:'12mm',left:'12mm',right:'12mm'},printBackground:true});
    const count=(bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
-   assert.equal(count,1,name+' needs '+count+' print pages');
+   if(count!==1)errors.push(name+' needs '+count+' print pages');
  };
- for(const [lang,hub] of [['de','/de/ressourcen/'],['en','/en/resources/']]){
+ for(const [lang,hub] of Object.entries({en:'/en/resources/',ja:'/ja/resources/',fr:'/fr/ressources/',es:'/es/recursos/',de:'/de/ressourcen/'})){
    await p.goto(base+hub);
    const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
-   const list=lang==='de'?paths:paths.filter(path=>pairs.has(path));
-   assert.ok(list.length>=3);
-   await p.fill('#query',lang==='de'?'morgenroutine':'morning routine');
+   const list=paths;
+   assert.ok(list.length>=(lang==='en'?14:11));
+   await p.fill('#query','finch');
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('#clear-search');
    await p.click('[data-kind-filter=checklists]');
@@ -42,7 +43,7 @@ try {
    await p.click('[data-kind-filter=all]');
    assert.equal(await p.locator('.story-card:visible').count(),paths.length);
    for(const path of [hub,...list]){
-     const slug=path.split('/').at(-2);
+     const slug=lang+'-'+path.split('/').at(-2);
      const page=await p.goto(base+path);
      assert.equal(page.status(),200);
      assert.ok(urls.includes(origin+path));
@@ -53,11 +54,25 @@ try {
      const links=await p.locator('link[hreflang]').evaluateAll(nodes=>Object.fromEntries(nodes.map(a=>[a.hreflang,a.href])));
      assert.equal(links[lang],origin+path);
      assert.equal(links.en,links['x-default']);
-     const mirror=await p.getAttribute('a.edition-switch','href');
-     assert.equal(links[lang==='de'?'en':'de'],origin+mirror);
-     if(lang==='de')pairs.set(mirror,path);else assert.equal(pairs.get(path),mirror);
+     const menu=await p.locator('.edition-switch a').evaluateAll(nodes=>Object.fromEntries(nodes.map(a=>[a.hreflang,a.pathname])));
+     const variants=Object.entries(links).filter(([code])=>code!==lang && code!=='x-default');
+     assert.deepEqual(menu,Object.fromEntries(variants.map(([code,url])=>[code,new URL(url).pathname])));
+     assert.ok(variants.length===4 || (variants.length===0 && lang==='en'),path);
+     if(pairs.has(links.en)) assert.deepEqual(links,pairs.get(links.en));
+     else pairs.set(links.en,links);
+     visited.add(origin+path);
+     if(path===hub) {
+       await p.locator('.edition-switch summary').click();
+       assert.equal(await p.locator('.edition-switch a:visible').count(),4);
+       await p.keyboard.press('Escape');
+       assert.equal(await p.locator('.edition-switch a:visible').count(),0);
+     }
      const internal=await p.locator('a[href^="/"]').evaluateAll(a=>a.map(x=>x.pathname));
-     for(const link of internal)assert.ok(urls.includes(origin+link),'unknown internal link '+link);
+     for(const link of internal) {
+       if(link.startsWith('/assets/'))assert.equal((await fetch(base+link)).status,200,link);
+       else assert.ok(urls.includes(origin+link),'unknown internal link '+link);
+     }
+     assert.ok(await p.locator('main .more .entry:not([href^="/'+lang+'/"])').count()===0);
      if(path!==hub){
        const image=await fetch(base+new URL(graph.image).pathname);
        assert.equal(image.status,200);
@@ -69,13 +84,46 @@ try {
      await p.evaluate(()=>document.fonts.ready);
      for(const width of [320,360,390,430,660,760,806,970,1024,1280]){
        await p.setViewportSize({width,height:width>900?930:844});
-       const overflow=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('h1,h2,.steps li,.seven,.prompt-picker,.logo,.edition-switch,.jump,.shelf,.actions,.topbar,.bottom,.story-copy,.filters,details,summary')].filter(x=>!x.classList.contains('sr-only')&&x.clientWidth>0&&x.scrollWidth>x.clientWidth+1).map(x=>[x.tagName,x.className,x.scrollWidth-x.clientWidth]));
-       assert.deepEqual(overflow,[],path+' width '+width+' '+JSON.stringify(overflow));
+       const overflow=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('h1,h2,.steps li,.seven,.prompt-picker,.logo,.edition-switch,.jump,.shelf,.actions,.topbar,.bottom,.story-copy,.filters,details,summary,.widget button,.tabs,table,.info,.clock-panel,.promo a,.widget,.gallery,.do-it,.prose,.wash-fields')].filter(x=>!x.classList.contains('sr-only')&&x.clientWidth>0&&x.scrollWidth>x.clientWidth+1).map(x=>[x.tagName,x.className,x.scrollWidth-x.clientWidth]));
+       if(overflow.length)errors.push(path+' width '+width+' '+JSON.stringify(overflow));
        if([390,1280].includes(width))await preview(slug+'-'+width);
      }
      if(path===hub)continue;
      await p.setViewportSize({width:390,height:844});
      await p.locator('#activity').evaluate(el=>el.scrollIntoView());
+     if(await p.locator('#study-clock').count()){
+       const control=await p.getAttribute('#study-clock','data-control');
+       await p.click('button[data-clock="15"]');
+       assert.equal(await p.textContent('#clock'),'15:00');
+       await p.click('#clock-toggle');
+       if(control)assert.equal(await p.textContent('#clock-toggle'),control.split('/')[3]);
+       await p.click('#clock-toggle');
+       if(control)assert.equal(await p.textContent('#clock-toggle'),control.split('/')[4]);
+       await p.click('#clock-break');
+       if(control)assert.equal(await p.textContent('#clock-break'),control.split('/')[5]);
+       await p.click('#clock-reset');
+       for (const width of [320,390]) {
+         await p.setViewportSize({width,height:844});
+         assert.ok(await p.locator('.clock-panel').evaluate(x=>x.scrollWidth<=x.clientWidth+1),path);
+       }
+     }
+     if(await p.locator('#copy-invite').count()){
+       await p.locator('.inv-tabs button').last().click();
+       await p.click('#copy-invite');
+       assert.equal(await p.evaluate(()=>window.__copied),await p.textContent('[data-invite]:visible'));
+     }
+     if(await p.locator('#wash-plan').count()){
+       await p.fill('#finish-by','00:20');
+       const terms=await p.getAttribute('#wash-plan','data-ago');
+       if(terms)assert.ok((await p.textContent('#wash-plan output')).includes(terms.split('/')[0]));
+       await p.fill('#finish-by','17:00');
+     }
+     if(await p.locator('.plan-tabs').count()){
+       for(const btn of await p.locator('.plan-tabs button').all()){
+         await btn.click();assert.ok(await p.locator('.steps li').count()>=2);
+       }
+       await p.locator('.plan-tabs button').first().click();
+     }
      if(await p.locator('.week').count()){
        await p.fill('.week fieldset:first-of-type input[type=text]',lang==='de'?'Buch lesen':'Read a book');
        for(const n of [1,3,5]) await p.locator('.seven input').nth(n).check();
@@ -111,6 +159,7 @@ try {
      await pdf(slug);
    }
  }
+ for(const group of pairs.values())for(const link of Object.values(group))assert.ok(visited.has(link),'missing '+link);
  assert.deepEqual(errors,[]);
- console.log('Validated',pairs.size,'EN/DE URL pairs, 10 widths, cross-links, alternates, schema, localized controls, worksheets and single-page A4 prints.');
+ console.log('Validated',visited.size,'pages across five languages, 10 widths, cross-links, alternates, schema, localized controls, worksheets and single-page A4 prints.');
 }finally{await browser.close();server.close()}
