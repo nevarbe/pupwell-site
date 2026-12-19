@@ -26,7 +26,10 @@ try {
    if(process.env.SAVE_PREVIEWS) await p.screenshot({path:'proof/edition-'+name+'.png'});
  };
  const pdf=async name=>{
+   // Keep a screen override from leaking into subsequent PDF checks.
+   await p.emulateMedia({media:'print'});
    const bytes=await p.pdf({format:'A4',margin:{top:'12mm',bottom:'12mm',left:'12mm',right:'12mm'},printBackground:true});
+   await p.emulateMedia({media:null});
    const count=(bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
    if(count!==1)errors.push(name+' needs '+count+' print pages');
  };
@@ -34,7 +37,7 @@ try {
    await p.goto(base+hub);
    const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
    const list=paths;
-   assert.ok(list.length>=(lang==='en'?14:11));
+   assert.ok(list.length>=(lang==='en'?17:11));
    await p.fill('#query','finch');
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('#clear-search');
@@ -91,6 +94,32 @@ try {
      if(path===hub)continue;
      await p.setViewportSize({width:390,height:844});
      await p.locator('#activity').evaluate(el=>el.scrollIntoView());
+     if(path==='/en/guides/get-out-the-door-on-time/'){
+       const times=p.locator('#departure-clock output');
+       assert.deepEqual(await times.locator('strong').allTextContents(),['7:40 AM','8:20 AM','9:00 AM']);
+       await p.fill('#arrival','00:20');
+       assert.deepEqual(await times.locator('strong').allTextContents(),['11:00 PM the day before','11:40 PM the day before','12:20 AM']);
+       await p.fill('#trip','12.5');
+       assert.match(await times.textContent(),/whole number/);
+       await p.fill('#trip','10');
+       await p.fill('#margin','0');
+       await p.fill('#prep','10');
+       assert.deepEqual(await times.locator('strong').allTextContents(),['12:00 AM','12:10 AM','12:20 AM']);
+       await p.fill('#arrival','09:00');
+       await p.fill('#trip','32');
+       await p.fill('#margin','8');
+       await p.fill('#prep','40');
+       await p.emulateMedia({media:'print'});
+       assert.equal(await p.locator('#arrival').isVisible(),false);
+       assert.ok((await times.innerText()).includes('8:20 AM'));
+       await p.emulateMedia({media:null});
+     }
+     if(['/en/guides/start-a-blank-journal-page/','/en/guides/study-after-work/'].includes(path)){
+       assert.equal(await p.locator('.worksheet-lines').isVisible(),false);
+       await p.emulateMedia({media:'print'});
+       assert.equal(await p.locator('.worksheet-lines p:visible').count(),3);
+       await p.emulateMedia({media:null});
+     }
      if(await p.locator('#study-clock').count()){
        const control=await p.getAttribute('#study-clock','data-control');
        await p.click('button[data-clock="15"]');

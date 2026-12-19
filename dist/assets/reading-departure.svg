@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="wall" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ffcf94"/><stop offset=".56" stop-color="#ffe4af"/><stop offset="1" stop-color="#ffb28b"/>
+    </linearGradient>
+    <linearGradient id="oak" x2=".12" y2="1">
+      <stop stop-color="#e99863"/><stop offset="1" stop-color="#ffcd91"/>
+    </linearGradient>
+    <linearGradient id="paint" x2=".4" y2="1">
+      <stop stop-color="#ffb061"/><stop offset="1" stop-color="#f67860"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#78cbe0"/><stop offset="1" stop-color="#fff8cd"/>
+    </linearGradient>
+    <path id="arch" d="M68 120V92Q68 40 123 40Q178 40 178 92V120Z"/>
+    <clipPath id="panes"><use href="#arch"/></clipPath>
+    <path id="spark" fill="#fffce4" d="M0-15Q2-2 11 0Q2 2 0 15Q-2 2-11 0Q-2-2 0-15Z"/>
+    <path id="mark" d="M0-43V-38" stroke="#3e4040" stroke-width="4"/>
+    <g id="leaf" stroke="#47604a" stroke-width="3.2">
+      <path d="M0 0Q-6-23-33-17Q-31 9 0 0Z" fill="#95c96e"/>
+      <path d="M1 0L-18-9" stroke="#548456" stroke-width="2.6"/>
+    </g>
+    <g id="sneaker" stroke="#393b45" stroke-width="4.1">
+      <path d="M6-7Q-1-24 7-46L4-58Q4-65 12-64L19-46Z" fill="#ffc752"/>
+      <path d="M4-6Q-1-22 6-50Q7-57 14-53Q33-40 46-51Q54-60 60-54L78-33L102-27Q116-23 116-6Z" fill="#729ee8"/>
+      <path d="M13-52Q34-63 45-51Q32-41 13-52Z" fill="#4e6498" stroke-width="3.5"/>
+      <path d="M7-37Q19-34 25-13M44-48L57-35Q63-28 76-28" stroke="#4e70b4" stroke-width="3.1"/>
+      <path d="M75-10Q75-29 86-31Q114-31 117-10Z" fill="#fff8df"/>
+      <path d="M48-43L61-49M55-35L68-41M63-28L76-34" stroke="#fff8e6" stroke-width="5.2"/>
+      <path d="M41-34L49-25L39-16L30-25Z" fill="#ffe079" stroke-width="2.8"/>
+      <path d="M5-14Q56-11 114-15Q121-15 119-6Q118 0 106 1H11Q1 1 1-7Q0-14 5-14Z" fill="#fff7e3"/>
+      <path d="M13-6H65M73-6H87" stroke="#e6b49b" stroke-width="2.7"/>
+    </g>
+  </defs>
+  <!-- Peach plaster, painted baseboard and floorboards -->
+  <rect width="600" height="254" fill="url(#wall)"/>
+  <path d="M0 211H600V253H0Z" fill="#f2a16b"/>
+  <path d="M2 218H599M21 211V252M465 211V252M527 211V252M589 211V252M371 211V252M310 211V252M248 211V252" stroke="#d98759" stroke-width="3"/>
+  <path d="M0 206H600V216H0M0 241H600V254H0" fill="#ffe8af" stroke="#94634d" stroke-width="3.4"/>
+  <path d="M191 0H296L558 254H405ZM321 0H353L600 226V254H578Z" fill="#fff8c5" opacity=".55"/>
+  <path d="M0 254H600V360H0Z" fill="url(#oak)"/>
+  <path d="M0 254H600" stroke="#714c41" stroke-width="4"/>
+  <path d="M0 282H600M0 323H600M307 254L308 282M496 282L528 323M396 323L412 360M52 323L17 360M270 311H309M319 311H330M421 270H469M75 339H104M111 339H120M282 348H335M542 341H580M477 354H493" stroke="#c47b50" stroke-width="2.6" opacity=".7"/>
+  <path d="M405 255H558L600 312V360H446ZM578 255H600V284Z" fill="#fff2bc" opacity=".59"/>
+  <!-- Front door, arched glass and morning sky -->
+  <g stroke="#463c3c" stroke-width="4">
+    <path d="M29 253V24Q29 14 40 14H207Q218 14 218 24V253Z" fill="#ffe5ac"/>
+    <path d="M45 253V30H202V253Z" fill="url(#paint)"/>
+    <path d="M46 41H190V252" stroke="#cf664d" stroke-width="4.5"/>
+    <path d="M53 245V39H187" stroke="#ffcc82" stroke-width="4.5"/>
+    <path d="M33 20L45 30M213 19L202 30" stroke="#be815e" stroke-width="2.8"/>
+    <path d="M60 123V91Q60 32 123 32Q186 32 186 91V123Q186 128 181 128H65Q60 128 60 123Z" fill="#ffe7b2"/>
+    <g clip-path="url(#panes)" stroke="none">
+      <rect x="66" y="39" width="115" height="85" fill="url(#glass)"/>
+      <circle cx="109" cy="74" r="22" fill="#fff9d2" opacity=".48"/>
+      <circle cx="109" cy="74" r="16" fill="#ffdc66"/>
+      <path d="M53 93Q56 76 71 80Q80 67 91 79Q104 79 106 93ZM125 83Q126 72 138 74Q147 53 163 70Q179 67 193 83Z" fill="#fffef2"/>
+      <path d="M55 110Q88 92 114 102Q143 83 190 98V122H55Z" fill="#73bda5"/>
+      <path d="M54 121Q78 94 104 111Q122 99 145 112Q157 100 191 106V126H54Z" fill="#acd977"/>
+      <path d="M154 30H165L111 123H96Z" fill="#fff" opacity=".32"/>
+      <path d="M123 39V122M65 97H182" stroke="#fff1c3" stroke-width="6"/>
+    </g>
+    <use href="#arch" stroke-width="3.5"/>
+    <rect x="64" y="175" width="118" height="60" rx="5" fill="#ff9b64" stroke="#bc5a48" stroke-width="3.2"/>
+    <path d="M73 227V184H173" stroke="#ffd08b" stroke-width="4"/>
+    <path d="M73 227H173V184" stroke="#e0724f" stroke-width="4"/>
+    <rect x="41" y="54" width="9" height="25" rx="3" fill="#b18467" stroke-width="3.2"/>
+    <rect x="41" y="194" width="9" height="25" rx="3" fill="#b18467" stroke-width="3.2"/>
+    <circle cx="174" cy="152" r="15" fill="#d47949"/>
+    <circle cx="171" cy="150" r="12" fill="#ffcf58" stroke-width="3.5"/>
+    <path d="M164 149Q164 144 170 143" stroke="#fff4a4" stroke-width="3.5"/>
+    <rect x="23" y="249" width="201" height="12" rx="5" fill="#ffe1a2"/>
+  </g>
+  <!-- The short hand is 250 degrees clockwise from twelve, the long hand 120. -->
+  <g transform="translate(294 80)">
+    <circle cx="5" cy="8" r="61" fill="#ad573f" opacity=".25"/>
+    <circle r="62" fill="#62c3ae" stroke="#363c3f" stroke-width="4.5"/>
+    <path d="M-50-25Q-35-53-8-55" stroke="#beefbf" stroke-width="5"/>
+    <path d="M33 45Q53 31 55 10" stroke="#389c95" stroke-width="5"/>
+    <circle r="50" fill="#fffbeb" stroke="#393e3b" stroke-width="4"/>
+    <use href="#mark"/><use href="#mark" transform="rotate(30)"/>
+    <use href="#mark" transform="rotate(60)"/><use href="#mark" transform="rotate(90)"/>
+    <use href="#mark" transform="rotate(120)"/><use href="#mark" transform="rotate(150)"/>
+    <use href="#mark" transform="rotate(180)"/><use href="#mark" transform="rotate(210)"/>
+    <use href="#mark" transform="rotate(240)"/><use href="#mark" transform="rotate(270)"/>
+    <use href="#mark" transform="rotate(300)"/><use href="#mark" transform="rotate(330)"/>
+    <path d="M0 0V-24" transform="rotate(250)" stroke="#363b40" stroke-width="7"/>
+    <path d="M0 0V-34" transform="rotate(120)" stroke="#363b40" stroke-width="5"/>
+    <circle r="6" fill="#f88366" stroke="#393d41" stroke-width="3"/>
+  </g>
+  <!-- Peg rail, key and heart fob -->
+  <g transform="translate(283 168)" stroke="#423a3a" stroke-width="3.6">
+    <rect x="-45" y="-11" width="90" height="24" rx="8" fill="#d9935a"/>
+    <path d="M-35-4H34" stroke="#ffd28a" stroke-width="3"/>
+    <circle cx="24" r="6" fill="#ffcc7c"/>
+    <circle cx="-17" cy="11" r="13" stroke-width="5.8"/>
+    <circle cx="-17" cy="11" r="13" stroke="#eaf4ef" stroke-width="2.1"/>
+    <circle cx="-17" r="7" fill="#ffcc7c"/>
+    <g transform="translate(-20 30) rotate(14)">
+      <path d="M-5 10A12 12 0 1 1 5 10V21H12V29H5V34H12V42H-5Z" fill="#ffcb54"/>
+      <circle cy="-2" r="4.2" fill="#ffe6af" stroke-width="2.8"/>
+      <path d="M-1 11V32" stroke="#fff0a3" stroke-width="2.8"/>
+    </g>
+    <path d="M-5 16L4 30"/>
+    <path d="M10 51C-21 39-3 14 8 27C21 10 41 31 10 51Z" fill="#f77570"/>
+    <path d="M-1 33Q0 28 4 30" stroke="#ffc6a1" stroke-width="3.4"/>
+  </g>
+  <!-- A hanging planter above the clear space for the puppy -->
+  <g transform="translate(544 35)" stroke="#463e37" stroke-width="3.6">
+    <path d="M-20 9L-6-39M24 9L9-39" stroke="#956448"/>
+    <path d="M-28 6L-22 33Q-19 40-10 40H13Q21 40 23 33L29 6Z" fill="#eb826c"/>
+    <path d="M-19 18H20M-16 28H17" stroke="#ffbd84" stroke-width="4"/>
+    <path d="M-3 7Q-27-13-52 8Q-69 22-62 52M6 3Q41-9 38 42Q36 69 46 86" stroke="#4b7548"/>
+    <use href="#leaf" transform="translate(-58 15) rotate(-26) scale(.88)"/>
+    <use href="#leaf" transform="translate(-61 33) rotate(-62) scale(.71)"/>
+    <use href="#leaf" transform="translate(-62 46) rotate(-109) scale(.72)"/>
+    <use href="#leaf" transform="translate(44 74) rotate(-98) scale(.7)"/>
+    <use href="#leaf" transform="translate(39 36) rotate(-69) scale(.77)"/>
+    <use href="#leaf" transform="translate(-9 5) rotate(-2)"/>
+    <use href="#leaf" transform="translate(5 5) rotate(41) scale(.85)"/>
+    <use href="#leaf" transform="translate(5 8) rotate(118) scale(.95)"/>
+    <rect x="-33" y="-1" width="67" height="12" rx="5" fill="#ffad74"/>
+  </g>
+  <!-- A woven doormat and high tops -->
+  <path d="M44 267H227Q235 267 241 274L274 316Q281 327 267 327H17Q7 327 11 318L35 274Q38 267 44 267Z" fill="#ac6245" opacity=".38"/>
+  <path d="M44 265H226Q233 265 239 272L272 311Q279 321 266 321H18Q8 321 13 312L35 272Q38 265 44 265Z" fill="#8accb0" stroke="#3e4b45" stroke-width="4"/>
+  <path d="M47 273H227L258 312H28Z" stroke="#fff1b9" stroke-width="4"/>
+  <path d="M52 280H220M41 303H246M37 294H243" stroke="#60aa98" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <ellipse cx="150" cy="287" rx="78" ry="11" fill="#346a6a" opacity=".32"/>
+  <use href="#sneaker" transform="translate(90 282) rotate(2)"/>
+  <ellipse cx="114" cy="309" rx="81" ry="11" fill="#356b69" opacity=".32"/>
+  <use href="#sneaker" transform="translate(50 308) rotate(-2) scale(1.06)"/>
+  <use href="#spark" transform="translate(377 52) scale(.9)"/>
+  <use href="#spark" transform="translate(411 28) scale(.58)"/>
+  <use href="#spark" transform="translate(346 151) scale(.8)"/>
+  <use href="#spark" transform="translate(238 221) scale(.56)"/>
+  <use href="#spark" transform="translate(559 181)"/>
+  <ellipse cx="443" cy="303" rx="102" ry="13" fill="#a95438" opacity=".25"/>
+</svg>

@@ -13,10 +13,16 @@ TRACKER = 'habit-tracking-without-streaks'
 BOTTLE = 'remember-your-water-bottle'
 REFOCUS = 'refocus-after-an-interruption'
 DISHES = 'get-dishes-back-to-the-kitchen'
-EN_ONLY = {BOTTLE, REFOCUS, DISHES}
+FIRST_PAGE = 'start-a-blank-journal-page'
+EVENING = 'study-after-work'
+DEPARTURE = 'get-out-the-door-on-time'
+EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    FIRST_PAGE: ('firstpage', 'notes', '2026-12-19', [PROMPTS, 'restart-a-habit-after-a-break', TRACKER]),
+    EVENING: ('evening', 'tail', '2026-12-19', ['how-long-to-set-a-study-timer', 'study-without-checking-your-phone', REFOCUS]),
+    DEPARTURE: ('departure', 'wave', '2026-12-19', [MORNING, BOTTLE, 'adhd-shower-routine']),
     BOTTLE: ('bottle','wave','2026-12-18',[MORNING, TRACKER, DISHES]),
     REFOCUS: ('refocus','notes','2026-12-18',['study-without-checking-your-phone','how-long-to-set-a-study-timer','start-a-task-when-overwhelmed']),
     DISHES: ('dishes','tail','2026-12-18',['start-a-task-when-overwhelmed','finish-a-load-of-laundry','body-doubling-with-a-friend']),
@@ -56,7 +62,8 @@ def editions(legacy):
     for lang,pages in result.items():
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
-            next_up = {MORNING:BOTTLE,PROMPTS:REFOCUS,TRACKER:DISHES}.get(key)
+            next_up = {MORNING:BOTTLE, PROMPTS:FIRST_PAGE, TRACKER:DISHES,
+                       REFOCUS:EVENING, BOTTLE:DEPARTURE}.get(key)
             p['related'] = list(dict.fromkeys(k for k in [next_up,*candidates,*pages] if k in pages and k!=key))[:3]
     return result
 
@@ -93,6 +100,23 @@ def prompt_picker(p,t):
     <button class="print-questions" type="button" hidden>{t['allq']}</button></section>
     <div class="all-prompts">{sheet}</div>'''
 
+def departure_clock():
+    return '''<section class="widget departure-clock" id="departure-clock">
+        <h2>When should I leave?</h2>
+        <p class="fine">Enter your arrival time. Include parking and walking in your trip.</p>
+        <div class="time-fields" hidden>
+          <label>Arrive by<input id="arrival" type="time" value="09:00" required></label>
+          <label>Trip (min)<input id="trip" type="number" inputmode="numeric" min="0" max="720" value="32" required></label>
+          <label>Extra time (min)<input id="margin" type="number" inputmode="numeric" min="0" max="180" value="8" required></label>
+          <label>Get ready (min)<input id="prep" type="number" inputmode="numeric" min="0" max="360" value="40" required></label>
+        </div>
+        <output for="arrival trip margin prep" aria-live="polite" aria-atomic="true">For a 9 AM arrival with a 32-minute trip, 8 minutes to spare and 40 minutes to get ready, start at 7:40 AM and leave at 8:20 AM.</output>
+      </section>'''
+
+def print_lines(title, labels):
+    return '<section class="worksheet-lines"><h2>'+e(title)+'</h2>'+''.join(
+        f'<p>{e(label)}</p>' for label in labels)+'</section>'
+
 def activity(p,t):
     if p['key'] in COVERS:
         return localized.activity(p)
@@ -107,6 +131,13 @@ def activity(p,t):
     else:
         first = ''
         subtitle = t['mylist']
+    if p['lang']=='en':
+        if p['key']==DEPARTURE:
+            first = departure_clock()
+        elif p['key']==FIRST_PAGE:
+            first = print_lines('My first entry', ['Date and place', 'One thing that happened', 'A detail I want to keep'])
+        elif p['key']==EVENING:
+            first = print_lines('Tonight’s assignment', ['When I’ll stop', 'One question I can check', 'Where I’ll pick up next time'])
     return first+checklist(p,subtitle,lang=p['lang'])
 
 def related_card(p):

@@ -1,4 +1,22 @@
 /* Localized guides and printable worksheets */
+.scene-firstpage .layer-1{width:43%;left:1%;bottom:6%}
+.scene-evening .layer-1{width:41%;left:3%;bottom:-1%}
+.scene-departure .layer-1{width:43%;right:5%;bottom:4%;transform:scaleX(-1)}
+.story-firstpage{--wash:#d4f3e8;--accent:#155b50}
+.story-evening{--wash:#eae6ff;--accent:#45387a}
+.story-departure{--wash:#ffe6cf;--accent:#7d3e21}
+.worksheet-lines{display:none}
+.edition a.pick-task{gap:8px}
+.edition a.pick-task:is(:hover,:focus-visible){background:var(--accent);color:white}
+.edition a.pick-task .arrow{flex-shrink:0}
+.departure-clock{background:linear-gradient(155deg,var(--wash),#fffefa 50%)}
+.time-fields:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:12px;margin:16px 0}
+.time-fields label{font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:5px;min-width:0}
+.departure-clock .time-fields input:not([type=checkbox]){padding:8px;min-height:46px;max-width:100%}
+.departure-clock output{display:grid;gap:9px;font-size:15px;line-height:1.5;color:var(--accent)}
+.departure-clock output span{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:8px}
+.departure-clock output strong{font-size:17px;font-variant-numeric:tabular-nums}
+.departure-clock output span:nth-child(2){background:var(--wash);padding:9px 12px;border-radius:11px;margin-inline:-12px}
 .scene-morning .layer-1{width:43%;left:28.5%;bottom:3.5%}
 .scene-prompts .layer-1{width:52%;left:24%;bottom:5.2%}
 .scene-tracker .layer-1{width:49%;left:0;bottom:1%}
@@ -87,6 +105,12 @@ html:lang(ja) body .prose p{line-height:1.95}
  .edition .heading{flex-wrap:wrap}
 }
 @media print{
+ .worksheet-lines{display:block;margin:0 0 18pt}
+ .worksheet-lines h2,.edition .do-it h2{font-size:15pt}
+ .worksheet-lines p{padding:10pt 0 21pt;border-bottom:1px solid #888}
+ .departure-clock .time-fields:not([hidden]){display:none}
+ .edition .departure-clock{background:white;border:0;padding:0;box-shadow:none;margin-bottom:18pt}
+ .departure-clock output{margin-top:12pt;color:#111}
  .edition-switch,.prompt-picker,.print-week,.week .fine,.week .habit-title input,.story-tracker .board,.story-prompts .board,.edition .story-layout .prose:not(:has(.board)){display:none!important}
  .all-prompts,.checklists .edition .board h2{display:block}
  .all-prompts h3{font-size:12pt;margin:10pt 0 4pt}
