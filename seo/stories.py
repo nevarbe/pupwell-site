@@ -171,6 +171,12 @@ def middle(p,idx):
         from .localized import middle as localized_middle
         return localized_middle(p,idx)
     slug=p['slug']
+    if slug=='adhd-waiting-mode-before-appointments' and idx==1:
+        return f'<a class="pick-task" href="/en/guides/get-out-the-door-on-time/#departure-clock">Calculate when to start getting ready {ARROW}</a>'
+    if slug=='adhd-forgetting-to-reply-to-texts' and idx==2:
+        return f'<a class="pick-task" href="/en/guides/refocus-after-an-interruption/">Pick up where you left off after an interruption {ARROW}</a>'
+    if slug=='adhd-paper-clutter' and idx==6:
+        return f'<a class="pick-task" href="/en/guides/body-doubling-with-a-friend/#activity">Ask a friend to keep you company while you sort {ARROW}</a>'
     if slug=='clear-a-cluttered-nightstand' and idx==0:
         return f'<a class="pick-task" href="/en/guides/get-dishes-back-to-the-kitchen/#activity">Get the cups back to the kitchen {ARROW}</a>'
     if slug=='pack-your-work-bag-the-night-before' and idx==2:
@@ -206,6 +212,9 @@ def prose(p):
     t=strings(lang)
     prompts=[q for _,group in p.get('prompts',[]) for q in group]
     def paragraph(part):
+        if p['slug']=='adhd-forgetting-to-reply-to-texts' and part.startswith('“') and part.endswith('”'):
+            return (f'<div class="reply-example"><p>“<span>{e(part[1:-1])}</span>”</p>'
+                    '<button type="button" aria-live="polite" hidden>Copy reply</button></div>')
         question = next((q for q in prompts if part.startswith(q)),None)
         if question:
             return f'<p class="prompt-example"><strong>{e(question)}</strong>{e(part[len(question):])}</p>'

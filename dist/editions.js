@@ -1,5 +1,21 @@
 // Interactive worksheets are local to the open tab. No storage or network calls.
 (() => {
+  document.querySelectorAll('.reply-example').forEach(example => {
+    if (!navigator.clipboard?.writeText) return;
+    const button = example.querySelector('button');
+    let reset;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(example.querySelector('span').textContent);
+        button.textContent = 'Copied ✓';
+      } catch {
+        button.textContent = 'Select the text to copy it';
+      }
+      reset = setTimeout(() => { button.textContent = 'Copy reply'; }, 2800);
+    });
+  });
   const notes = document.querySelector('.sheet-notes');
   if (notes) {
     const rows = [...document.querySelectorAll('.worksheet-lines p')];

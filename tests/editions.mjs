@@ -42,7 +42,7 @@ try {
    await p.goto(base+hub);
    const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
    const list=paths;
-   assert.ok(list.length>=(lang==='en'?20:11));
+   assert.ok(list.length>=(lang==='en'?23:11));
    await p.fill('#query','finch');
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('#clear-search');
@@ -99,7 +99,17 @@ try {
      if(path===hub)continue;
      await p.setViewportSize({width:390,height:844});
      await p.locator('#activity').evaluate(el=>el.scrollIntoView());
-     if(['/en/guides/clear-a-cluttered-nightstand/','/en/guides/pack-your-work-bag-the-night-before/','/en/guides/five-minute-guest-reset/'].includes(path)){
+     if(path==='/en/guides/adhd-forgetting-to-reply-to-texts/'){
+       const examples=p.locator('.reply-example');
+       assert.ok(await examples.count()>=4);
+       for(const ex of [examples.first(),examples.last()]){
+         await ex.locator('button').click();
+         assert.equal(await p.evaluate(()=>window.__copied),await ex.locator('span').textContent());
+         assert.equal(await ex.locator('button').textContent(),'Copied ✓');
+       }
+     }
+     if(['/en/guides/clear-a-cluttered-nightstand/','/en/guides/pack-your-work-bag-the-night-before/','/en/guides/five-minute-guest-reset/',
+         '/en/guides/adhd-waiting-mode-before-appointments/','/en/guides/adhd-forgetting-to-reply-to-texts/','/en/guides/adhd-paper-clutter/'].includes(path)){
        const notes=p.locator('.sheet-notes');
        const inputs=notes.locator('input');
        assert.equal(await inputs.count(),3);

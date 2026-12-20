@@ -1,4 +1,14 @@
 /* Localized guides and printable worksheets */
+.scene-waiting .layer-1{width:46%;left:0;bottom:-2%}
+.scene-replies .layer-1{width:45%;right:2%;bottom:3%;transform:scaleX(-1)}
+.scene-paper .layer-1{width:42%;left:2%;bottom:8%}
+.story-waiting{--wash:#ffedbf;--accent:#76401b}
+.story-replies{--wash:#ebe7ff;--accent:#4b3c84}
+.story-paper{--wash:#d4f4ec;--accent:#185747}
+.reply-example{background:var(--wash);border-radius:20px 20px 20px 4px;padding:18px 20px 14px;margin:16px 0 24px}
+.prose .reply-example p{margin:0;line-height:1.6;color:#282443}
+.reply-example button{border:1px solid #c3b8e3;color:var(--accent);background:#ffffffd9;min-height:44px;border-radius:32px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:7px 16px;margin-top:10px}
+.reply-example button:hover{background:white}
 .scene-nightstand .layer-1{width:42%;left:2.5%;bottom:8%}
 .scene-workbag .layer-1{width:42%;right:2.5%;bottom:5%;transform:scaleX(-1)}
 .scene-guests .layer-1{width:41%;left:3%;bottom:-1.5%}

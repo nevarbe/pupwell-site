@@ -19,10 +19,17 @@ DEPARTURE = 'get-out-the-door-on-time'
 NIGHTSTAND = 'clear-a-cluttered-nightstand'
 WORKBAG = 'pack-your-work-bag-the-night-before'
 GUESTS = 'five-minute-guest-reset'
-EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS}
+WAITING = 'adhd-waiting-mode-before-appointments'
+REPLIES = 'adhd-forgetting-to-reply-to-texts'
+PAPER = 'adhd-paper-clutter'
+EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
+           WAITING, REPLIES, PAPER}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    WAITING: ('waiting', 'tail', '2026-12-21', [DEPARTURE, REFOCUS, 'start-a-task-when-overwhelmed']),
+    REPLIES: ('replies', 'wave', '2026-12-21', [REFOCUS, 'body-doubling-with-a-friend', 'study-without-checking-your-phone']),
+    PAPER: ('paper', 'notes', '2026-12-21', ['body-doubling-with-a-friend', GUESTS, NIGHTSTAND]),
     NIGHTSTAND: ('nightstand', 'tail', '2026-12-20', [DISHES, 'start-a-task-when-overwhelmed', 'restart-a-habit-after-a-break']),
     WORKBAG: ('workbag', 'notes', '2026-12-20', [DEPARTURE, MORNING, BOTTLE]),
     GUESTS: ('guests', 'wave', '2026-12-20', [DISHES, 'body-doubling-with-a-friend', 'start-a-task-when-overwhelmed']),
@@ -69,7 +76,8 @@ def editions(legacy):
     for lang,pages in result.items():
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
-            next_up = {MORNING:BOTTLE, PROMPTS:FIRST_PAGE, TRACKER:DISHES,
+            next_up = {WORKBAG:WAITING, 'start-a-task-when-overwhelmed':REPLIES, GUESTS:PAPER,
+                       MORNING:BOTTLE, PROMPTS:FIRST_PAGE, TRACKER:DISHES,
                        REFOCUS:EVENING, BOTTLE:DEPARTURE, DEPARTURE:WORKBAG,
                        DISHES:NIGHTSTAND, 'body-doubling-with-a-friend':GUESTS}.get(key)
             p['related'] = list(dict.fromkeys(k for k in [next_up,*candidates,*pages] if k in pages and k!=key))[:3]
@@ -126,6 +134,12 @@ def print_lines(title, labels):
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    WAITING: ('My time before the appointment', [
+        'Time to stop and start getting ready', 'Something I can pause', 'Where I’ll pick up again']),
+    REPLIES: ('My reply', [
+        'What they asked', 'My shortest honest reply', 'What I’ll follow up on and when']),
+    PAPER: ('One paper to act on', [
+        'The paper and its deadline', 'My next step and when I’ll take it', 'Where I’ll keep the original']),
     NIGHTSTAND: ('My nightstand layout', [
         'What I reach for from bed', 'What needs an empty spot', 'What gets in the way and where I’ll move it']),
     WORKBAG: ('My work bag for tomorrow', [
