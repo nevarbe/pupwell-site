@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="paint" x1=".03" y1=".2" x2=".94" y2=".5">
+      <stop stop-color="#a6e6c7"/><stop offset=".65" stop-color="#80cfbb"/><stop offset="1" stop-color="#6bbdb5"/>
+    </linearGradient>
+    <linearGradient id="outside" x2="0" y2="1">
+      <stop stop-color="#83d5ef"/><stop offset="1" stop-color="#fff5be"/>
+    </linearGradient>
+    <linearGradient id="maple" x2="0" y2="1">
+      <stop stop-color="#ef9a63"/><stop offset=".46" stop-color="#ffcd8a"/><stop offset="1" stop-color="#ffbd78"/>
+    </linearGradient>
+    <linearGradient id="waxed" x1=".16" y1=".06" x2=".68" y2="1">
+      <stop stop-color="#ffe48b"/><stop offset=".47" stop-color="#ffca51"/><stop offset="1" stop-color="#f39c36"/>
+    </linearGradient>
+    <linearGradient id="trim" x1=".16" y1=".1" x2=".87" y2=".5">
+      <stop stop-color="#f69769"/><stop offset=".6" stop-color="#eb7350"/><stop offset="1" stop-color="#ce5645"/>
+    </linearGradient>
+    <linearGradient id="porcelain">
+      <stop stop-color="#fff9da"/><stop offset=".68" stop-color="#ffecbc"/><stop offset="1" stop-color="#e7ae82"/>
+    </linearGradient>
+    <linearGradient id="sleeve">
+      <stop stop-color="#7ddbc1"/><stop offset=".5" stop-color="#56c6ad"/><stop offset="1" stop-color="#208d8b"/>
+    </linearGradient>
+    <path id="glint" fill="#fffde2" d="M0-13C2-3 3-2 10 0C3 2 2 3 0 13C-2 3-3 2-10 0C-3-2-2-3 0-13Z"/>
+    <g id="peg">
+      <ellipse cx="6" cy="6" rx="15" ry="11" fill="#b55343" opacity=".44"/>
+      <circle r="11" fill="#ffba76" stroke="#594137" stroke-width="3.6"/>
+      <path d="M-6-2Q-5-6 0-6" stroke="#fff0bd" stroke-width="3.3"/>
+    </g>
+    <g id="rivet" stroke="#57372d" stroke-width="2.6">
+      <circle r="5.6" fill="#ffbd4d"/><circle r="1.9" cx="-1" cy="-1.7" fill="#fff4ac" stroke="none"/>
+    </g>
+    <path id="petal" d="M0 0C-19-14-4-30 2-22C7-28 19-13 0 0Z" fill="#fffbe0" stroke="#654434" stroke-width="2.7"/>
+  </defs>
+
+  <!-- Morning sun through a high window in the entryway. -->
+  <rect width="600" height="360" fill="url(#paint)"/>
+  <path d="M0 161H600V237H0Z" fill="#60b2a1"/>
+  <path d="M8 162V227M72 162V227M136 162V227M200 162V227M264 162V227M328 162V227M392 162V227M456 162V227M520 162V227M584 162V227" stroke="#418c86" stroke-width="3"/>
+  <path d="M14 162V227M78 162V227M142 162V227M206 162V227M270 162V227M334 162V227M398 162V227M462 162V227M526 162V227M590 162V227" stroke="#88ccb3" stroke-width="3"/>
+  <path d="M-4 151H604V164H-4" fill="#b4eac5" stroke="#397c75" stroke-width="3.6"/>
+  <path d="M0 155H600" stroke="#eff3c6" stroke-width="3.4"/>
+  <path d="M116 0H250L412 229H233ZM278 0H312L495 229H448Z" fill="#fff7c1" opacity=".48"/>
+  <path d="M0 0H113V109H0Z" fill="url(#outside)"/>
+  <circle cx="33" cy="29" r="28" fill="#fffcd9" opacity=".62"/>
+  <circle cx="33" cy="29" r="19" fill="#ffdb60"/>
+  <path d="M-6 55Q-4 41 9 43C15 24 36 34 35 44Q50 43 51 55ZM60 28Q62 21 68 21C71 7 89 6 91 20Q106 16 111 28Z" fill="#fffdee"/>
+  <path d="M-5 87Q12 57 38 74Q59 58 76 74Q97 43 115 67V112H-5Z" fill="#5cb391"/>
+  <path d="M-5 99Q2 82 17 88Q32 69 53 89Q71 83 83 97Q99 77 119 91V115H-5Z" fill="#b6d969"/>
+  <path d="M0 66H101M63-4V104" stroke="#ffefc6" stroke-width="7"/>
+  <path d="M101-5V105H-5V118H116V-5" fill="#ffe5b9" stroke="#5a4940" stroke-width="3.8"/>
+  <path d="M109-4V106" stroke="#fff9ce" stroke-width="5"/>
+  <path d="M0 120H118L126 133H0" fill="#478e78" opacity=".42"/>
+  <path d="M-5 105H121Q127 105 127 113Q127 121 121 121H-5" fill="#f2ad74" stroke="#564038" stroke-width="4"/>
+  <path d="M0 110H118" stroke="#ffe8a3" stroke-width="4"/>
+
+  <!-- A peg rail and sunglasses above the seat. -->
+  <rect x="376" y="23" width="252" height="41" rx="12" fill="#287e79" opacity=".34"/>
+  <rect x="366" y="16" width="254" height="39" rx="11" fill="#da8756" stroke="#513d36" stroke-width="4"/>
+  <path d="M376 26Q376 22 383 22H605" stroke="#ffd398" stroke-width="5"/>
+  <path d="M395 45H423M448 31H472M534 44H587" stroke="#bb694e" stroke-width="3"/>
+  <use xlink:href="#peg" x="411" y="35"/><use xlink:href="#peg" x="559" y="35"/>
+  <g stroke="#433941" stroke-width="4">
+    <path d="M471 79L477 37Q478 27 487 32L493 39" stroke-width="6"/>
+    <path d="M495 81L509 53L518 56" stroke-width="5"/>
+    <use xlink:href="#peg" x="485" y="35"/>
+    <g transform="translate(483 80) rotate(10)">
+      <path d="M-44-9L-40-1M44-9L40-1M-8-3Q0-11 8-3" stroke-width="5"/>
+      <path d="M-41-8Q-28-16-7-8Q-4 10-20 13Q-38 17-41-8ZM41-8Q28-16 7-8Q4 10 20 13Q38 17 41-8Z" fill="#6b5e88"/>
+      <path d="M-32-5L-26-6M-23 1L-18-4M16-4L21-6M24 1L29-4" stroke="#c6b9da" stroke-width="3.4"/>
+    </g>
+  </g>
+
+  <!-- The maple bench spans the frame. -->
+  <path d="M-4 228H605V360H-4Z" fill="url(#maple)"/>
+  <path d="M0 228H600" stroke="#503e38" stroke-width="4.4"/>
+  <path d="M0 235H600M0 274H600M0 314H600M7 325H53M315 328H361M373 328H388M479 322H522M568 252H591" stroke="#c6764d" stroke-width="2.7" opacity=".7"/>
+  <path d="M233 230H412L556 340H314ZM449 230H496L613 318V340H591Z" fill="#fff3be" opacity=".56"/>
+  <path d="M-5 337H605V361H-5Z" fill="#d97750" stroke="#503b35" stroke-width="4.2"/>
+  <path d="M0 343H600" stroke="#ffc27c" stroke-width="5.7"/>
+  <path d="M12 353H89M98 353H119M245 352H316M413 352H497M571 353H586" stroke="#b95c44" stroke-width="2.8"/>
+  <ellipse cx="459" cy="319" rx="83" ry="11" fill="#a4593e" opacity=".3"/>
+  <path d="M56 248Q70 233 214 240L350 269Q392 277 335 287Q255 302 70 286Q13 277 56 248Z" fill="#a45238" opacity=".34"/>
+  <ellipse cx="166" cy="278" rx="123" ry="14" fill="#893c30" opacity=".27"/>
+  <!-- Back handle and lining, with room for a notebook and an envelope. -->
+  <g stroke="#423338" stroke-width="4.6">
+    <path d="M122 118C123 51 144 27 186 29C232 31 241 74 241 123L224 127C223 77 211 47 184 46C154 44 141 71 139 120Z" fill="#bd5543"/>
+    <path d="M155 48Q184 21 215 54" stroke="#fa9868" stroke-width="4"/>
+    <path d="M43 136L68 111Q71 106 82 107Q158 116 240 104Q255 102 257 115L254 142L218 180L48 171Z" fill="#da793a"/>
+    <path d="M55 136L79 117Q147 127 247 115L255 141L196 158L86 157Z" fill="#803e39" stroke-width="3"/>
+    <g transform="rotate(7 198 127)" stroke-width="3.8">
+      <rect x="138" y="85" width="97" height="87" rx="4" fill="#fff6cb"/>
+      <path d="M139 89L182 119Q187 123 191 119L234 89" stroke="#bb8d67" stroke-width="3"/>
+      <path d="M205 89H227" stroke="#fffce2" stroke-width="4"/>
+    </g>
+    <g transform="rotate(-10 124 126)">
+      <rect x="72" y="81" width="103" height="101" rx="8" fill="#6267ac" stroke-width="4"/>
+      <path d="M79 86H171V133H79Q71 133 71 124V94Q71 86 79 86Z" fill="#fff9dc" stroke-width="3.3"/>
+      <path d="M86 91H161" stroke="#d9c6a6" stroke-width="2.5"/>
+      <rect x="75" y="97" width="102" height="90" rx="7" fill="#8986d9" stroke-width="4"/>
+      <path d="M86 101V159" stroke="#585991" stroke-width="3.5"/>
+      <path d="M109 84V106L117 100L124 106V84Z" fill="#fe8a76" stroke-width="2.9"/>
+      <path d="M146 83H156V143H146Z" fill="#ffdaa1" stroke-width="3.1"/>
+    </g>
+  </g>
+
+  <!-- Ochre canvas with a folded side panel, stitched leather bottom and long handles. -->
+  <g stroke="#433436" stroke-width="4.7">
+    <path d="M46 141Q43 128 55 130Q149 144 229 128Q250 118 258 112L276 250Q278 262 266 268L235 281Q229 285 219 285H77Q59 285 56 269L52 186Z" fill="url(#waxed)"/>
+    <path d="M228 130L258 112L277 251Q278 261 266 268L234 282Q240 277 240 266L236 200Z" fill="#e28231" stroke-width="3.6"/>
+    <path d="M247 136L256 214Q253 224 243 246M257 215L268 236M67 232L71 247M77 252L90 239M215 251L228 226" stroke="#c37432" stroke-width="3.4"/>
+    <path d="M50 156Q144 169 231 152L230 142Q139 157 49 145Z" fill="#e59632" stroke="none" opacity=".77"/>
+    <path d="M42 137Q41 127 53 129Q137 144 224 128L256 111Q262 108 263 118L264 125L231 143Q141 160 46 144Z" fill="#ffcd59" stroke-width="4"/>
+    <path d="M53 136Q126 149 223 135" stroke="#fff3aa" stroke-width="3.5"/>
+    <path d="M64 162L69 217M76 164L80 201" stroke="#ffef9d" stroke-width="5"/>
+    <path d="M54 251Q139 261 239 251L275 235L277 251Q279 264 265 269L235 282Q229 285 219 285H75Q57 285 56 269Z" fill="url(#trim)" stroke-width="4.4"/>
+    <path d="M237 254L275 238L277 251Q278 263 265 268L234 281Q241 275 237 254Z" fill="#b54f40" stroke-width="3.2"/>
+    <path d="M60 260Q150 269 235 259L269 245" stroke="#ffe291" stroke-width="2.8" stroke-dasharray="5 6"/>
+    <path d="M100 168C95 99 96 56 142 54C185 53 196 89 203 163" stroke="#b7782b" stroke-width="22" opacity=".55"/>
+    <path d="M87 167C83 105 81 43 141 39C194 36 206 81 208 160L199 171L189 161C186 89 174 55 141 57C101 60 102 106 106 166L97 177Z" fill="url(#trim)"/>
+    <path d="M94 129Q88 52 137 46M104 69Q115 49 135 48M190 91L193 106" stroke="#ffbf84" stroke-width="4"/>
+    <use xlink:href="#rivet" x="96" y="158"/><use xlink:href="#rivet" x="198" y="152"/>
+    <path d="M94 189Q148 194 204 184L207 227Q208 245 193 247Q150 253 113 250Q99 249 98 236Z" fill="#b25c32" stroke="none" opacity=".48"/>
+    <path d="M91 183Q143 188 201 178L204 224Q205 240 188 242Q146 249 111 245Q97 244 96 230Z" fill="#ffce60" stroke-width="3.9"/>
+    <path d="M92 193Q145 198 201 188" stroke="#ba722e" stroke-width="3.2"/>
+    <path d="M101 202L104 230Q105 237 113 237L129 238M195 198L197 222Q197 233 186 234L167 236" stroke="#fff2b7" stroke-width="3" stroke-dasharray="4 5"/>
+    <g transform="translate(148 216) rotate(-7) scale(.9)">
+      <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(72)"/>
+      <use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(216)"/>
+      <use xlink:href="#petal" transform="rotate(288)"/>
+      <circle r="9" fill="#f78553" stroke-width="3.1"/>
+      <path d="M-4-3Q-2-6 1-5" stroke="#ffda8c" stroke-width="3.1"/>
+    </g>
+  </g>
+
+  <!-- A mint commuter cup with a ribbed sleeve. -->
+  <ellipse cx="292" cy="296" rx="54" ry="10" fill="#984832" opacity=".32"/>
+  <g transform="translate(288 298)" stroke="#39363b" stroke-width="4.2">
+    <path d="M-34-106L-25-9Q-24 0 0 0Q24 0 25-9L34-106Z" fill="url(#porcelain)"/>
+    <path d="M-32-79Q0-70 32-79L29-34Q0-26-29-34Z" fill="url(#sleeve)" stroke-width="3.6"/>
+    <path d="M-23-69L-21-43M-11-67L-10-41M0-66V-40M11-67L10-41M23-69L21-43" stroke="#277e80" stroke-width="3.2"/>
+    <path d="M-19-67L-17-45M-7-65L-6-43M4-65V-42" stroke="#c2eece" stroke-width="2.8"/>
+    <rect x="-28" y="-127" width="57" height="22" rx="9" fill="#3d6065"/>
+    <path d="M7-127V-132Q7-135 11-135H22Q26-135 26-127Z" fill="#f98b6b" stroke-width="3.5"/>
+    <path d="M-22-119H-2" stroke="#91bab1" stroke-width="3.5"/>
+    <path d="M-35-114Q0-118 35-114Q40-113 39-102Q38-98 32-98Q1-93-32-98Q-40-98-39-105Q-40-113-35-114Z" fill="#476d77"/>
+    <path d="M-31-107Q-18-109 8-108" stroke="#85b5b5" stroke-width="4.5"/>
+    <path d="M-18-24L-17-15Q-15-12-10-12" stroke="#fffde4" stroke-width="5"/>
+  </g>
+  <!-- A house key and its heart-shaped fob. -->
+  <ellipse cx="151" cy="318" rx="72" ry="7" fill="#aa5338" opacity=".35"/>
+  <g transform="translate(156 305) rotate(-9)" stroke="#453937" stroke-width="3.5">
+    <ellipse rx="17" ry="11" stroke-width="6.5"/>
+    <ellipse rx="17" ry="11" stroke="#f2faff" stroke-width="2.4"/>
+    <path d="M16 4L24 6" stroke-width="5"/>
+    <path d="M43 6H75V21H67V16H60V20H54V15H42C30 31 11 13 22 2Q31-9 43 6Z" fill="#ffc34e"/>
+    <circle cx="30" cy="8" r="4" fill="#ffecae" stroke-width="2.6"/>
+    <path d="M46 10H70" stroke="#fff6b4" stroke-width="2.9"/>
+    <path d="M-13 3L-22 6" stroke-width="6"/>
+    <path d="M-32 5C-41-14-67-2-44 15L-30 23L-14 12C5-3-20-15-32 5Z" fill="#ff796b"/>
+    <path d="M-48 5Q-47-1-41 1" stroke="#ffd1b2" stroke-width="3.8"/>
+  </g>
+  <use xlink:href="#glint" transform="translate(278 57) scale(1.16)"/>
+  <use xlink:href="#glint" transform="translate(298 38) scale(.52)"/>
+  <use xlink:href="#glint" transform="translate(328 123) scale(.84)"/>
+  <use xlink:href="#glint" transform="translate(26 181) scale(.94)"/>
+  <use xlink:href="#glint" transform="translate(97 298) scale(.66)"/>
+  <use xlink:href="#glint" transform="translate(570 114) scale(.86)"/>
+</svg>

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="wall" x1=".04" y1="0" x2=".92" y2=".65">
+      <stop stop-color="#ffe4ac"/><stop offset=".61" stop-color="#ffcb94"/><stop offset="1" stop-color="#ffad88"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#83d5e4"/><stop offset="1" stop-color="#fff7c1"/>
+    </linearGradient>
+    <linearGradient id="maple" x2=".12" y2="1">
+      <stop stop-color="#dd815a"/><stop offset=".83" stop-color="#ffcd88"/><stop offset="1" stop-color="#ffc485"/>
+    </linearGradient>
+    <linearGradient id="upholstery" x1=".34" y1="0" x2=".52" y2="1">
+      <stop stop-color="#ffac83"/><stop offset=".28" stop-color="#ff8e77"/><stop offset="1" stop-color="#e55a5b"/>
+    </linearGradient>
+    <linearGradient id="pillow" x2=".84" y2="1">
+      <stop stop-color="#9ee4cb"/><stop offset=".51" stop-color="#5cc8b8"/><stop offset="1" stop-color="#37a79f"/>
+    </linearGradient>
+    <linearGradient id="curtain" x2="1" y2=".15">
+      <stop stop-color="#ffad59"/><stop offset=".55" stop-color="#ffe59a"/><stop offset="1" stop-color="#ffbd59"/>
+    </linearGradient>
+    <clipPath id="glass"><path d="M14 165V79C14-16 202-16 202 79V165Z"/></clipPath>
+    <g id="leaf" stroke="#375648">
+      <path fill="#83bf71" stroke-width="3.2" d="M0 0Q-3-25-32-19Q-30 6 0 0Z"/>
+      <path d="M-3-2L-18-11" stroke="#528659" stroke-width="2.8"/>
+    </g>
+    <g id="petal">
+      <path d="M-2-2C-22-25 13-33 5-4Z" fill="#fff6d5"/>
+    </g>
+    <path id="spark" fill="#fffce5" d="M0-14Q2-2 11 0Q2 2 0 14Q-2 2-11 0Q-2-2 0-14Z"/>
+    <path id="tick" stroke="#563942" stroke-width="3.5" d="M0-29V-26"/>
+    <path id="leg" stroke="#443137" stroke-width="4" fill="#ac674d" d="M-11 0H11L6 24Q6 28 2 28H-6Q-11 28-11 24Z"/>
+  </defs>
+
+  <!-- The floorboards catch a last stripe of sunlight. -->
+  <rect width="600" height="360" fill="url(#wall)"/>
+  <path d="M0 193H600V250H0Z" fill="#ef9671"/>
+  <path d="M28 200V234M85 200V234M142 200V234M199 200V234M256 200V234M571 200V234" stroke="#ce7259" stroke-width="3"/>
+  <path d="M0 185H600V198H0M0 234H600V250H0" fill="#ffe8ac" stroke="#955c47" stroke-width="3.4"/>
+  <path d="M0 250H600V360H0Z" fill="url(#maple)"/>
+  <path d="M0 250H600" stroke="#794638" stroke-width="4"/>
+  <path d="M0 282H600M0 325H600M400 325L419 360M535 282L564 325M51 250L26 282M456 343H514M524 343H530M544 354H583M536 308H571M434 315H472M222 269H251" opacity=".58" stroke="#b86b49" stroke-width="3"/>
+  <path d="M161 0H251L462 249L600 342V360H449L346 249ZM280 0H308L528 251L600 299V318L499 251Z" fill="#ffedb7" opacity=".45"/>
+
+  <!-- Arched window with a tied curtain. -->
+  <path d="M1 170V80C1-36 216-36 216 80V170Z" stroke="#5c4140" stroke-width="4" fill="#fff0ba"/>
+  <g clip-path="url(#glass)">
+    <rect y="0" width="210" height="166" fill="url(#sky)"/>
+    <circle cx="147" cy="57" r="28" fill="#fff8c7" opacity=".48"/>
+    <circle cx="147" cy="57" r="21" fill="#ffde69"/>
+    <path d="M35 72Q40 58 55 60Q71 31 92 58Q105 56 112 72ZM144 92Q147 81 161 82Q176 63 192 81Q204 77 215 92Z" fill="#fffbee"/>
+    <path d="M0 137Q42 94 81 117Q143 83 214 124V166H0Z" fill="#83c3a0"/>
+    <path d="M0 132Q45 108 91 135Q131 110 158 130Q191 109 218 114V170H0Z" fill="#b2d880"/>
+    <path d="M198 149Q164 140 143 169M203 135Q186 127 175 132M79 145Q67 137 52 141" stroke="#e3f3ab" stroke-width="4"/>
+    <path d="M89 0H110L18 152H-2Z" fill="#fff" opacity=".27"/>
+    <path d="M107 3V166M4 100H207" stroke="#fff0bf" stroke-width="8"/>
+    <path d="M112 12V96M112 105V165M38 105H101M114 105H204" stroke="#cc996a" stroke-width="2.4"/>
+  </g>
+  <path d="M14 165V79C14-16 202-16 202 79V165Z" stroke="#785149" stroke-width="3.4"/>
+  <rect x="-5" y="162" width="232" height="15" rx="6" fill="#ffc77f" stroke="#563e3c" stroke-width="3.8"/>
+  <path d="M27 167H218" stroke="#fff3bf" stroke-width="4"/>
+  <g stroke="#523b39" stroke-width="4">
+    <path fill="url(#curtain)" d="M-6-4H73Q66 66 27 92Q49 144 42 196Q30 206 18 198Q4 206-7 198Z"/>
+    <path d="M34-4Q34 51 16 80M56-4Q48 44 38 53M18 109Q27 140 23 185" stroke="#dc8a46" stroke-width="3.4"/>
+    <path d="M14 0Q14 29 5 55M33 150L34 182" stroke="#fff3ae" stroke-width="5"/>
+    <path d="M-4 82L27 86Q37 87 34 96Q33 103 26 103L-5 99" fill="#68c8b5"/>
+  </g>
+
+  <!-- A shelf of books and a trailing plant. -->
+  <path d="M263 87H427L438 100H277Z" fill="#953f39" opacity=".22"/>
+  <g stroke="#49383b" stroke-width="3.5">
+    <path d="M277 86V106L299 86M385 86V106L407 86" fill="#b36c49"/>
+    <rect x="252" y="76" width="175" height="13" rx="5" fill="#e99259"/>
+    <path d="M261 80H418" stroke="#ffdb89" stroke-width="3"/>
+    <rect x="344" y="30" width="16" height="46" rx="3" fill="#f67666"/>
+    <rect x="360" y="23" width="19" height="53" rx="3" fill="#4db7a8"/>
+    <path d="M380 34L393 30Q396 29 397 33L410 72L393 77Z" fill="#ffce61"/>
+    <path d="M349 41H355M349 67H355M366 32H373M366 38H373M389 43L395 41M396 66L402 64" stroke="#fff1ae" stroke-width="3"/>
+    <path d="M275 49L281 70Q283 76 289 76H311Q317 76 319 69L324 49Z" fill="#fff3d0"/>
+    <path d="M283 57Q297 66 319 57" stroke="#e58f61" stroke-width="4"/>
+    <path d="M269 46Q269 41 274 41H325Q330 41 330 46Q330 52 325 52H274Q269 52 269 46Z" fill="#ffa96d"/>
+    <path d="M297 44C286 24 256 29 250 50Q242 85 264 107M302 43L305 29" stroke="#3d694b" stroke-width="4"/>
+  </g>
+  <use href="#leaf" transform="translate(297 41) rotate(12)"/>
+  <use href="#leaf" transform="translate(300 40) rotate(53) scale(.91)"/>
+  <use href="#leaf" transform="translate(300 42) rotate(114) scale(1.04)"/>
+  <use href="#leaf" transform="translate(250 49) rotate(-14) scale(.84)"/>
+  <use href="#leaf" transform="translate(248 66) rotate(-68) scale(.82)"/>
+  <use href="#leaf" transform="translate(249 75) rotate(-133) scale(.72)"/>
+  <use href="#leaf" transform="translate(257 97) rotate(-72) scale(.76)"/>
+
+  <!-- Five minutes before six. -->
+  <g transform="translate(501 61)">
+    <circle cx="6" cy="7" r="45" fill="#9a493e" opacity=".26"/>
+    <circle r="45" fill="#ffbb4e" stroke="#483738" stroke-width="4"/>
+    <path d="M-38-10Q-30-36-6-39" stroke="#fff29f" stroke-width="4"/>
+    <path d="M38 11Q32 30 14 37" stroke="#e47c43" stroke-width="4"/>
+    <circle r="35" fill="#fff9dc" stroke="#56393b" stroke-width="3.3"/>
+    <use href="#tick"/><use href="#tick" transform="rotate(30)"/>
+    <use href="#tick" transform="rotate(60)"/><use href="#tick" transform="rotate(90)"/>
+    <use href="#tick" transform="rotate(120)"/><use href="#tick" transform="rotate(150)"/>
+    <use href="#tick" transform="rotate(180)"/><use href="#tick" transform="rotate(210)"/>
+    <use href="#tick" transform="rotate(240)"/><use href="#tick" transform="rotate(270)"/>
+    <use href="#tick" transform="rotate(300)"/><use href="#tick" transform="rotate(330)"/>
+    <path d="M0 0V-19" transform="rotate(177.5)" stroke="#493439" stroke-width="6"/>
+    <path d="M0 0V-26" transform="rotate(-30)" stroke="#493439" stroke-width="4.6"/>
+    <circle r="5" fill="#ef735d" stroke="#493439" stroke-width="3"/>
+  </g>
+
+  <!-- Bound oval rug with a running stitch. -->
+  <ellipse cx="179" cy="330" rx="242" ry="59" fill="#9d4c37" opacity=".29"/>
+  <ellipse cx="179" cy="325" rx="242" ry="58" fill="#63b9ac" stroke="#3e4644" stroke-width="4"/>
+  <ellipse cx="179" cy="325" rx="222" ry="48" fill="#9bdbbe" stroke="#fff0b4" stroke-width="4.3"/>
+  <ellipse cx="179" cy="325" rx="201" ry="40" stroke="#58b29e" stroke-width="3" stroke-dasharray="7 8"/>
+  <ellipse cx="145" cy="326" rx="108" ry="15" fill="#397d70" opacity=".23"/>
+
+  <!-- A low rolled-arm sofa with two plump back cushions. -->
+  <ellipse cx="427" cy="281" rx="165" ry="15" fill="#8c4133" opacity=".30"/>
+  <ellipse cx="432" cy="275" rx="130" ry="10" fill="#763337" opacity=".20"/>
+  <use href="#leg" transform="translate(301 258) rotate(7)"/>
+  <use href="#leg" transform="translate(538 258) scale(-1 1) rotate(7)"/>
+  <g stroke="#453239" stroke-width="4.2">
+    <path d="M282 213L286 152Q288 116 321 116Q374 113 418 121Q482 111 519 116Q551 118 554 152L558 216Z" fill="#d96562"/>
+    <path d="M294 198L295 143Q295 120 318 118Q361 113 402 120Q423 123 421 144L417 205Z" fill="url(#upholstery)"/>
+    <path d="M420 201L420 142Q421 122 441 119Q481 114 523 118Q546 120 546 144L547 202Z" fill="url(#upholstery)"/>
+    <path d="M304 153Q303 128 324 128Q360 124 398 130M431 143Q432 130 451 129Q478 126 500 127" stroke="#ffd19d" stroke-width="5"/>
+    <path d="M411 155V180M535 149L536 174" stroke="#dc665d" stroke-width="3"/>
+    <path d="M313 187Q360 183 409 190M441 188Q482 184 526 190" stroke="#c94f59" stroke-width="4"/>
+    <rect x="277" y="209" width="286" height="59" rx="18" fill="#df605b"/>
+    <path d="M301 256H535" stroke="#b6484e" stroke-width="4"/>
+    <path d="M300 204Q310 190 330 190H502Q527 190 537 203L546 222H294Z" fill="#ffbd92"/>
+    <path d="M302 208Q363 205 418 210Q477 205 540 209V242Q474 245 419 242Q353 245 300 242Z" fill="url(#upholstery)"/>
+    <path d="M418 211Q415 228 419 242" stroke-width="3.8"/>
+    <path d="M323 216Q362 214 404 217M435 217Q474 213 510 216" stroke="#ffd49f"/>
+    <path d="M331 234H397M443 234H502" stroke="#d96560" stroke-width="3.2" stroke-dasharray="5 6"/>
+    <path d="M524 242V202Q518 171 544 165C573 158 591 180 575 204L568 248Q566 266 544 268H533Q521 266 524 242Z" fill="url(#upholstery)"/>
+    <path d="M535 198Q530 179 549 177Q565 176 566 190" stroke="#ffcf9a" stroke-width="5.5"/>
+    <path d="M537 208Q562 216 575 201M557 225L554 244" stroke="#bc5256" stroke-width="3.3"/>
+  </g>
+
+  <!-- Embroidered daisy pillow. -->
+  <ellipse cx="355" cy="199" rx="45" ry="6" fill="#c55552" opacity=".48"/>
+  <g transform="translate(350 163) rotate(-12)">
+    <path d="M-42-32Q-44-43-33-40Q-6-31 27-37Q43-42 39-29Q33-4 39 25Q43 41 29 37Q3 32-29 37Q-44 41-40 28Q-32 2-42-32Z" fill="url(#pillow)" stroke="#40363a" stroke-width="4.2"/>
+    <path d="M-32-29Q-8-23 17-28M-30-21L-28-10" stroke="#ceefc2" stroke-width="4"/>
+    <path d="M30 7L31 27Q8 23-14 28" stroke="#358f88" stroke-width="3.6"/>
+    <use href="#petal"/><use href="#petal" transform="rotate(45)"/>
+    <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+    <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/>
+    <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+    <circle r="8" fill="#ffd057" stroke="#df8f46" stroke-width="2.5"/>
+  </g>
+  <g stroke="#453239" stroke-width="4.2">
+    <path d="M316 248L316 206Q325 180 305 169Q280 155 264 175Q253 190 265 207L271 246Q273 268 294 268H302Q318 268 316 248Z" fill="url(#upholstery)"/>
+    <path d="M268 190Q271 175 287 175Q302 175 306 188" stroke="#ffdaa3" stroke-width="5.5"/>
+    <path d="M266 205Q283 220 305 208M306 219V246" stroke="#bd5054" stroke-width="3.3"/>
+    <path d="M278 220L282 244" stroke="#ffb182" stroke-width="4"/>
+  </g>
+
+  <!-- A folded honey-colored plaid throw. -->
+  <ellipse cx="465" cy="203" rx="54" ry="5.5" fill="#9f443f" opacity=".4"/>
+  <g transform="translate(461 182) rotate(2)" stroke="#453239" stroke-width="3.6">
+    <path d="M-41 0H45Q56 8 49 17Q47 21 38 21H-39Q-54 20-51 7Q-50 0-41 0Z" fill="#ffb84e"/>
+    <path d="M-39 11H34" stroke="#d28243" stroke-width="3.3"/>
+    <path d="M-40-18Q-8-23 28-20Q39-19 44-13L49-4Q51 6 41 6H-42Q-52 6-49-5Q-46-13-40-18Z" fill="#ffda72"/>
+    <path d="M-26-16L-32 2M5-17V2M31-15L36 2M-42-6H43" stroke="#fff6c1" stroke-width="4.2"/>
+    <path d="M-16-17L-20 1M18-17L20 2" stroke="#ef9d43" stroke-width="2.6"/>
+    <path d="M-46 5L-50 14M-36 6L-39 16M-26 6L-28 15M-16 6L-17 15" stroke="#b86537" stroke-width="4"/>
+    <path d="M-46 5L-50 13M-36 6L-39 15M-26 6L-28 14M-16 6L-17 14" stroke="#fff4bd" stroke-width="2.7"/>
+  </g>
+  <use href="#spark" transform="translate(564 97) scale(.77)"/>
+  <use href="#spark" transform="translate(446 42) scale(.64)"/>
+  <use href="#spark" transform="translate(228 132) scale(.85)"/>
+  <use href="#spark" transform="translate(251 158) scale(.5)"/>
+  <use href="#spark" transform="translate(401 171) scale(.74)"/>
+  <use href="#spark" transform="translate(536 310) scale(.75)"/>
+</svg>

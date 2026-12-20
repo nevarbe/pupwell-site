@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="plaster" x2=".12" y2="1">
+      <stop stop-color="#968ac8"/><stop offset="1" stop-color="#685989"/>
+    </linearGradient>
+    <linearGradient id="midnight" x2="0" y2="1">
+      <stop stop-color="#292c62"/><stop offset=".54" stop-color="#5159a1"/><stop offset="1" stop-color="#ab87c4"/>
+    </linearGradient>
+    <radialGradient id="moonlight">
+      <stop stop-color="#fffbd6" stop-opacity=".47"/><stop offset="1" stop-color="#c9d3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff5a5"/><stop offset=".46" stop-color="#ffc077" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#ffa78f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#fff9ae" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf89" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="satin" x1="0" y1=".45" x2=".94" y2=".96">
+      <stop stop-color="#9789cc"/><stop offset=".7" stop-color="#c0abe6"/><stop offset="1" stop-color="#ffd6ba"/>
+    </linearGradient>
+    <linearGradient id="linen" x1=".82" y1=".06" x2=".27" y2=".93">
+      <stop stop-color="#fff2c9"/><stop offset=".52" stop-color="#f8d4d6"/><stop offset="1" stop-color="#c49dd0"/>
+    </linearGradient>
+    <linearGradient id="quilt" x1=".7" y1=".03" x2=".48" y2="1">
+      <stop stop-color="#d3c3f4"/><stop offset=".48" stop-color="#a19ade"/><stop offset="1" stop-color="#766cb6"/>
+    </linearGradient>
+    <linearGradient id="cherry" x2=".2" y2="1">
+      <stop stop-color="#b4575c"/><stop offset=".45" stop-color="#e58972"/><stop offset="1" stop-color="#b15a60"/>
+    </linearGradient>
+    <radialGradient id="tabletop" cx=".55" cy=".18" r=".77">
+      <stop stop-color="#fff2a5"/><stop offset=".57" stop-color="#ffbe80"/><stop offset="1" stop-color="#df7865"/>
+    </radialGradient>
+    <linearGradient id="drawer" x2=".08" y2="1">
+      <stop stop-color="#de7d64"/><stop offset="1" stop-color="#ffb47c"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".32" cy=".19" r=".89">
+      <stop stop-color="#ceffce"/><stop offset=".46" stop-color="#72d5bd"/><stop offset=".78" stop-color="#48a8ac"/><stop offset="1" stop-color="#426087"/>
+    </radialGradient>
+    <radialGradient id="silk" cx=".51" cy=".6" r=".66">
+      <stop stop-color="#fffed1"/><stop offset=".4" stop-color="#fff28c"/>
+      <stop offset=".79" stop-color="#ffbb59"/><stop offset="1" stop-color="#ed7953"/>
+    </radialGradient>
+    <linearGradient id="brass" x2=".21" y2=".93">
+      <stop stop-color="#fff8a2"/><stop offset=".47" stop-color="#ffc557"/><stop offset="1" stop-color="#cf6b3c"/>
+    </linearGradient>
+    <linearGradient id="water" x2="1" y2=".1">
+      <stop stop-color="#5ca6d1"/><stop offset=".43" stop-color="#8fdbed"/><stop offset="1" stop-color="#c1f3e6"/>
+    </linearGradient>
+    <linearGradient id="binding" x1=".1" y1="0" x2=".9" y2=".9">
+      <stop stop-color="#ffad87"/><stop offset=".56" stop-color="#fb8179"/><stop offset="1" stop-color="#dc536e"/>
+    </linearGradient>
+    <path id="spark" d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z" fill="#fffdeb"/>
+    <path id="fir" d="M0-46L-10-24H-6L-15-9H-10L-19 4H19L10-9H15L6-24H10Z"/>
+    <clipPath id="pane"><path d="M-2-2H325V153H-2Z"/></clipPath>
+  </defs>
+
+  <!-- Violet wallpaper and the glow cast by the shade -->
+  <path d="M0 0H600V360H0Z" fill="url(#plaster)"/>
+  <path d="M369 0V360M415 0V360M461 0V360M507 0V360M553 0V360M599 0V360" stroke="#76649d" stroke-width="9" opacity=".33"/>
+  <ellipse cx="469" cy="112" rx="224" ry="218" fill="url(#glow)"/>
+
+  <!-- Moonlit foothills and the last few lights across the lake -->
+  <g clip-path="url(#pane)">
+    <path d="M-2-2H327V157H-2Z" fill="url(#midnight)"/>
+    <circle cx="231" cy="50" r="83" fill="url(#moonlight)"/>
+    <path d="M238 18A34 34 0 1 0 263 66C233 69 219 41 238 18Z" fill="#ffe69a" stroke="#423758" stroke-width="3.6"/>
+    <path d="M205 49Q207 32 222 28" stroke="#fffcd2" stroke-width="5.5"/>
+    <g fill="#fff5cf">
+      <circle cx="77" cy="34" r="2.8"/><circle cx="106" cy="11" r="2.3"/>
+      <circle cx="126" cy="66" r="2.6"/><circle cx="172" cy="63" r="2.3"/>
+      <circle cx="192" cy="20" r="2.9"/><circle cx="254" cy="35" r="2.2"/>
+      <circle cx="278" cy="69" r="2.5"/><circle cx="311" cy="13" r="2.4"/>
+    </g>
+    <use xlink:href="#spark" transform="translate(88 62) scale(.71)"/>
+    <use xlink:href="#spark" x="117" y="34"/>
+    <use xlink:href="#spark" transform="translate(178 39) scale(.66)"/>
+    <use xlink:href="#spark" transform="translate(286 29) scale(.84)"/>
+    <path d="M68 82Q69 72 82 73Q95 52 110 73Q121 72 129 82ZM244 93Q247 84 264 84Q277 75 287 82Q292 66 310 75Q318 79 319 91Z" fill="#c6b5f3" opacity=".55"/>
+    <path d="M111 90H127M277 98H294M257 97H267" stroke="#cacaf3" stroke-width="2.6" opacity=".69"/>
+    <path d="M-2 103Q25 78 74 95T161 98Q177 91 210 100Q246 118 288 104Q312 94 332 105V157H-2Z" fill="#7463a1"/>
+    <path d="M-5 97Q43 82 105 106T211 116Q257 110 326 113V150H-5Z" fill="#484e88"/>
+    <path d="M159 121H329V156H159Z" fill="#948ecb"/>
+    <path d="M203 126H246M220 132H267M198 138H228" stroke="#ffe0bf" stroke-width="3" opacity=".7"/>
+    <g fill="#ffd088">
+      <circle cx="187" cy="114" r="2.3"/><circle cx="196" cy="115" r="2"/>
+      <circle cx="224" cy="115" r="2.3"/><circle cx="232" cy="115" r="2"/>
+      <circle cx="254" cy="113" r="2.2"/>
+    </g>
+    <g fill="#383f72">
+      <path d="M0 122Q91 89 197 146Q268 137 329 127V161H0Z"/>
+      <use xlink:href="#fir" transform="translate(64 135) scale(1.35)"/>
+      <use xlink:href="#fir" x="103" y="127"/>
+      <use xlink:href="#fir" transform="translate(271 147) scale(.8)"/>
+      <use xlink:href="#fir" x="295" y="142"/>
+      <use xlink:href="#fir" transform="translate(319 139) scale(1.37)"/>
+    </g>
+  </g>
+  <g stroke="#403657" stroke-width="4">
+    <path d="M142-5H156V151H142ZM322-5H339V152H322Z" fill="#f0b29c"/>
+    <path d="M152 0V138M334 0V147" stroke="#ffe2b0" stroke-width="4"/>
+    <rect x="-10" y="142" width="357" height="17" rx="7" fill="#ca8083"/>
+    <path d="M9 148H338" stroke="#ffe0ac" stroke-width="5"/>
+    <path d="M-8-6H80Q73 51 35 91Q50 136 45 196H-8Z" fill="url(#satin)"/>
+    <path d="M15 1Q15 31 2 55M45-3Q42 38 17 75M20 106Q31 136 29 157" stroke="#74619d" stroke-width="3.4"/>
+    <path d="M65 2Q61 26 49 46M43 56L39 62" stroke="#eccef0" stroke-width="5"/>
+    <path d="M-6 79L32 84Q49 88 38 102Q34 107-6 101Z" fill="url(#brass)"/>
+    <path d="M1 86L28 90" stroke="#ffef9c" stroke-width="3.5"/>
+  </g>
+
+  <!-- Light on the wall and the warm edge of the cabinet -->
+  <path d="M402 100H539L613 222H298Z" fill="url(#beam)"/>
+  <ellipse cx="473" cy="143" rx="159" ry="105" fill="url(#glow)" opacity=".64"/>
+  <g stroke="#443347" stroke-width="4.4">
+    <path d="M301 247H572V370H301Z" fill="url(#cherry)"/>
+    <path d="M304 269H570V281H304Z" fill="#793a55" opacity=".5" stroke="none"/>
+    <rect x="317" y="282" width="239" height="61" rx="10" fill="url(#drawer)"/>
+    <path d="M326 333V294Q326 290 332 290H541" stroke="#ffca91" stroke-width="3.3"/>
+    <path d="M548 294V330Q548 335 543 335H336" stroke="#bd5d5b" stroke-width="3.2"/>
+    <path d="M331 309Q363 316 387 307M364 315L380 314M485 316Q510 311 536 316M507 305H536M327 352H548Q556 352 556 362M317 362Q317 352 327 352" stroke="#ac5153" stroke-width="2.7" opacity=".68"/>
+    <ellipse cx="436" cy="319" rx="20" ry="13" fill="#8b394d" opacity=".43" stroke="none"/>
+    <ellipse cx="436" cy="314" rx="16" ry="14" fill="#a54c40" stroke-width="3.5"/>
+    <ellipse cx="436" cy="311" rx="15" ry="13" fill="url(#brass)" stroke-width="3.5"/>
+    <path d="M428 309Q430 304 436 304" stroke="#fffbcb" stroke-width="3.7"/>
+    <path d="M285 245H589V261Q588 271 576 271H297Q285 271 285 260Z" fill="url(#cherry)"/>
+    <path d="M306 260H410M422 260H434M543 260H576" stroke="#ffa775" stroke-width="3.3"/>
+    <path d="M325 188H551Q562 188 565 195L588 241Q592 251 578 251H295Q282 251 287 241L311 196Q314 188 325 188Z" fill="url(#tabletop)"/>
+    <path d="M302 244H444M566 243H578" stroke="#ffdda1" stroke-width="4"/>
+    <path d="M308 233H335M380 225H404M537 202H556" stroke="#d57d57" stroke-width="2.5" opacity=".72"/>
+  </g>
+
+  <!-- A glazed bedside lamp with a scalloped silk shade and a pull chain -->
+  <ellipse cx="479" cy="200" rx="67" ry="11" fill="#923e56" opacity=".31"/>
+  <g transform="translate(469 -2) scale(1 .982)" stroke="#433448" stroke-width="4">
+    <ellipse cy="200" rx="41" ry="10" fill="#8d514a"/>
+    <path d="M-41 195Q-34 184 0 184T41 195Q42 204 0 204T-41 195Z" fill="url(#brass)"/>
+    <path d="M-15 124Q-14 137-27 142C-61 157-50 197 0 197S61 157 27 142Q14 137 15 124Z" fill="url(#lamp)"/>
+    <path d="M-35 176Q-27 187-5 188Q28 189 38 171" stroke="#376384" stroke-width="3" opacity=".68"/>
+    <path d="M-35 161Q-31 152-20 150M-36 169L-35 171" stroke="#fffac4" stroke-width="5.6"/>
+    <path d="M-8 108H8V133H-8Z" fill="#a56348"/>
+    <rect x="-19" y="122" width="38" height="12" rx="5" fill="url(#brass)" stroke-width="3.5"/>
+    <path d="M53 101V150" stroke-width="3.2"/>
+    <path d="M53 114V143" stroke="#b36044" stroke-width="5" stroke-dasharray="1 7"/>
+    <circle cx="53" cy="151" r="6.7" fill="url(#brass)" stroke-width="3.4"/>
+    <circle cy="27" r="10" fill="url(#brass)"/>
+    <path d="M-76 102Q-52 91 0 92Q57 91 76 102Q69 117 0 118Q-69 117-76 102Z" fill="#ffa653"/>
+    <ellipse cy="107" rx="46" ry="8" fill="#fff9b4" stroke="none"/>
+    <ellipse cy="109" rx="34" ry="11" fill="#fff4a1" stroke="none" opacity=".46"/>
+    <path d="M-48 36Q-45 28 0 28Q45 28 48 36Q59 78 76 100Q67 111 52 104Q40 116 25 107Q12 119 0 109Q-12 119-25 107Q-40 116-52 104Q-67 111-76 100Q-59 78-48 36Z" fill="url(#silk)"/>
+    <path d="M-31 39Q-39 82-52 104M-14 41Q-17 80-25 107M14 41Q17 80 25 107M31 39Q39 82 52 104" stroke="#de853d" stroke-width="2.8" opacity=".7"/>
+    <path d="M-48 37Q-18 45 0 43Q24 44 48 37M-71 92Q-62 100-51 95Q-39 106-24 98Q-10 108 0 100Q14 108 24 98Q39 106 51 95Q62 100 71 92" stroke="#db7442" stroke-width="3"/>
+    <path d="M-39 35Q-23 31-4 32M-31 49L-39 80M-2 50V87" stroke="#fffde0" stroke-width="4.5" opacity=".85"/>
+  </g>
+
+  <!-- A half-full glass and a cork coaster -->
+  <ellipse cx="353" cy="233" rx="48" ry="10" fill="#823953" opacity=".33"/>
+  <g transform="translate(5 8)" stroke="#403549" stroke-width="3.7">
+    <ellipse cx="352" cy="221" rx="36" ry="10" fill="#995552"/>
+    <ellipse cx="352" cy="218" rx="36" ry="10" fill="#f4b875"/>
+    <path d="M327 159Q352 150 377 159L372 211Q371 218 352 218T332 211Z" fill="#d5eeff" fill-opacity=".63"/>
+    <path d="M332 181Q353 186 372 181L369 209Q365 215 353 214Q337 214 335 209Z" fill="url(#water)" stroke="none"/>
+    <ellipse cx="352" cy="181" rx="21" ry="5" fill="#bdf8f0" stroke="#4787ad" stroke-width="2.5"/>
+    <ellipse cx="352" cy="159" rx="25" ry="6.4" fill="#ffe1ad" stroke-width="3.6"/>
+    <path d="M334 158Q345 154 358 156M335 169L338 196" stroke="#fffce7" stroke-width="4.3"/>
+    <path d="M342 209Q349 212 363 210M368 168L367 175" stroke="#fdffff" stroke-width="3.2"/>
+    <circle cx="363" cy="191" r="2.3" fill="#eeffff" stroke="none"/>
+    <circle cx="358" cy="198" r="1.8" fill="#eeffff" stroke="none"/>
+  </g>
+
+  <!-- Clothbound book with a ribbon left between the pages -->
+  <path d="M400 231L528 212L563 242Q564 246 550 247L415 249Q400 245 400 231Z" fill="#812f4e" opacity=".33"/>
+  <g transform="translate(482 231) rotate(-3)" stroke="#413347" stroke-width="3.8">
+    <path d="M-66-10H57L76 12Q79 16 74 16H-52Q-59 16-62 11L-71-2Q-74-6-66-10Z" fill="#c64464"/>
+    <path d="M-69-10H53L71-2Q68 4 73 11H-52Q-60 11-60 3Z" fill="#ffe9ac"/>
+    <path d="M-47 5H-1M31 4H63" stroke="#d69c63" stroke-width="2.4"/>
+    <path d="M-11 4H7L13 28L3 23L-4 31Z" fill="#67c8bf" stroke-width="3.1"/>
+    <path d="M-72-14Q-74-20-66-21H53Q57-21 59-18L76-4Q79 0 72 0H-54Q-62 2-55 14Q-61 15-63 11L-72-1Q-76-8-72-14Z" fill="url(#binding)"/>
+    <path d="M-70-15L-58 0M-53-20L-37-1" stroke="#b44461" stroke-width="2.5"/>
+    <path d="M-48-16H-26M50-16L63-5" stroke="#ffca97" stroke-width="2.8"/>
+    <path d="M7-17L15-14L28-13L21-10L26-5L13-7L4-4L5-9L-7-12L6-13Z" fill="#ffef94" stroke="none"/>
+  </g>
+
+  <!-- Pillow, piped seams and the folded edge of the quilt -->
+  <g stroke="#423451" stroke-width="4.4">
+    <path d="M-9 150Q22 125 53 142Q152 114 260 156Q285 145 295 156Q302 161 291 178Q311 202 284 236Q300 259 279 263Q255 260 236 254Q114 278-8 249Z" fill="url(#linen)"/>
+    <path d="M-4 162Q21 140 51 153Q156 126 260 167Q269 161 283 160M283 177Q299 203 277 230" stroke="#be89ae" stroke-width="3.1"/>
+    <path d="M224 151Q246 155 259 161M265 170L277 168" stroke="#fffcdc" stroke-width="4"/>
+    <path d="M261 162L249 181M288 179L270 186M280 233L268 217M43 145L55 161" stroke="#935e87" stroke-width="3.2"/>
+    <path d="M-5 237Q53 225 102 232Q169 246 231 229Q278 215 303 248Q315 264 311 291Q338 308 335 365H-8Z" fill="url(#quilt)"/>
+    <path d="M-9 236Q38 226 81 230Q144 242 202 232Q276 210 301 244Q311 254 306 269Q279 248 221 260Q101 284-7 264Z" fill="url(#satin)" stroke-width="4"/>
+    <path d="M-1 247Q50 238 81 242Q142 253 209 242Q267 225 290 244" stroke="#f5dcf3" stroke-width="3.7"/>
+    <path d="M270 273Q303 278 312 295M260 302Q307 312 314 354M-6 290Q17 281 34 284M5 339Q18 318 39 310" stroke="#63548f" stroke-width="3.2"/>
+    <path d="M-8 327Q47 285 134 306T293 286M53 363Q122 324 192 333T314 320M1 287Q41 324 54 363M84 275Q136 319 146 362M175 271Q225 312 240 362M243 263Q270 282 289 321" stroke="#ded0fa" stroke-width="3.1" stroke-dasharray="5 7" opacity=".67"/>
+  </g>
+  <ellipse cx="141" cy="272" rx="115" ry="16" fill="#574283" opacity=".35"/>
+  <use xlink:href="#spark" transform="translate(370 60) scale(.95)"/>
+  <use xlink:href="#spark" transform="translate(565 124) scale(1.17)"/>
+  <use xlink:href="#spark" transform="translate(396 148) scale(.69)"/>
+  <use xlink:href="#spark" transform="translate(279 128) scale(.78)"/>
+</svg>

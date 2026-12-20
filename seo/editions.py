@@ -16,10 +16,16 @@ DISHES = 'get-dishes-back-to-the-kitchen'
 FIRST_PAGE = 'start-a-blank-journal-page'
 EVENING = 'study-after-work'
 DEPARTURE = 'get-out-the-door-on-time'
-EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE}
+NIGHTSTAND = 'clear-a-cluttered-nightstand'
+WORKBAG = 'pack-your-work-bag-the-night-before'
+GUESTS = 'five-minute-guest-reset'
+EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    NIGHTSTAND: ('nightstand', 'tail', '2026-12-20', [DISHES, 'start-a-task-when-overwhelmed', 'restart-a-habit-after-a-break']),
+    WORKBAG: ('workbag', 'notes', '2026-12-20', [DEPARTURE, MORNING, BOTTLE]),
+    GUESTS: ('guests', 'wave', '2026-12-20', [DISHES, 'body-doubling-with-a-friend', 'start-a-task-when-overwhelmed']),
     FIRST_PAGE: ('firstpage', 'notes', '2026-12-19', [PROMPTS, 'restart-a-habit-after-a-break', TRACKER]),
     EVENING: ('evening', 'tail', '2026-12-19', ['how-long-to-set-a-study-timer', 'study-without-checking-your-phone', REFOCUS]),
     DEPARTURE: ('departure', 'wave', '2026-12-19', [MORNING, BOTTLE, 'adhd-shower-routine']),
@@ -40,7 +46,8 @@ def editions(legacy):
             if lang != 'en' and key in EN_ONLY:
                 continue
             original = lang == 'en' and key in legacy
-            p = legacy[key] if original else load(f'features/{key}/{lang}.json')
+            # English-only recommendations must not change the source used for translations.
+            p = legacy[key].copy() if original else load(f'features/{key}/{lang}.json')
             kind, slug = p['kind'], p['slug']
             if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*',slug) or (lang=='en' and key!=slug):
                 raise ValueError(f'Unexpected article slug {slug}')
@@ -63,7 +70,8 @@ def editions(legacy):
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
             next_up = {MORNING:BOTTLE, PROMPTS:FIRST_PAGE, TRACKER:DISHES,
-                       REFOCUS:EVENING, BOTTLE:DEPARTURE}.get(key)
+                       REFOCUS:EVENING, BOTTLE:DEPARTURE, DEPARTURE:WORKBAG,
+                       DISHES:NIGHTSTAND, 'body-doubling-with-a-friend':GUESTS}.get(key)
             p['related'] = list(dict.fromkeys(k for k in [next_up,*candidates,*pages] if k in pages and k!=key))[:3]
     return result
 
@@ -117,6 +125,24 @@ def print_lines(title, labels):
     return '<section class="worksheet-lines"><h2>'+e(title)+'</h2>'+''.join(
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
+WORKSHEETS = {
+    NIGHTSTAND: ('My nightstand layout', [
+        'What I reach for from bed', 'What needs an empty spot', 'What gets in the way and where I’ll move it']),
+    WORKBAG: ('My work bag for tomorrow', [
+        'Only for this shift or meeting', 'Add before I go, and where it is', 'Bring back home']),
+    GUESTS: ('A place for company', [
+        'Where we’ll sit', 'Where coats and bags can go', 'What I moved and where']),
+}
+
+def personal_sheet(p, subtitle):
+    title, labels = WORKSHEETS[p['key']]
+    fields = ''.join(f'<label>{e(label)}<input type="text" maxlength="90" autocomplete="off"></label>'
+                     for label in labels)
+    notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
+        <p class="fine">Your notes stay in this tab. Print a copy to keep them.</p>
+        {fields}</details>'''
+    return print_lines(title, labels) + checklist(p, subtitle, notes=notes)
+
 def activity(p,t):
     if p['key'] in COVERS:
         return localized.activity(p)
@@ -132,6 +158,8 @@ def activity(p,t):
         first = ''
         subtitle = t['mylist']
     if p['lang']=='en':
+        if p['key'] in WORKSHEETS:
+            return personal_sheet(p, subtitle)
         if p['key']==DEPARTURE:
             first = departure_clock()
         elif p['key']==FIRST_PAGE:

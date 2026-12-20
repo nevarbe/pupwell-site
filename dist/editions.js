@@ -1,5 +1,17 @@
 // Interactive worksheets are local to the open tab. No storage or network calls.
 (() => {
+  const notes = document.querySelector('.sheet-notes');
+  if (notes) {
+    const rows = [...document.querySelectorAll('.worksheet-lines p')];
+    const fields = [...notes.querySelectorAll('input')];
+    const printed = rows.map(row => row.appendChild(document.createElement('span')));
+    const sync = () => fields.forEach((field, i) => { printed[i].textContent = field.value; });
+    notes.addEventListener('input', sync);
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('beforeprint', sync);
+    sync();
+    notes.hidden = false;
+  }
   const clock = document.getElementById('departure-clock');
   if (clock) {
     const fields = clock.querySelector('.time-fields');

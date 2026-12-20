@@ -1,4 +1,19 @@
 /* Localized guides and printable worksheets */
+.scene-nightstand .layer-1{width:42%;left:2.5%;bottom:8%}
+.scene-workbag .layer-1{width:42%;right:2.5%;bottom:5%;transform:scaleX(-1)}
+.scene-guests .layer-1{width:41%;left:3%;bottom:-1.5%}
+.story-nightstand{--wash:#ebe6ff;--accent:#4d387d}
+.story-workbag{--wash:#d5f1e8;--accent:#15564a}
+.story-guests{--wash:#ffe3ca;--accent:#783a17}
+.sheet-notes{background:var(--wash);padding:0 15px;border:0;border-radius:15px;margin:16px 0}
+.sheet-notes summary{font-size:15px;font-weight:800;color:var(--accent);padding:14px 0;cursor:pointer}
+.sheet-notes[open]{padding-bottom:15px}
+.sheet-notes .fine{font-size:13px;line-height:1.45;margin:0}
+.sheet-notes label{display:grid;gap:5px;margin-top:13px;font-size:14px;font-weight:700;line-height:1.4}
+.sheet-notes input{min-width:0}
+@media screen and (min-width:961px) and (min-height:760px){
+ .do-it:has(.sheet-notes[open]){max-height:calc(100vh - 44px);overflow:auto;border-radius:22px}
+}
 .scene-firstpage .layer-1{width:43%;left:1%;bottom:6%}
 .scene-evening .layer-1{width:41%;left:3%;bottom:-1%}
 .scene-departure .layer-1{width:43%;right:5%;bottom:4%;transform:scaleX(-1)}
@@ -105,6 +120,9 @@ html:lang(ja) body .prose p{line-height:1.95}
  .edition .heading{flex-wrap:wrap}
 }
 @media print{
+ .sheet-notes{display:none!important}
+ .worksheet-lines p:has(span){padding-bottom:3pt}
+ .worksheet-lines p span{display:block;min-height:18pt;font-size:12pt;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
  .worksheet-lines{display:block;margin:0 0 18pt}
  .worksheet-lines h2,.edition .do-it h2{font-size:15pt}
  .worksheet-lines p{padding:10pt 0 21pt;border-bottom:1px solid #888}

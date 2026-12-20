@@ -146,14 +146,14 @@ def entry(a):
     return f'''<a class="entry {t}" href="{a["path"]}" {data}><span class="tile">{icon(t)}</span>
     <span class="info"><span class="meta">{label} <i>·</i> {e(meta)}</span><span class="name">{e(a['title'])}</span></span>{ARROW}</a>'''
 
-def checklist(p, heading, edit=False, options='', lang='en'):
+def checklist(p, heading, edit=False, options='', lang='en', notes=''):
     t=strings(lang)
     rows = ''.join(f'<li><label><input type="checkbox"><span>{e(text)}</span></label></li>' for text in p['steps'])
     desc = '<p class="fine">Tap a step to edit it. Print a copy to keep your changes.</p>' if edit else ''
     return f'''<section class="board widget" data-editor="{'yes' if edit else 'no'}">
     {options}<div class="row heading"><h2 id="board-title">{e(heading)}</h2><span class="score" role="status" hidden></span></div>
     <progress value="0" max="{len(p['steps'])}" aria-label="{t['check']}" hidden></progress>{desc}
-    <ul class="steps">{rows}</ul>
+    <ul class="steps">{rows}</ul>{notes}
     <div class="actions" hidden><button class="reset">{t['reset']}</button><button class="print primary">{t['print']}</button></div>
     </section>'''
 

@@ -28,7 +28,12 @@ try {
  const pdf=async name=>{
    // Keep a screen override from leaking into subsequent PDF checks.
    await p.emulateMedia({media:'print'});
-   const bytes=await p.pdf({format:'A4',margin:{top:'12mm',bottom:'12mm',left:'12mm',right:'12mm'},printBackground:true});
+   const paper={margin:{top:'12mm',bottom:'12mm',left:'12mm',right:'12mm'},printBackground:true};
+   const bytes=await p.pdf({...paper,format:'A4'});
+   if(name.endsWith('-filled')){
+     const letter=await p.pdf({...paper,format:'Letter'});
+     assert.equal((letter.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,1,name+' US Letter');
+   }
    await p.emulateMedia({media:null});
    const count=(bytes.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
    if(count!==1)errors.push(name+' needs '+count+' print pages');
@@ -37,7 +42,7 @@ try {
    await p.goto(base+hub);
    const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
    const list=paths;
-   assert.ok(list.length>=(lang==='en'?17:11));
+   assert.ok(list.length>=(lang==='en'?20:11));
    await p.fill('#query','finch');
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('#clear-search');
@@ -94,6 +99,34 @@ try {
      if(path===hub)continue;
      await p.setViewportSize({width:390,height:844});
      await p.locator('#activity').evaluate(el=>el.scrollIntoView());
+     if(['/en/guides/clear-a-cluttered-nightstand/','/en/guides/pack-your-work-bag-the-night-before/','/en/guides/five-minute-guest-reset/'].includes(path)){
+       const notes=p.locator('.sheet-notes');
+       const inputs=notes.locator('input');
+       assert.equal(await inputs.count(),3);
+       assert.equal(await p.locator('.worksheet-lines').isVisible(),false);
+       assert.equal(await p.locator('article .prose section[id^="part-"] p').evaluateAll(nodes=>
+         nodes.map(n=>n.innerText).join(' ').trim().split(/\s+/).length>=2000),true);
+       await notes.locator('summary').click();
+       for(const width of [320,390,960,1280]){
+         await p.setViewportSize({width,height:844});
+         assert.ok(await notes.evaluate(el=>[el,...el.querySelectorAll('label,input')].every(x=>
+           x.getBoundingClientRect().right<=innerWidth && x.getBoundingClientRect().left>=0)),path);
+       }
+       const values=['Notebook & keys','Lunch <top shelf>','x'.repeat(90)];
+       for(const [i,value] of values.entries())await inputs.nth(i).fill(value);
+       await p.locator('.steps input').first().check();
+       assert.equal(await p.locator('progress').getAttribute('value'),'1');
+       await notes.locator('summary').click();
+       await p.emulateMedia({media:'print'});
+       assert.equal(await notes.isVisible(),false);
+       assert.deepEqual(await p.locator('.worksheet-lines p:visible span').allTextContents(),values);
+       await pdf(slug+'-filled');
+       await notes.locator('summary').click();
+       for(const input of await inputs.all())await input.fill('');
+       await notes.locator('summary').click();
+       await p.click('.board .reset');
+       await p.setViewportSize({width:390,height:844});
+     }
      if(path==='/en/guides/get-out-the-door-on-time/'){
        const times=p.locator('#departure-clock output');
        assert.deepEqual(await times.locator('strong').allTextContents(),['7:40 AM','8:20 AM','9:00 AM']);
