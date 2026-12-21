@@ -116,8 +116,8 @@ def render(page, code, strings):
         topics = '<div class="support-topics">'
         html = html.replace(topics, topics + '''
 <details id="android"><summary>How can I get Pupwell on Android?</summary>
-<p>If you have a testing invitation, open it on your Android phone with the Google account you shared with us. Join the test, then follow the link to Google Play. If you see an access error, check that the Play Store is using that same account.</p>
-<p>Looking for the public Android release? <a href="mailto:hello@trypupwell.app?subject=Pupwell%20on%20Android">Ask us about availability</a>. In the meantime, you can <a href="/en/guides/how-long-to-set-a-study-timer/">try the puppy focus timer</a> in your browser without installing anything.</p></details>
+<p>Open <a href="https://play.google.com/store/apps/details?id=com.pupwell.app">Pupwell on Google Play</a> on your Android phone and tap Install. If you use an iPhone, <a href="https://apps.apple.com/app/id6831336724">download Pupwell from the App Store</a>.</p>
+<p>If your device or region isn’t supported, you can still <a href="/en/guides/how-long-to-set-a-study-timer/">try the puppy focus timer</a> in your browser without installing anything.</p></details>
 <details id="free"><summary>What can I do in Pupwell for free?</summary>
 <p>On iPhone, you can care for your puppy, keep up to five routines active and write journal entries for free. Choose the free option on the Plus screen to continue without starting a trial.</p>
 <p>For example, you can track two glasses of water as one routine with a daily target of two. That leaves four slots for other goals. Plus adds unlimited routines, voice journaling and a shared Campfire. Both people need Plus to connect.</p></details>''')

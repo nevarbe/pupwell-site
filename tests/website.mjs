@@ -8,6 +8,8 @@ const languages = ['en', 'de', 'es', 'ja', 'fr', 'tr', 'nl', 'pl', 'pt', 'it'];
 const localeTag = lang => lang === 'pt' ? 'pt-BR' : lang;
 const homeLanguages = [...languages, 'ar'];
 const errors = [];
+const appleStore = 'https://apps.apple.com/app/id6831336724';
+const googlePlay = 'https://play.google.com/store/apps/details?id=com.pupwell.app';
 const browser = await chromium.launch({channel: process.env.CHROME_CHANNEL || 'chrome', headless:true});
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = 'http://127.0.0.1:' + server.address().port;
@@ -67,6 +69,34 @@ async function testRouting() {
   }
   delete process.env.PREVIEW_COUNTRY;
   console.log('Passed language, explicit URL and country routing checks.');
+}
+
+async function testStoreLinks() {
+  for (const [agent,store,icon] of [
+    ['Linux; Android 14; Pixel 8',googlePlay,'#google-play'],
+    ['iPhone; CPU iPhone OS 18_0 like Mac OS X',appleStore,'#apple']
+  ]) {
+    const phone = await browser.newPage({isMobile:true,hasTouch:true,reducedMotion:'reduce',
+      userAgent:'Mozilla/5.0 ('+agent+') AppleWebKit/537.36 Mobile Safari/537.36',
+      viewport:{width:390,height:844}});
+    for (const lang of homeLanguages) {
+      await phone.goto(base+'/'+lang+'/');
+      assert.equal(await phone.getAttribute('.nav-download use','href'),icon);
+      assert.deepEqual(await phone.locator('.nav-download,.product-copy .inline-link')
+        .evaluateAll(nodes=>nodes.map(a=>a.href)),[store,store,store,store]);
+      assert.deepEqual(await phone.locator('.store-button').evaluateAll(nodes=>nodes.map(a=>a.href)),
+        [appleStore,googlePlay,appleStore,googlePlay]);
+    }
+    await phone.close();
+  }
+  const basic = await browser.newPage({javaScriptEnabled:false});
+  await basic.goto(base+'/');
+  assert.deepEqual(await basic.locator('.store-button').evaluateAll(nodes=>nodes.map(a=>a.href)),
+    [appleStore,googlePlay,appleStore,googlePlay]);
+  await basic.goto(base+'/en/support/');
+  assert.equal(await basic.locator('#android a').first().getAttribute('href'),googlePlay);
+  await basic.close();
+  console.log('Checked iPhone and Android site links in 11 languages, fallback badges and English support.');
 }
 
 async function testLanguage(lang) {
@@ -146,6 +176,14 @@ async function testLanguage(lang) {
       for(const s of ['.product-copy h3','.voice-label','.journal-ui h4','.phone-goals','.camp-note','.product-tabs button','.hero h1','.product-tabs','.phone-heading','.journal-mascot','.languages','.demo-goal','.hero-description']){
         for (const el of document.querySelectorAll(s)) if (el.scrollWidth>el.clientWidth+1) problems.push(s+' overflowing by '+(el.scrollWidth-el.clientWidth));
       }
+      for (const stack of document.querySelectorAll('.download-stack')){
+        const [apple,play] = [...stack.querySelectorAll('.store-button')].map(a=>a.getBoundingClientRect());
+        if(apple.left<0||apple.right>innerWidth||apple.width!==play.width||apple.height!==play.height||
+          apple.left!==play.left||apple.bottom>=play.top||apple.height<44)problems.push('store badges misaligned');
+        for (const a of stack.querySelectorAll('.store-button')) {
+          if(a.scrollWidth>a.clientWidth+1)problems.push('store label overflow');
+        }
+      }
       const hero=document.querySelector('.hero h1');
       if(hero && hero.offsetHeight > parseFloat(getComputedStyle(hero).lineHeight)*2+2)problems.push('hero more than two lines');
       for (const s of ['.journal-tags','.demo-feedback','.focus-pause']){
@@ -159,6 +197,10 @@ async function testLanguage(lang) {
   await visit('');
   assert.equal(await page.locator('h1 > span').textContent(),data.home_46);
   assert.equal(await page.locator('a[href="https://apps.apple.com/app/id6831336724"]').count(),6);
+  assert.deepEqual(await page.locator('.store-pair .play-store').evaluateAll(nodes=>nodes.map(a=>a.href)),
+    [googlePlay,googlePlay]);
+  assert.deepEqual(await page.locator('.play-store small').allTextContents(),[data.play_download,data.play_download]);
+  assert.equal(await page.getAttribute('meta[property="og:description"]','content'),data.home_24);
   const demoCopy={
     '.phone-heading strong':'home_59', '.focus-controls p':'home_09', '.focus-pause':'home_74',
     '.journal-kicker':'home_80', '.voice-save':'home_86', '.journal-tags span:first-child':'home_87',
@@ -236,6 +278,7 @@ async function testLanguage(lang) {
 }
 try {
   await testRouting();
+  await testStoreLinks();
   await testLanguage('ar');
   for (let i=0; i<languages.length; i+=2) {
     await Promise.all(languages.slice(i,i+2).map(testLanguage));

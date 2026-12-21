@@ -1,4 +1,13 @@
 'use strict';
+// Keep explicit store badges platform-independent, including on Android.
+const playStore = document.querySelector('#download .play-store');
+if (playStore && (navigator.userAgentData?.platform === 'Android' || /\bAndroid\b/i.test(navigator.userAgent))) {
+  for (const link of document.querySelectorAll('.nav-download, .product-copy .inline-link')) {
+    link.href = playStore.href;
+  }
+  document.querySelector('.nav-download use')?.setAttribute('href', '#google-play');
+}
+
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const images = [...document.querySelectorAll('.motion-image')];
 const visible = new Set();
