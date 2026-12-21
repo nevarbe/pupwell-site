@@ -42,7 +42,7 @@ try {
    await p.goto(base+hub);
    const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
    const list=paths;
-   assert.ok(list.length>=(lang==='en'?23:11));
+   assert.ok(list.length>=(lang==='en'?28:11));
    await p.fill('#query','finch');
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('#clear-search');
@@ -50,6 +50,16 @@ try {
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('[data-kind-filter=all]');
    assert.equal(await p.locator('.story-card:visible').count(),paths.length);
+   if(lang==='en'){
+     await p.click('[data-kind-filter="puppy-explains"]');
+     const series=p.locator('a.story-card:visible');
+     assert.ok(await series.count()>=5);
+     assert.ok(await series.evaluateAll(nodes=>nodes.every(n=>n.dataset.series==='puppy-explains')));
+     await p.reload();
+     assert.ok(await series.count()>=5);
+     assert.equal(await series.count(),await p.locator('a.story-card[data-series="puppy-explains"]').count());
+     await p.click('[data-kind-filter=all]');
+   }
    for(const path of [hub,...list]){
      const slug=lang+'-'+path.split('/').at(-2);
      const page=await p.goto(base+path);
@@ -108,18 +118,24 @@ try {
          assert.equal(await ex.locator('button').textContent(),'Copied ✓');
        }
      }
-     if(['/en/guides/clear-a-cluttered-nightstand/','/en/guides/pack-your-work-bag-the-night-before/','/en/guides/five-minute-guest-reset/',
+     const episode=graph.isPartOf?.name==='Puppy Explains';
+     if(episode){
+       assert.ok(Number.isInteger(graph.position)&&graph.position>0);
+       assert.equal(await p.getAttribute('.series-link','href'),'/en/resources/#puppy-explains');
+     }
+     if(episode || ['/en/guides/clear-a-cluttered-nightstand/','/en/guides/pack-your-work-bag-the-night-before/','/en/guides/five-minute-guest-reset/',
          '/en/guides/adhd-waiting-mode-before-appointments/','/en/guides/adhd-forgetting-to-reply-to-texts/','/en/guides/adhd-paper-clutter/'].includes(path)){
        const notes=p.locator('.sheet-notes');
-       const inputs=notes.locator('input');
+       const inputs=notes.locator('input,textarea');
        assert.equal(await inputs.count(),3);
        assert.equal(await p.locator('.worksheet-lines').isVisible(),false);
-       assert.equal(await p.locator('article .prose section[id^="part-"] p').evaluateAll(nodes=>
-         nodes.map(n=>n.innerText).join(' ').trim().split(/\s+/).length>=2000),true);
+       const words=await p.locator('article .prose section[id^="part-"] p').evaluateAll(nodes=>
+         nodes.map(n=>n.innerText).join(' ').trim().split(/\s+/).length);
+       assert.ok(episode ? words>=1500 && words<=2000 : words>=2000,path+' body words '+words);
        await notes.locator('summary').click();
        for(const width of [320,390,960,1280]){
          await p.setViewportSize({width,height:844});
-         assert.ok(await notes.evaluate(el=>[el,...el.querySelectorAll('label,input')].every(x=>
+         assert.ok(await notes.evaluate(el=>[el,...el.querySelectorAll('label,input,textarea')].every(x=>
            x.getBoundingClientRect().right<=innerWidth && x.getBoundingClientRect().left>=0)),path);
        }
        const values=['Notebook & keys','Lunch <top shelf>','x'.repeat(90)];

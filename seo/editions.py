@@ -22,11 +22,22 @@ GUESTS = 'five-minute-guest-reset'
 WAITING = 'adhd-waiting-mode-before-appointments'
 REPLIES = 'adhd-forgetting-to-reply-to-texts'
 PAPER = 'adhd-paper-clutter'
+SIP = 'adhd-forgetting-to-drink-water'
+BEDTIME = 'adhd-tired-but-awake-at-bedtime'
+TEN_MINUTES = 'adhd-putting-off-small-tasks'
+LUNCH = 'adhd-forgetting-to-eat-lunch'
+ALARM = 'adhd-getting-out-of-bed-in-the-morning'
+EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
 EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
-           WAITING, REPLIES, PAPER}
+           WAITING, REPLIES, PAPER, *EPISODES}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    SIP: ('sip', 'tail', '2026-12-21', [LUNCH, BOTTLE, REFOCUS]),
+    BEDTIME: ('submarine', 'tail', '2026-12-21', [ALARM, NIGHTSTAND, FIRST_PAGE]),
+    TEN_MINUTES: ('calendarphoto', 'notes', '2026-12-21', ['start-a-task-when-overwhelmed', 'body-doubling-with-a-friend', 'how-long-to-set-a-study-timer']),
+    LUNCH: ('lunchbreak', 'wave', '2026-12-21', [SIP, DISHES, WORKBAG]),
+    ALARM: ('firstsong', 'wave', '2026-12-21', [MORNING, BEDTIME, DEPARTURE]),
     WAITING: ('waiting', 'tail', '2026-12-21', [DEPARTURE, REFOCUS, 'start-a-task-when-overwhelmed']),
     REPLIES: ('replies', 'wave', '2026-12-21', [REFOCUS, 'body-doubling-with-a-friend', 'study-without-checking-your-phone']),
     PAPER: ('paper', 'notes', '2026-12-21', ['body-doubling-with-a-friend', GUESTS, NIGHTSTAND]),
@@ -67,6 +78,8 @@ def editions(legacy):
             seen.add(path)
             paths[lang] = path
             p.update(key=key,lang=lang,path=path,alternates=paths)
+            if lang == 'en' and key in EPISODES:
+                p.update(episode=EPISODES[key],topic=f'Puppy Explains · {EPISODES[key]:03d}')
             if key in FEATURES:
                 scene, mascot, date, _ = FEATURES[key]
                 p.update(scene=scene,mascot=mascot,date=date)
@@ -76,7 +89,8 @@ def editions(legacy):
     for lang,pages in result.items():
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
-            next_up = {WORKBAG:WAITING, 'start-a-task-when-overwhelmed':REPLIES, GUESTS:PAPER,
+            next_up = {NIGHTSTAND:BEDTIME, PAPER:TEN_MINUTES, WAITING:LUNCH,
+                       WORKBAG:WAITING, 'start-a-task-when-overwhelmed':REPLIES, GUESTS:PAPER,
                        MORNING:BOTTLE, PROMPTS:FIRST_PAGE, TRACKER:DISHES,
                        REFOCUS:EVENING, BOTTLE:DEPARTURE, DEPARTURE:WORKBAG,
                        DISHES:NIGHTSTAND, 'body-doubling-with-a-friend':GUESTS}.get(key)
@@ -134,6 +148,11 @@ def print_lines(title, labels):
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    SIP: ('My next sip', ['A pause I already take', 'Where my drink will be', 'How I’ll refill it']),
+    BEDTIME: ('My bedtime handoff', ['A bit of quiet time I want', 'Where my phone will rest', 'What I can save for tomorrow']),
+    TEN_MINUTES: ('My five-minute start', ['The job I keep moving', 'What I can change in five minutes', 'Where I’ll pick it up again']),
+    LUNCH: ('My lunch fallback', ['When I’ll pause', 'A lunch I can put together now', 'Something ready when plans change']),
+    ALARM: ('My first song of the morning', ['The sound I’ll hear', 'My first comfortable movement', 'Where I’ll put my phone']),
     WAITING: ('My time before the appointment', [
         'Time to stop and start getting ready', 'Something I can pause', 'Where I’ll pick up again']),
     REPLIES: ('My reply', [
@@ -150,8 +169,9 @@ WORKSHEETS = {
 
 def personal_sheet(p, subtitle):
     title, labels = WORKSHEETS[p['key']]
-    fields = ''.join(f'<label>{e(label)}<input type="text" maxlength="90" autocomplete="off"></label>'
-                     for label in labels)
+    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode')
+             else '<input type="text" maxlength="90" autocomplete="off">')
+    fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
         <p class="fine">Your notes stay in this tab. Print a copy to keep them.</p>
         {fields}</details>'''
@@ -196,12 +216,15 @@ def article(p,pages):
     links = ''.join(related_card(pages[key]) for key in p['related'])
     published = published_date(p['date'],lang)
     focal = localized.timer(t) if p['key']==STUDY else scene(p)
+    label = e(p['topic'])
+    if p.get('episode'):
+        label = f'<a class="series-link" href="{HUBS[lang]}#puppy-explains">{label}</a>'
     target = {STUDY:'study-clock', FINCH:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
     table = '<section class="feature-table" id="comparison"><h2>'+t['table']+'</h2>'+comparison(p)+'</section>' if p['key']==FINCH else ''
     return f'''<nav class="crumb" aria-label="{t['crumb']}"><a href="/{lang}/">{home}</a> / <a href="{HUBS[lang]}">{library}</a></nav>
     <article class="story edition story-{p['scene']}">
       <header class="story-intro"><div>
-        <div class="eyebrow">{icon(p['kind'])} {e(p['topic'])} <i></i> {mins} {t['mins']}</div>
+        <div class="eyebrow">{icon(p['kind'])} {label} <i></i> {mins} {t['mins']}</div>
         <h1>{e(p['title'])}</h1><p>{e(p['intro'])}</p>
         <nav class="jump" aria-label="{toc}"><div><a class="go-tool" href="#{target}">{e(p['action'])} ↓</a>{jump}</div></nav>
       </div>{focal}</header>{table}

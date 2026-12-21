@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="wall" x2=".1" y2="1"><stop stop-color="#ffefb6"/><stop offset="1" stop-color="#ffac79"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#82dcea"/><stop offset=".62" stop-color="#fff7b7"/><stop offset="1" stop-color="#ffc582"/></linearGradient>
+    <radialGradient id="shine"><stop stop-color="#fff78b"/><stop offset="1" stop-color="#fff994" stop-opacity="0"/></radialGradient>
+    <linearGradient id="quilt" x2=".2" y2="1"><stop stop-color="#e7d9ff"/><stop offset=".7" stop-color="#c7b4ec"/><stop offset="1" stop-color="#9985d3"/></linearGradient>
+    <linearGradient id="cream" x2=".08" y2="1"><stop stop-color="#fffef5"/><stop offset="1" stop-color="#ffedbd"/></linearGradient>
+    <linearGradient id="bell" x2="0" y2="1"><stop stop-color="#ffef84"/><stop offset=".67" stop-color="#ffbd3d"/><stop offset="1" stop-color="#ff913f"/></linearGradient>
+    <linearGradient id="case" x2=".3" y2="1"><stop stop-color="#ffb391"/><stop offset=".48" stop-color="#ff735a"/><stop offset="1" stop-color="#e95050"/></linearGradient>
+    <linearGradient id="mint" x2=".35" y2="1"><stop stop-color="#a2f0d4"/><stop offset="1" stop-color="#41b0a7"/></linearGradient>
+    <path id="twinkle" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15Z" fill="#fffef0"/>
+    <g id="ringer" stroke="#4e3343" stroke-width="4.5">
+      <path d="M0-28V26" stroke-width="9"/>
+      <path d="M-32 0C-32-39 32-39 32 0Z" fill="url(#bell)"/>
+      <path d="M-21-10Q-14-23 1-22" stroke="#fffbd0" stroke-width="5"/>
+      <rect x="-37" y="-3" width="74" height="11" rx="5.5" fill="#ffab47"/>
+      <path d="M-29 1H-9" stroke="#fff2ad" stroke-width="3"/>
+    </g>
+    <g id="quarter" stroke="#4e3343" stroke-width="5.5">
+      <path d="M0-62V-53"/><path d="M31-54L29-50M54-31L50-29" stroke-width="4.5"/>
+    </g>
+  </defs>
+
+  <!-- The first light through the window -->
+  <path d="M0 0H600V360H0Z" fill="url(#wall)"/>
+  <path d="M291 0V237M357 0V237M423 0V237M489 0V237M555 0V237" stroke="#d88b65" stroke-width="3" opacity=".26"/>
+  <path d="M-6-5H242V180H-6Z" fill="url(#sky)"/>
+  <circle cx="158" cy="56" r="86" fill="url(#shine)"/>
+  <path d="M158 12V6M180 18L184 11M196 34L204 30M202 56H213M196 78L204 83M180 94L184 101M158 100V109M136 94L132 101M120 78L111 83M114 56H104M120 34L111 29M136 18L132 11" stroke="#fffdd6" stroke-width="5"/>
+  <circle cx="158" cy="56" r="34" fill="#fffbbc" stroke="#ffffed" stroke-width="4"/>
+  <path d="M-2 102Q7 81 29 87C35 57 77 62 77 88Q105 74 118 105H-2ZM167 113Q174 96 193 100Q202 76 227 87L247 112Z" fill="#fffdf0"/>
+  <path d="M-5 146Q42 104 132 144Q171 111 243 127V187H-5Z" fill="#92cca6"/>
+  <path d="M-5 135Q51 112 151 153Q201 139 244 154V184H-5Z" fill="#64af94"/>
+  <path d="M67 0V172M0 116H240" stroke="#fff7d7" stroke-width="10"/>
+  <g stroke="#63424a" stroke-width="4">
+    <path d="M233-5V175H248V-5" fill="#ffcf83"/>
+    <path d="M240 0V161" stroke="#fff0b1"/>
+    <rect x="-12" y="168" width="278" height="21" rx="8" fill="#ffb465"/>
+    <path d="M0 174H257" stroke="#fff4b4"/>
+    <path d="M-6-6H90Q83 47 23 89Q48 137 57 203H-6" fill="url(#mint)"/>
+    <path d="M51-4Q47 32 14 70M67 14L58 31M7 110Q22 139 22 164" stroke="#d8ffd5" stroke-width="5"/>
+    <path d="M-4 80Q14 82 25 79Q39 77 36 91Q32 101-4 98" fill="url(#bell)"/>
+  </g>
+  <path d="M215 0H231V108L508 262H386L176 48Z" fill="#fffac7" opacity=".36"/>
+  <path d="M115 83L327 265H273L87 102Z" fill="#fffbd2" opacity=".37"/>
+
+  <!-- Pillow and a quilt with a clear space for the foreground illustration -->
+  <path d="M-8 133Q-4 111 33 118C105 133 149 112 212 136Q243 126 235 151Q256 199 217 248L-9 250Z" fill="url(#cream)" stroke="#674652" stroke-width="4"/>
+  <path d="M1 215Q31 202 75 215T169 211Q222 213 235 151Q254 209 217 246H1Z" fill="#ffcd9b" opacity=".65"/>
+  <path d="M194 154L211 148M206 162L213 157M17 150L33 160" stroke="#e1a382" stroke-width="4"/>
+  <path d="M-8 237Q46 206 135 224T260 226C323 199 369 241 433 227Q529 194 607 228V367H-8Z" fill="url(#quilt)" stroke="#513846" stroke-width="4.5"/>
+  <path d="M0 298Q49 278 105 293T228 298Q285 278 351 302T486 296Q549 273 600 293M47 227Q32 295 0 343M193 234Q190 297 170 360M306 220L338 360M477 232L554 360" stroke="#a78bcc" stroke-width="4" opacity=".6"/>
+  <path d="M0 310Q49 290 105 305T228 310Q285 290 351 314T486 308Q549 285 600 305M48 240Q37 300 3 359M199 242Q187 333 177 360" stroke="#f7e9ff" stroke-width="3" stroke-dasharray="7 10" opacity=".86"/>
+  <path d="M60 126Q109 126 163 131L442 360H270ZM191 135L217 137L544 360H487Z" fill="#fff6c7" opacity=".36"/>
+  <ellipse cx="139" cy="303" rx="105" ry="15" fill="#805d99" opacity=".36"/>
+  <ellipse cx="440" cy="266" rx="118" ry="15" fill="#785892" opacity=".36"/>
+
+  <!-- Ringing twin bells, with the hour hand pointing at seven -->
+  <g stroke="#4e3343" stroke-width="5">
+    <path d="M375 220L357 256Q354 269 371 266L402 233M458 232L479 261Q491 267 495 260L480 213Z" fill="#54667a"/>
+    <path d="M397 86V62C397 13 475 13 475 62V86" stroke-width="8"/>
+    <path d="M436 56V81" stroke-width="7"/>
+    <rect x="424" y="51" width="24" height="11" rx="5.5" fill="url(#bell)"/>
+    <use xlink:href="#ringer" transform="translate(371 88) rotate(-40)"/>
+    <use xlink:href="#ringer" transform="translate(500 88) rotate(40)"/>
+    <path d="M329 78Q328 50 354 40M317 77Q315 63 322 53M541 77Q542 51 519 41M554 49Q564 62 561 78" stroke-width="4.5"/>
+    <circle cx="443" cy="163" r="91" fill="#bd5251"/>
+    <circle cx="433" cy="163" r="91" fill="url(#case)"/>
+    <path d="M359 127Q373 97 406 86M355 139L353 147" stroke="#ffe2b6" stroke-width="6"/>
+    <circle cx="433" cy="163" r="73" fill="url(#cream)"/>
+    <g transform="translate(433 163)">
+      <path d="M-66-1A66 66 0 0 1 48-45" stroke="#efcda4" stroke-width="5"/>
+      <use xlink:href="#quarter"/>
+      <use xlink:href="#quarter" transform="rotate(90)"/>
+      <use xlink:href="#quarter" transform="rotate(180)"/>
+      <use xlink:href="#quarter" transform="rotate(270)"/>
+      <path d="M-17 29L0 0V-46" stroke-width="9"/>
+      <path d="M0 0L39-23" stroke="#ef6a55" stroke-width="4"/>
+      <circle r="8" stroke-width="4" fill="#ffbc45"/>
+    </g>
+    <path d="M472 236Q494 224 506 202" stroke="#ff9d78" stroke-width="4"/>
+  </g>
+
+  <!-- Notes -->
+  <g stroke="#4e3343" stroke-width="4" fill="#9070ca">
+    <path d="M271 71V29L305 19V63C305 79 281 80 282 67Q283 57 297 57V35L279 40V77C279 93 254 95 255 81Q256 71 271 71Z"/>
+    <path d="M563 155V103Q566 99 571 104C585 111 589 120 584 131L580 133Q578 123 573 124V154C571 174 542 174 544 159Q545 145 563 147Z" fill="#4dbbaa"/>
+    <path d="M296 176V135L317 148Q326 160 313 164Q312 156 305 155V183C300 201 273 199 277 183Q279 172 296 176Z" fill="#ef8391" transform="rotate(11 298 166)"/>
+  </g>
+
+  <!-- The one sock that turned up -->
+  <g transform="translate(14 8) rotate(8 430 300)">
+  <path d="M325 324Q342 301 421 297L510 267Q536 272 553 299Q547 315 492 323L443 341L345 341Q325 338 325 324Z" fill="#795193" opacity=".34"/>
+  <g stroke="#4e3343" stroke-width="4.5">
+    <path d="M494 259L527 300Q475 315 434 330Q419 337 386 333L338 329C308 326 308 292 340 288L398 285Q411 285 418 280Z" fill="url(#cream)"/>
+    <path d="M346 288Q362 302 350 330L338 329C308 326 308 292 340 288Z" fill="url(#mint)"/>
+    <path d="M404 334Q410 301 448 325L434 330Q419 336 404 334Z" fill="#5ac8b4" stroke-width="3.5"/>
+    <path d="M463 269Q482 282 484 312M451 273Q471 286 472 315" stroke="#ff865e" stroke-width="6"/>
+    <path d="M478 262Q475 255 487 252L505 247Q513 244 522 253L544 287Q552 298 541 302L518 309Q511 311 507 304Z" fill="url(#mint)"/>
+    <path d="M491 261L514 297M502 258L526 294M514 258L536 290" stroke="#d6f8d8" stroke-width="3.5"/>
+    <path d="M382 299L407 296M327 309Q327 299 340 297" stroke="#fffdf0" stroke-width="4"/>
+  </g>
+  </g>
+  <use xlink:href="#twinkle" transform="translate(314 236) scale(.86)"/>
+  <use xlink:href="#twinkle" transform="translate(576 216)"/>
+  <use xlink:href="#twinkle" transform="translate(288 312) scale(.65)"/>
+  <use xlink:href="#twinkle" transform="translate(482 26) scale(.8)"/>
+</svg>

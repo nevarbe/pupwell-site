@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="wall" x2=".2" y2="1"><stop stop-color="#ffc997"/><stop offset="1" stop-color="#ffeeb5"/></linearGradient>
+  <linearGradient id="desk" x2=".25" y2="1"><stop stop-color="#bd7862"/><stop offset="1" stop-color="#8b4b43"/></linearGradient>
+  <path id="spark" fill="#fffdee" d="M0 -17Q2 -2 13 0Q2 2 0 17Q-2 2 -13 0Q-2 -2 0 -17Z"/>
+  <path id="dates" stroke="#8a8297" stroke-width="7" stroke-dasharray="3 22" d="M72 110H232M72 134H232M72 158H232M72 182H152"/>
+ </defs>
+ <path fill="url(#wall)" d="M0 0H600V360H0Z"/>
+ <circle fill="#fff7c3" cx="428" cy="105" r="176" opacity=".7"/>
+ <path fill="url(#desk)" d="M0 238H600V360H0Z"/>
+ <path stroke="#593941" stroke-width="4" opacity=".35" d="M0 238H600M0 304H600M325 260H417M107 330H210M539 341H620M370 249L376 292M29 280H116"/>
+ <ellipse fill="#5d353a" opacity=".54" cx="460" cy="315" rx="115" ry="16"/>
+ <g stroke="#422f45" stroke-width="5">
+  <g transform="rotate(-7 158 123)">
+   <rect x="41" y="44" width="224" height="164" rx="16" fill="#ae6357" stroke="none"/>
+   <rect x="41" y="36" width="224" height="164" rx="16" fill="#fffdf2"/>
+   <path fill="#fd896e" d="M41 80V52Q41 36 57 36H249Q265 36 265 52V80Z"/>
+   <path stroke-width="12" d="M78 24V51M128 24V51M178 24V51M228 24V51"/>
+   <path stroke="#fff1bc" stroke-width="5" d="M78 24V51M128 24V51M178 24V51M228 24V51"/>
+   <use href="#dates"/>
+   <path stroke="#51a990" stroke-width="7" d="M63 108L71 117L82 103M90 108L97 117L109 104"/>
+   <path stroke="#df5e4f" d="M149 141Q158 113 125 121Q96 143 145 149Q154 144 155 140"/>
+  </g>
+  <g transform="rotate(9 206 258)">
+   <rect x="105" y="177" height="145" width="208" rx="8" fill="#fffdf2"/>
+   <path d="M118 191H300V285H118Z" fill="#9fd6df"/>
+   <circle cx="152" cy="215" r="13" fill="#ffed8e" stroke="none"/>
+   <path fill="#73b695" stroke-width="3" d="M118 253L164 227L210 263L265 215L300 254V285H118Z"/>
+   <path stroke="#a77c64" stroke-width="7" d="M152 302H214M227 302H261"/>
+  </g>
+  <g transform="translate(306 84)">
+   <path d="M-13 -49V-62H13V-49Z" fill="#826c89"/>
+   <circle r="52" fill="#face65"/>
+   <circle r="41" fill="#fff9ec" stroke-width="4"/>
+   <path fill="#f67761" stroke="none" d="M0 0V-39Q12 -39 20 -34Z"/>
+   <path d="M0 0L17 -29M-32 0H-28M0 29V33M28 0H32"/>
+   <circle r="5" fill="#463647"/>
+  </g>
+  <g transform="translate(65 263) rotate(-8)">
+   <path fill="#84cbbe" d="M-30 -22Q2 -13 27 -22V24Q26 42 -2 42Q-30 42 -30 24Z"/>
+   <ellipse cy="-22" rx="29" ry="7" fill="#b9f1e9"/>
+   <path d="M28 -12Q62 -12 53 12Q48 26 28 23"/>
+   <path stroke="#fffdf3" stroke-width="4" d="M-20 -7V14"/>
+  </g>
+ </g>
+ <use href="#spark" x="409" y="49"/><use href="#spark" x="565" y="101"/><use href="#spark" x="329" y="183"/>
+</svg>

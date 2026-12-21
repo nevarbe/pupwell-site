@@ -27,6 +27,7 @@ TITLES = {
 BRAND = '<a class="brand" href="/en/" aria-label="Pupwell home"><img src="/assets/app-icon.webp" width="39" height="39" alt=""><span>Pupwell<b>.</b></span></a>'
 ARROW = '<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
 ICONS = {
+'series':'M4 11a1.6 2.1 0 1 0 .1 0M9 5a1.6 2.1 0 1 0 .1 0M15 5a1.6 2.1 0 1 0 .1 0M20 11a1.6 2.1 0 1 0 .1 0M7 16q5-9 10 0c4 6-3 4-5 4s-9 2-5-4Z',
 'all':'M4 4h6v6H4zM4 14h6v6H4zM14 4h6v6h-6zM14 14h6v6h-6z',
 'guides':'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
 'tools':'M11 4q0 8 8 8-8 0-8 9 0-9-8-9 8 0 8-8zM19 2v5m-2.5-2.5h5M4 4v2M3 5h2',
@@ -78,6 +79,9 @@ def seo_head(origin, p, articles):
     else:
         node.update({'@type':'Article', 'headline':p['title'], 'articleSection':p['topic'], 'author':org,
                      'mainEntityOfPage':url, 'isAccessibleForFree': True})
+        if p.get('episode'):
+            node['isPartOf'] = {'@type':'CreativeWorkSeries','name':'Puppy Explains'}
+            node['position'] = p['episode']
         if p.get('sources'):
             node['citation']=[s['url'] for s in p['sources']]
         if is_story:

@@ -49,6 +49,8 @@ def showcase(pages,lang='en'):
     labels = {'all':t['all'],**LABELS[lang]}
     filters = ''.join(f'<a href="#{key}" data-kind-filter="{key}">{icon(key)}{name}</a>'
                       for key,name in labels.items() if key=='all' or key in kinds)
+    if any(a.get('episode') for a in pages.values()):
+        filters += f'<a href="#puppy-explains" data-kind-filter="puppy-explains">{icon("series")}Puppy Explains</a>'
     featured=[]
     for a in pages.values():
         slug,kind = a['slug'],a['kind']
@@ -58,7 +60,8 @@ def showcase(pages,lang='en'):
             _,topic,action = COVERS[slug]
             image = art(slug)
         data=e(' '.join([a['keyword'],a['description'],a['topic'],action]))
-        featured.append(f'''<a href="{a["path"]}" class="feature story-card" data-kind="{kind}" data-find="{data}">
+        series = ' data-series="puppy-explains"' if a.get('episode') else ''
+        featured.append(f'''<a href="{a["path"]}" class="feature story-card" data-kind="{kind}"{series} data-find="{data}">
         {image}<div class="story-copy"><span class="tag">{icon(kind)} {e(topic)}</span>
         <h2>{e(a['title'])}</h2><span class="link-action">{e(action)} {ARROW}</span></div></a>''')
     anchors=''.join(f'<span id="{k}" class="sr-only">{labels[k]}</span>' for k in labels if k in kinds and k!='guides')
@@ -171,6 +174,16 @@ def middle(p,idx):
         from .localized import middle as localized_middle
         return localized_middle(p,idx)
     slug=p['slug']
+    if slug=='adhd-forgetting-to-drink-water' and idx==3:
+        return f'<a class="pick-task" href="/en/guides/remember-your-water-bottle/">Remember your bottle when you leave the house {ARROW}</a>'
+    if slug=='adhd-tired-but-awake-at-bedtime' and idx==3:
+        return f'<a class="pick-task" href="/en/guides/clear-a-cluttered-nightstand/">Set up a place to put your phone at night {ARROW}</a>'
+    if slug=='adhd-putting-off-small-tasks' and idx==3:
+        return f'<a class="pick-task" href="/en/guides/how-long-to-set-a-study-timer/#study-clock">Open the timer and choose five minutes {ARROW}</a>'
+    if slug=='adhd-forgetting-to-eat-lunch' and idx==6:
+        return f'<a class="pick-task" href="/en/guides/pack-your-work-bag-the-night-before/">Remember the lunch you packed last night {ARROW}</a>'
+    if slug=='adhd-getting-out-of-bed-in-the-morning' and idx==2:
+        return f'<a class="pick-task" href="/en/checklists/morning-routine/#activity">Choose a checklist for the rest of your morning {ARROW}</a>'
     if slug=='adhd-waiting-mode-before-appointments' and idx==1:
         return f'<a class="pick-task" href="/en/guides/get-out-the-door-on-time/#departure-clock">Calculate when to start getting ready {ARROW}</a>'
     if slug=='adhd-forgetting-to-reply-to-texts' and idx==2:

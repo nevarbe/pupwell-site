@@ -13,7 +13,8 @@
       const words = normalize(query.value).split(' ');
       let total = 0;
       for (const [card, text] of index) {
-        card.hidden = (current !== 'all' && current !== card.dataset.kind) || !words.every(w => text.includes(w));
+        const inFilter = current === 'all' || current === card.dataset.kind || current === card.dataset.series;
+        card.hidden = !inFilter || !words.every(w => text.includes(w));
         if (!card.hidden) total++;
       }
       for (const group of $$('.group')) group.hidden = !group.querySelector('[data-kind]:not([hidden])');

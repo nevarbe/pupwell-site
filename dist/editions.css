@@ -1,4 +1,16 @@
 /* Localized guides and printable worksheets */
+.scene-sip .layer-1{width:44%;left:0;bottom:1%}
+.scene-calendarphoto .layer-1{width:40%;right:2%;bottom:4%;transform:scaleX(-1)}
+.scene-submarine .layer-1{width:46.667%;left:-.667%;bottom:-2.222%}
+.scene-lunchbreak .layer-1{width:44%;right:1%;bottom:4%;transform:scaleX(-1)}
+.scene-firstsong .layer-1{width:49%;left:0;bottom:2.5%}
+.story-sip{--wash:#d8f3ff;--accent:#10526d}
+.story-submarine{--wash:#eae4ff;--accent:#4a3b81}
+.story-calendarphoto{--wash:#ffe7d1;--accent:#793814}
+.story-lunchbreak{--wash:#dbf2e4;--accent:#1b5940}
+.story-firstsong{--wash:#ffedbe;--accent:#714311}
+.series-link{text-decoration:underline;text-underline-offset:3px}
+.sheet-notes textarea{min-width:0;resize:vertical;field-sizing:content;min-height:48px;overflow-wrap:anywhere}
 .scene-waiting .layer-1{width:46%;left:0;bottom:-2%}
 .scene-replies .layer-1{width:45%;right:2%;bottom:3%;transform:scaleX(-1)}
 .scene-paper .layer-1{width:42%;left:2%;bottom:8%}
