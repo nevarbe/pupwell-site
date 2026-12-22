@@ -27,12 +27,18 @@ BEDTIME = 'adhd-tired-but-awake-at-bedtime'
 TEN_MINUTES = 'adhd-putting-off-small-tasks'
 LUNCH = 'adhd-forgetting-to-eat-lunch'
 ALARM = 'adhd-getting-out-of-bed-in-the-morning'
+RESET = 'weekly-reset'
+GROCERY = 'grocery-list-without-a-meal-plan'
+STACK = 'habit-stacking-for-beginners'
 EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
 EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
-           WAITING, REPLIES, PAPER, *EPISODES}
+           WAITING, REPLIES, PAPER, RESET, GROCERY, STACK, *EPISODES}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    RESET: ('weekboard', 'notes', '2026-12-22', [GROCERY, WORKBAG, MORNING]),
+    GROCERY: ('market', 'wave', '2026-12-22', [RESET, LUNCH, DISHES]),
+    STACK: ('sketch', 'tail', '2026-12-22', [TRACKER, MORNING, 'restart-a-habit-after-a-break']),
     SIP: ('sip', 'tail', '2026-12-21', [LUNCH, BOTTLE, REFOCUS]),
     BEDTIME: ('submarine', 'tail', '2026-12-21', [ALARM, NIGHTSTAND, FIRST_PAGE]),
     TEN_MINUTES: ('calendarphoto', 'notes', '2026-12-21', ['start-a-task-when-overwhelmed', 'body-doubling-with-a-friend', 'how-long-to-set-a-study-timer']),
@@ -90,6 +96,7 @@ def editions(legacy):
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
             next_up = {NIGHTSTAND:BEDTIME, PAPER:TEN_MINUTES, WAITING:LUNCH,
+                       TEN_MINUTES:RESET, LUNCH:GROCERY, SIP:STACK,
                        WORKBAG:WAITING, 'start-a-task-when-overwhelmed':REPLIES, GUESTS:PAPER,
                        MORNING:BOTTLE, PROMPTS:FIRST_PAGE, TRACKER:DISHES,
                        REFOCUS:EVENING, BOTTLE:DEPARTURE, DEPARTURE:WORKBAG,
@@ -148,6 +155,9 @@ def print_lines(title, labels):
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    RESET: ('This week’s three notes', ['What changes this week?', 'Who needs to confirm what?', 'Dinner on the busiest night']),
+    GROCERY: ('My grocery list', ['Meals to cover', 'Already at home', 'Buy and how much']),
+    STACK: ('My first habit stack', ['After I…', 'I’ll…', 'What I’ll have ready']),
     SIP: ('My next sip', ['A pause I already take', 'Where my drink will be', 'How I’ll refill it']),
     BEDTIME: ('My bedtime handoff', ['A bit of quiet time I want', 'Where my phone will rest', 'What I can save for tomorrow']),
     TEN_MINUTES: ('My five-minute start', ['The job I keep moving', 'What I can change in five minutes', 'Where I’ll pick it up again']),
@@ -169,7 +179,7 @@ WORKSHEETS = {
 
 def personal_sheet(p, subtitle):
     title, labels = WORKSHEETS[p['key']]
-    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode')
+    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK}
              else '<input type="text" maxlength="90" autocomplete="off">')
     fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>

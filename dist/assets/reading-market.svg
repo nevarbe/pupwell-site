@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="sky" x2=".14" y2="1"><stop stop-color="#96dace"/><stop offset="1" stop-color="#f8f6ad"/></linearGradient>
+    <linearGradient id="cloth" x2=".14" y2="1"><stop stop-color="#ff9581"/><stop offset="1" stop-color="#ef5f62"/></linearGradient>
+    <linearGradient id="bag" x2=".14" y2="1"><stop stop-color="#ffd586"/><stop offset="1" stop-color="#e69951"/></linearGradient>
+    <linearGradient id="loaf" x2=".14" y2="1"><stop stop-color="#ffcf61"/><stop offset="1" stop-color="#de8038"/></linearGradient>
+    <linearGradient id="apple" x2=".14" y2="1"><stop stop-color="#ff977e"/><stop offset="1" stop-color="#f24e48"/></linearGradient>
+    <linearGradient id="tile" x2=".14" y2="1"><stop stop-color="#fffae0"/><stop offset="1" stop-color="#f7ddac"/></linearGradient>
+    <path id="glint" fill="#fffceb" d="M0 -17 Q2 -2 13 0 Q2 2 0 17 Q-2 2 -13 0 Q-2 -2 0 -17Z"/>
+    <g id="stripe"><path d="M0 -1V37a30 25 0 0 0 60 0V-1" fill="#fffbdf"/><path d="M60 -1V37a30 25 0 0 0 60 0V-1" fill="url(#cloth)"/></g>
+    <g id="fruit" stroke="#4d3332" stroke-width="4">
+      <path d="M0 -25C-54 -47 -41 42 -4 31Q0 30 5 32C36 42 56 -44 0 -25Z" fill="url(#apple)"/>
+      <path d="M0 -19Q-3 -41 7 -47"/><path d="M1 -34Q4 -57 31 -50Q28 -28 1 -34" fill="#77bf59"/>
+      <path d="M-23 -2Q-22 -13 -15 -13" stroke="#ffdfbe" stroke-width="6"/>
+    </g>
+  </defs>
+  <rect width="600" height="360" fill="url(#sky)"/>
+  <circle cx="423" cy="97" r="55" fill="#fff6ab"/>
+  <path d="M0 217Q57 129 124 171T234 157T339 165Q399 124 459 177Q519 119 600 138V272H0Z" fill="#8dc771"/>
+  <path d="M0 214Q28 185 53 194Q62 157 96 186T145 189Q238 170 334 201Q444 215 513 195Q550 167 573 198L602 173V256H0Z" fill="#60ad82"/>
+  <path d="M0 236H600V360H0Z" fill="url(#tile)" stroke="#ac7957" stroke-width="3"/>
+  <path d="M0 273H600M0 320H600M68 236L-5 360M222 236L199 360M378 236L401 360M532 236L605 360" stroke="#ebbb8b" stroke-width="3"/>
+  <g stroke="#543838" stroke-width="4">
+    <use href="#stripe"/><use href="#stripe" x="120"/><use href="#stripe" x="240"/><use href="#stripe" x="360"/><use href="#stripe" x="480"/>
+  </g>
+  <ellipse cx="171" cy="299" rx="142" ry="25" fill="#8f593a" opacity=".24"/>
+  <ellipse cx="461" cy="321" rx="97" ry="15" fill="#8f593a" opacity=".24"/>
+  <g stroke="#513532" stroke-width="4.5">
+    <path d="M73 183L118 159H315L277 187L263 297L102 295Z" fill="#bb6b43"/>
+    <g transform="rotate(-23 116 175)">
+      <rect x="81" y="62" width="66" height="157" rx="33" fill="url(#loaf)"/>
+      <path d="M94 99l31 10M94 124l31 10M94 149l31 10" stroke="#fff0b5" stroke-width="10"/>
+    </g>
+    <path d="M194 184Q179 151 207 143C178 118 205 94 226 113C228 66 284 72 274 115Q322 88 302 130Q338 152 269 185Z" fill="#89ca63"/>
+    <path d="M252 109L234 188M226 133L242 153L281 132" stroke="#437750" stroke-width="5"/>
+    <use href="#fruit" transform="translate(173 169) scale(1.07)"/>
+    <path d="M76 179L276 179L263 301L93 301Z" fill="url(#bag)"/>
+    <path d="M276 179L314 159L303 281L263 301Z" fill="#db8344"/>
+    <path d="M80 202H271L307 183" stroke="#ac653d" stroke-width="3"/>
+    <path d="M128 193C128 273 223 273 223 193" stroke="#704427" stroke-width="13"/>
+    <path d="M128 193C128 273 223 273 223 193" stroke="#fff3cd" stroke-width="6"/>
+    <path d="M105 282H149M158 282H166" stroke="#fce1ab" stroke-width="4"/>
+    <use href="#fruit" transform="translate(300 292) rotate(17) scale(.95)"/>
+  </g>
+  <use href="#glint" x="351" y="114"/><use href="#glint" transform="translate(370 96) scale(.55)"/><use href="#glint" x="43" y="177"/><use href="#glint" x="555" y="103"/>
+</svg>

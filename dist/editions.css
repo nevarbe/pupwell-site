@@ -1,4 +1,10 @@
 /* Localized guides and printable worksheets */
+.scene-weekboard .layer-1{width:41%;left:1.5%;bottom:6%}
+.scene-market .layer-1{width:42%;right:2%;bottom:-1%;transform:scaleX(-1)}
+.scene-sketch .layer-1{width:44%;left:1%;bottom:3%}
+.story-weekboard{--wash:#eee7ff;--accent:#51357b}
+.story-market{--wash:#d9f6dc;--accent:#245739}
+.story-sketch{--wash:#ffead2;--accent:#783b19}
 .scene-sip .layer-1{width:44%;left:0;bottom:1%}
 .scene-calendarphoto .layer-1{width:40%;right:2%;bottom:4%;transform:scaleX(-1)}
 .scene-submarine .layer-1{width:46.667%;left:-.667%;bottom:-2.222%}

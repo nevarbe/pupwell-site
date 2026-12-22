@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="sky" x2=".14" y2="1"><stop stop-color="#baa7ec"/><stop offset="1" stop-color="#e9dcff"/></linearGradient>
+    <linearGradient id="wood" x2=".14" y2="1"><stop stop-color="#ffdfa9"/><stop offset="1" stop-color="#f6b997"/></linearGradient>
+    <linearGradient id="board" x2=".14" y2="1"><stop stop-color="#fffdf3"/><stop offset="1" stop-color="#ffe9ca"/></linearGradient>
+    <linearGradient id="top" x2=".14" y2="1"><stop stop-color="#ff967b"/><stop offset="1" stop-color="#ef7077"/></linearGradient>
+    <linearGradient id="gold" x2=".14" y2="1"><stop stop-color="#ffe982"/><stop offset="1" stop-color="#ffbf4a"/></linearGradient>
+    <path id="glint" fill="#fffceb" d="M0 -17 Q2 -2 13 0 Q2 2 0 17 Q-2 2 -13 0 Q-2 -2 0 -17Z"/>
+    <g id="date" stroke="#745365" stroke-width="2.5" fill="#fffcf5"><rect width="31" height="35" rx="7"/><path d="M9 10H20" opacity=".45"/></g>
+    <rect id="clip" width="15" height="39" rx="7.5" stroke="#433145" stroke-width="4" fill="#fffaef"/>
+  </defs>
+  <rect width="600" height="360" fill="url(#sky)"/>
+  <g stroke="#fbeafd" stroke-width="2" opacity=".35">
+    <path d="M0 41H600M0 109H600M0 177H600M45 0V235M113 0V235M181 0V235M249 0V235M317 0V235M385 0V235M453 0V235M521 0V235M589 0V235"/>
+  </g>
+  <path d="M0 235H600V360H0Z" fill="url(#wood)"/>
+  <path d="M0 235H600M0 244H600" stroke="#ad6d71" stroke-width="3"/>
+  <path d="M17 273h92M411 343h122m12 0h24M0 337h39M571 275h29" stroke="#cb795b" stroke-width="4" opacity=".5"/>
+  <ellipse cx="141" cy="309" rx="96" ry="14" fill="#803e57" opacity=".22"/>
+  <ellipse cx="417" cy="267" rx="165" ry="16" fill="#803e57" opacity=".21"/>
+  <g stroke="#443044" stroke-width="4.5">
+    <path d="M292 86L262 262H573L541 77Z" fill="#9161ad"/>
+    <rect x="251" y="51" width="311" height="210" rx="18" fill="#f19d78"/>
+    <rect x="251" y="41" width="311" height="210" rx="18" fill="url(#board)"/>
+    <path d="M251 99V59Q251 41 269 41H544Q562 41 562 59V99Z" fill="url(#top)"/>
+    <path d="M265 89H548" stroke="#ffcec2" stroke-width="4" stroke-dasharray="6 10"/>
+    <use href="#clip" x="286" y="26"/><use href="#clip" x="343" y="26"/><use href="#clip" x="400" y="26"/><use href="#clip" x="457" y="26"/><use href="#clip" x="514" y="26"/>
+  </g>
+  <g transform="translate(271 117)">
+    <g transform="translate(0 0)"><use href="#date" x="0"/><use href="#date" x="40"/><use href="#date" x="80"/><use href="#date" x="120"/><use href="#date" x="160"/><use href="#date" x="200"/><use href="#date" x="240"/></g>
+    <g transform="translate(0 48)"><use href="#date" x="0"/><use href="#date" x="40"/><use href="#date" x="80"/><use href="#date" x="120"/><use href="#date" x="160"/><use href="#date" x="200"/><use href="#date" x="240"/></g>
+    <rect x="39" y="-1" width="33" height="37" rx="7" fill="#bbebba" stroke="#433145" stroke-width="2.7"/>
+    <path d="M45 18l8 8 15-19" stroke="#276550" stroke-width="5"/>
+    <g transform="translate(176 65) rotate(-12)" stroke="#553643" stroke-width="3">
+      <circle r="21" fill="url(#gold)"/>
+      <path d="M-11 -6Q-7 -13 0 -5Q8 -13 11 -6Q15 0 0 11Q-15 0 -11 -6Z" fill="#ff8688"/>
+    </g>
+    <path d="M0 114H108M121 114H152" stroke="#ca9772" stroke-width="4"/>
+  </g>
+  <g transform="translate(329 308) rotate(-7)" stroke="#453043" stroke-width="3.8">
+    <path d="M0 0L37 -13H208V13H37Z" fill="#fff5d8"/>
+    <path d="M0 0L16 -6V6Z" fill="#453043"/>
+    <path d="M37 -13H191V13H37L42 7L37 0L42 -6Z" fill="#70c4ae"/>
+    <path d="M48 -5H177" stroke="#c2f6d8" stroke-width="4"/>
+    <path d="M201 -13H217Q228 -13 228 0T217 13H201Z" fill="#ff8c88"/>
+    <rect x="185" y="-14" width="19" height="28" rx="3" fill="#e0d7e9"/>
+  </g>
+  <path d="M-18 80Q12 35 43 68Q56 24 99 40Q128 -17 178 18L190 -4H-18Z" fill="#fff5ff" opacity=".55"/>
+  <use href="#glint" x="57" y="113"/><use href="#glint" x="218" y="79"/><use href="#glint" transform="translate(190 56) scale(.6)"/><use href="#glint" x="577" y="158"/>
+</svg>
