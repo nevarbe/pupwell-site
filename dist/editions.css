@@ -1,4 +1,27 @@
 /* Localized guides and printable worksheets */
+.scene-waterlog .layer-1{width:42%;left:1%;bottom:4%}
+.scene-shiftbag .layer-1{width:41%;left:1.5%;bottom:5%}
+.scene-kitchennight .layer-1{width:42%;right:1%;bottom:1%;transform:scaleX(-1)}
+.story-waterlog{--wash:#d6f3ff;--accent:#125377}
+.story-shiftbag{--wash:#eae5ff;--accent:#52437c}
+.story-kitchennight{--wash:#ffead4;--accent:#794021}
+.water-log{background:linear-gradient(160deg,var(--wash),#fffefa 65%);margin-bottom:20px}
+.water-log output{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;color:var(--accent);margin:10px 0 18px;font-weight:650;overflow-wrap:anywhere}
+.water-log output strong{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.04em}
+.water-log form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.water-log label{display:grid;gap:5px;font-size:14px;font-weight:700;min-width:0}
+.water-log :is(input,select){width:100%;min-width:0;min-height:47px;font:inherit;font-size:16px;color:inherit;padding:8px;border:1px solid #8fa9b2;border-radius:12px;background:white}
+.water-log button.primary{grid-column:1/-1;background:var(--accent);color:white;min-height:46px}
+.water-log .fine,.water-log [role=alert]{font-size:14px;line-height:1.5;margin:15px 0 0}
+.water-log [role=alert]{color:#912830}
+.water-log ol{padding:0;margin:14px 0;max-height:238px;overflow:auto;counter-reset:drink}
+.water-log li{display:flex;align-items:center;gap:9px;counter-increment:drink;padding:3px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.water-log li:before{content:counter(drink);color:var(--accent);font-size:13px}
+.water-log li button{margin-left:auto;border:0;background:transparent;text-decoration:underline;font-weight:500}
+.water-log button:not(.primary){font-size:14px;padding:7px 11px;min-height:42px}
+.log-actions,.log-confirm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px}
+.log-confirm p{width:100%;margin:0 0 8px}
+.story-waterlog .story-layout .do-it:has(.sheet-notes[open]){max-height:none;overflow:visible}
 .scene-weekboard .layer-1{width:41%;left:1.5%;bottom:6%}
 .scene-market .layer-1{width:42%;right:2%;bottom:-1%;transform:scaleX(-1)}
 .scene-sketch .layer-1{width:44%;left:1%;bottom:3%}
@@ -148,6 +171,12 @@ html:lang(ja) body .prose p{line-height:1.95}
  .edition .heading{flex-wrap:wrap}
 }
 @media print{
+ .water-log:has(ol[hidden]),.water-log :is(form,button,.log-confirm,.log-actions,[role=alert]){display:none!important}
+ .story-waterlog .water-log.widget{background:white;box-shadow:none;border:none;padding:0;margin:0}
+ .water-log ol{display:grid;grid-template-columns:repeat(3,1fr);gap:3pt 12pt;max-height:none;overflow:visible}
+ .water-log li{break-inside:avoid;font-size:11pt}
+ .water-log output strong{font-size:16pt}
+ .water-log:has(ol:not([hidden]))~.board{display:none!important}
  .sheet-notes{display:none!important}
  .worksheet-lines p:has(span){padding-bottom:3pt}
  .worksheet-lines p span{display:block;min-height:18pt;font-size:12pt;font-weight:600;line-height:1.4;overflow-wrap:anywhere}

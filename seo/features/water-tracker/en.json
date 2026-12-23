@@ -1,0 +1,108 @@
+{
+  "slug": "water-tracker",
+  "title": "Free online water tracker for glasses, bottles and refills",
+  "metaTitle": "Free Online Water Tracker in mL and US fl oz | Pupwell",
+  "keyword": "free online water tracker",
+  "description": "Log water in mL or US fluid ounces with no sign-up. Add partial bottles, switch units between drinks and print your entries and total before closing the tab.",
+  "topic": "Everyday care",
+  "action": "Log my water",
+  "jump": [
+    [
+      "Partial bottles",
+      1
+    ],
+    [
+      "Convert units",
+      4
+    ],
+    [
+      "A worked example",
+      5
+    ]
+  ],
+  "intro": "Enter the amount you drank, choose mL or US fl oz and add it to the log. You’ll see your total in both units. You can start with half a bottle, use a different glass later and print the list before you leave. No account or daily goal required.",
+  "sections": [
+    {
+      "heading": "How to use the water tracker",
+      "body": "Look at the drink you just finished. If you drank a whole 500 mL bottle, enter 500, choose mL and add it once. Check the list for that entry. Your total should now be about 16.9 US fluid ounces. Both numbers describe the same water.\n\nWhen you finish your next drink, use whichever unit is easiest to read on that container. If your glass holds 8 US fl oz, switch the unit and enter 8. The tracker does the conversion as it adds the second drink. The two together come to about 737 mL.\n\nStart wherever you are in the day. If you open the tracker at lunch and can’t remember breakfast, call this your afternoon log. A few hours might be just the stretch you’re curious about. All the amounts in this guide are examples you can use to check the math.\n\nKeep this tab open while you use the tracker. Reloading the page clears your entries. Print or copy your numbers before closing the page."
+    },
+    {
+      "heading": "How much of a partly full bottle did you drink?",
+      "body": "Read the water level when you start. Read it again before you refill. Subtract what’s left from what you started with. If you were the only one drinking from the bottle and nothing spilled, that difference is what you drank.\n\nSuppose you head into a meeting with water up to the 600 mL line. When you come out, the water sits at 250 mL. Enter 350 mL. It doesn’t matter that the number stamped on the bottom of the bottle says 750 mL.\n\nTake a second look at which way the numbers run. On a scale that shows what’s left, the smallest number sits near the bottom. Some bottles also have a second scale that counts up as you drink. Follow one set of marks from start to finish. If the bottle only has times of day down the side, you’ll need another way to measure it.\n\nWhen the water falls between lines, use a rough figure. Halfway between 200 and 300 on a straight section of the bottle is about 250 mL. A small piece of tape at the starting level can help if you expect a long gap between readings."
+    },
+    {
+      "heading": "What to do when someone tops off your water",
+      "body": "You sit down at a diner with a full glass. A server comes by with a pitcher just as you reach for the ketchup. Now the glass is full again. How do you count the first part?\n\nIf you saw the level before the refill, you can use the fraction that was gone. Say you know the glass holds 12 US fl oz at its usual fill line. It has straight sides and looked about a third full. That leaves roughly 4 US fl oz in the glass, so your first entry is about 8. If you drink another half glass before leaving, add 6. Your estimate for the meal is 14 US fl oz.\n\nIf you missed the first refill entirely, begin counting with the fresh glass in front of you. Write “after the refill” on your paper copy. You’ll know why the number looks small when you check it later.\n\nAt home, you can use the refill itself as a measurement. Fill your bottle to the same mark each time from a measuring jug. If the jug goes from 500 mL to 300 mL while you top up, the bottle was short by 200 mL. That’s the amount to enter for the stretch you just finished, assuming you drank all the missing water."
+    },
+    {
+      "heading": "Measure your favorite glass once",
+      "body": "The glass with the little blue fish on it might be the one you reach for every day. Here’s how to give it a number you’ll remember.\n\nFill the glass to the level you normally use. Pick something you can find again, like the top of the fish’s tail. Pour the water into a liquid measuring cup, set it on a level counter and read the scale at eye level. If it reaches 275 mL, jot down “blue fish, 275 mL to the tail.” The next time you finish a glass filled to that point, enter 275 mL.\n\nTry a second mark if the glass flares out at the top. Pour 125 mL into the empty glass and notice where it lands. With a wide rim and a narrow base, half the height can hold surprisingly little. Knowing a lower mark makes it easier to work out what you left behind.\n\nFor an opaque travel mug, pour the leftover water into the measuring cup when you get home. A mug that started at 350 mL and came back with 90 mL gives you an entry of 260 mL. Use the same lid and fill level each time you measure a full mug."
+    },
+    {
+      "heading": "A quick guide to mL and US fluid ounces",
+      "body": "One US fluid ounce is about 29.57 milliliters. The National Institute of Standards and Technology lists the conversion in its guide to units. Multiply US fluid ounces by 29.57 to get an approximate number of milliliters. Divide milliliters by 29.57 to go the other way.\n\nFor a quick check, 8 US fl oz is about 237 mL, 12 is about 355 mL and 16 is about 473 mL. A 20 US fl oz bottle holds about 591 mL. A 24 US fl oz tumbler holds about 710 mL.\n\nYou may see both 500 mL and 16.9 fl oz printed on a bottle sold in the US. The second number is a rounded conversion. Use the 500 mL figure if you’re working out how much of that bottle you drank. It’s easier to take a quarter of 500 than a quarter of 16.9.\n\nIf a measuring jug has several scales, look for mL or US fl oz. Imperial fluid ounces are slightly smaller than US fluid ounces. A kitchen scale marked oz measures weight. The milliliter markings on a jug are a handy choice when the labels get confusing."
+    },
+    {
+      "heading": "A worked example with three entries and two containers",
+      "body": "Rae wants to know how much water she drinks during a Saturday shift at the bookstore. She takes a bottle to the register and uses a glass in the break room. Her phone stays in her locker, so she writes a few numbers on the back of a receipt.\n\nOpening the store. The bottle starts at 600 mL. At her first break there’s 350 mL left. She writes “register, 250 mL so far, 350 mL left” and leaves the bottle where it is.\n\nLunch. Rae finishes a glass from the break room. She’s measured it before and knows it holds 12 US fl oz up to the stripe. She writes “lunch, 12 fl oz” below the first entry.\n\nClosing up. The bottle is down to 200 mL. Rae looks at her note and nearly writes 400 mL, the amount missing since she arrived. She already counted the first 250 mL. From the break to closing she drank another 150 mL.\n\nShe enters 250 mL, 12 US fl oz and 150 mL. The result is about 755 mL, or 25.5 US fl oz. To check it, she adds the two bottle entries together. They come to 400 mL, exactly the difference between the opening and closing marks. The glass accounts for the rest."
+    },
+    {
+      "heading": "When your water moves from the bottle to a cup",
+      "body": "You bring a one-liter bottle to a picnic. You pour some water into your own cup, fill a friend’s cup and tip a little into the dog’s bowl. By the time you pack up, the bottle is empty. Counting that empty bottle would give you credit for quite a crowd.\n\nThe easiest place to measure is your own cup. Say you filled it twice to the 250 mL mark and left 100 mL behind the second time. Add 250 mL and 150 mL. You can leave the size of the shared bottle out of the calculation altogether.\n\nIf you also drank straight from the bottle, treat that part separately. While you’re walking to the picnic table the level drops from 1,000 mL to 900 mL. Enter 100 mL for the walk. Once you start pouring for everyone, switch to counting what you drink from your cup. Your three entries add up to 500 mL.\n\nAt a restaurant with a shared carafe, try using the same glass throughout the meal. When you trade seats, take your glass with you. Two identical half-full glasses can make the last entry a guessing game."
+    },
+    {
+      "heading": "Counting water over ice",
+      "body": "A tumbler marked 24 US fl oz can hold a very different pour once you fill it with ice. Try pouring the water from a container that has its own markings. If a pitcher starts at 800 mL and ends at 450 mL, you’ve poured 350 mL over the ice.\n\nIf you drink all the liquid while most of the ice is still there, you might use 350 mL as a rough entry. Some ice may already have melted. If you spend an afternoon sipping as the cubes disappear, that estimate gets harder to use.\n\nFor a closer count next time, try making a few ice cubes from a measured amount of water. Pour 100 mL into an empty tray, freeze it and use that whole batch in your drink. Add 350 mL of water. Once all the ice melts, you have 450 mL to account for. If you finish with 50 mL left, you drank 400 mL.\n\nThat extra step can be handy for a one-time check of your usual iced drink. On other days you can mark the figure as an estimate on your printout."
+    },
+    {
+      "heading": "How to spot a double entry or a wrong unit",
+      "body": "If the total suddenly looks odd, check the last amount you added before clearing anything. A jump of just a few milliliters after a whole glass often means the unit stayed on mL when you typed a number in ounces. Remove the mistaken entry, choose US fl oz and add the amount again.\n\nFor a total that’s almost twice what you expect, look for a pair like 500 mL and 16.9 US fl oz. Did you enter the same bottle from both sides of its label? Remove one of the two entries if you did.\n\nTwo identical numbers can also be perfectly reasonable. You might have finished a glass at lunch and another at dinner. Try putting the drinks back in order by asking what you were doing when each glass was empty. If you tapped twice after dinner, remove just the extra one.\n\nAnother way to check is to look at how much water you had available. If all you had on the train was a full 750 mL bottle, you couldn’t have drunk 900 mL on that ride. Check whether the glass at the station has slipped into the total."
+    },
+    {
+      "heading": "Pick a stopping point for an unfinished drink",
+      "body": "Say you want a separate log for each workday. You take a bottle home on Monday with 180 mL still in it. The easiest time to end Monday’s count is right when you read that mark. Work out what you drank since the last entry and write “180 mL left” beside the total.\n\nOn Tuesday you can pick up where you left off. If the bottle still has 180 mL and you finish it, that’s the first drink of Tuesday. If you empty it into the sink, leave those 180 mL out of both days.\n\nThe same decision comes up during an overnight shift. If your question is “How much do I drink at work?” you can keep the whole shift together. Label the paper “Monday evening through Tuesday morning” and total it when you clock out. If you prefer calendar days, read the bottle at midnight and start the next page with the amount remaining.\n\nWhichever way you split the log, give each entry one home. A bottle can carry over to tomorrow without appearing twice in the totals."
+    },
+    {
+      "heading": "Print a log or move it to another device",
+      "body": "Use the print option while your list is still on screen. Check the last entry and total in the print preview. If your browser offers a PDF option, you can keep a copy that way. Add the date and the stretch of time you covered so you’ll know what the number means later.\n\nFor a paper log, print a blank copy first. Write the amount and unit together as you go. A line like “8 fl oz, 250 mL, 6 fl oz” still makes sense at the end of a busy afternoon. A line that says “8, 250, 6” takes a little more detective work.\n\nIf you switch from your laptop to your phone, you can bring the earlier entries across by hand. For a quicker handoff, copy just the earlier total in one unit. Enter that number once in the fresh tab and keep the original list for reference. Mark where you switched devices on the first printout.\n\nWhen you’re ready to start over, clear the list and confirm. Check that the total has returned to zero before adding your first new drink."
+    },
+    {
+      "heading": "What can one afternoon’s log tell you?",
+      "body": "Consider a small question you could answer with the numbers you just collected. Maybe you’re choosing between two bottles for a train ride and you’d love to get the heavier one out of your bag.\n\nOn your last trip, you started with 600 mL, added another 200 mL at the transfer station and had 150 mL left when you arrived. You drank 650 mL in total. Could you make the same trip with the 500 mL bottle?\n\nLook back at when you refilled. If you drank 450 mL before the transfer and 200 mL afterward, the smaller bottle would have held what you drank on each leg, with a refill at the station. If you drank 550 mL before the transfer, you’d need an earlier place to refill to carry the smaller bottle on a similar trip.\n\nThe most useful thing to write down next time might be how much was left when you reached the station. That single mark gives you something the final total can’t."
+    }
+  ],
+  "steps": [
+    "Write the date and when you started.",
+    "Note each amount and unit as you drink.",
+    "Check what’s left before every refill.",
+    "Add the entries once and mark any estimates."
+  ],
+  "tip": "If you’re using a bottle with a sliding silicone band, move it to the water level each time you log a drink. The band will show you where to start measuring next time.",
+  "question": "Is this online water tracker free to use?",
+  "answer": "Yes. You can enter drinks, see the total in two units and print your log without signing up for Pupwell or installing an app.",
+  "faqs": [
+    {
+      "question": "Can I log half of a 16.9 fl oz water bottle?",
+      "answer": "If the label also says 500 mL, enter 250 mL for half. If you only have the US fluid ounce figure, half is about 8.5 US fl oz."
+    },
+    {
+      "question": "What if I spill part of a drink?",
+      "answer": "Subtract any amount you can account for. If you start with 300 mL, spill about 50 mL and finish the rest, enter about 250 mL. If you’re unsure, mark the drink as an estimate on paper."
+    },
+    {
+      "question": "Can I get yesterday’s entries back after a reload?",
+      "answer": "The tracker keeps no history. Use a printout, a saved PDF or a handwritten note if you want to look back at a previous log."
+    },
+    {
+      "question": "Does the tracker tell me how much water to drink?",
+      "answer": "It adds up the water you enter. You choose the time period, and you can stop whenever you have the information you wanted."
+    }
+  ],
+  "sources": [
+    {
+      "label": "National Institute of Standards and Technology · US fluid ounce and milliliter conversion factors in Appendix B.8",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+    }
+  ],
+  "kind": "tools"
+}

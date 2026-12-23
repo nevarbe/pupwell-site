@@ -42,7 +42,7 @@ try {
    await p.goto(base+hub);
    const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
    const list=paths;
-   assert.ok(list.length>=(lang==='en'?31:11));
+   assert.ok(list.length>=(lang==='en'?34:11));
    await p.fill('#query','finch');
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('#clear-search');
@@ -124,6 +124,7 @@ try {
        assert.equal(await p.getAttribute('.series-link','href'),'/en/resources/#puppy-explains');
      }
      if(episode || ['/en/checklists/weekly-reset/','/en/guides/grocery-list-without-a-meal-plan/','/en/guides/habit-stacking-for-beginners/',
+         '/en/tools/water-tracker/','/en/guides/daily-routine-for-shift-workers/','/en/checklists/kitchen-closing/',
          '/en/guides/clear-a-cluttered-nightstand/','/en/guides/pack-your-work-bag-the-night-before/','/en/guides/five-minute-guest-reset/',
          '/en/guides/adhd-waiting-mode-before-appointments/','/en/guides/adhd-forgetting-to-reply-to-texts/','/en/guides/adhd-paper-clutter/'].includes(path)){
        const notes=p.locator('.sheet-notes');
@@ -153,6 +154,37 @@ try {
        await notes.locator('summary').click();
        await p.click('.board .reset');
        await p.setViewportSize({width:390,height:844});
+     }
+     if(path==='/en/tools/water-tracker/'){
+       assert.equal(graph['@type'],'WebApplication');
+       assert.equal(graph.offers.price,'0');
+       const add=async (size,unit)=>{
+         await p.fill('#drink-size',size);
+         await p.selectOption('#drink-unit',unit);
+         await p.click('#drink-form button');
+       };
+       for(const size of ['0','-8','1.2.3','1e3']){
+         await add(size,'ml');
+         assert.equal(await p.isVisible('#water-message'),true);
+         assert.equal(await p.locator('#drink-list li').count(),0);
+       }
+       await add('250','ml');await add('12','oz');await add('150','ml');
+       assert.equal(await p.textContent('#water-total'),'754.88 mL');
+       assert.equal(await p.textContent('#water-ounces'),'25.53 US fl oz');
+       await p.emulateMedia({media:'print'});
+       assert.equal(await p.locator('#drink-list li:visible').count(),3);
+       assert.equal(await p.isVisible('#drink-form'),false);
+       await pdf('mixed-drinks-filled');
+       await p.locator('#drink-list button').nth(1).click();
+       assert.equal(await p.textContent('#water-total'),'400 mL');
+       await p.click('#drink-clear'); await p.click('#drink-keep');
+       assert.equal(await p.locator('#drink-list li').count(),2);
+       await p.click('#drink-clear'); await p.click('#drink-confirm');
+       assert.equal(await p.textContent('#water-total'),'0 mL');
+       await add('16.9','oz');await add('0,1','oz');
+       assert.equal(await p.textContent('#water-ounces'),'17 US fl oz');
+       await p.reload();
+       assert.equal(await p.textContent('#water-total'),'0 mL');
      }
      if(path==='/en/guides/get-out-the-door-on-time/'){
        const times=p.locator('#departure-clock output');

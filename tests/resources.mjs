@@ -35,7 +35,7 @@ try {
   assert.equal(new Set(paths).size,paths.length);
   const map = await (await fetch(base+'/sitemap.xml')).text();
   for(const path of [hub,...paths]) assert.ok(map.includes('<loc>https://trypupwell.app'+path+'</loc>'));
-  for(const [tab,num] of [['compare',paths.filter(x=>x.includes('/compare/')).length],['guides',paths.filter(x=>x.includes('/guides/')).length],['checklists',paths.filter(x=>x.includes('/checklists/')).length],['all',paths.length]]){
+  for(const [tab,num] of [['tools',paths.filter(x=>x.includes('/tools/')).length],['compare',paths.filter(x=>x.includes('/compare/')).length],['guides',paths.filter(x=>x.includes('/guides/')).length],['checklists',paths.filter(x=>x.includes('/checklists/')).length],['all',paths.length]]){
     await p.click('[data-kind-filter="'+tab+'"]');
     assert.equal(await p.locator('a.story-card:visible').count(),num);
   }
@@ -52,7 +52,7 @@ try {
     const schema=JSON.parse(await p.locator('script[type="application/ld+json"]').textContent())['@graph'][0];
     assert.equal(schema.url,'https://trypupwell.app'+path);
     if(i) {
-      assert.equal(schema['@type'],'Article');
+      assert.equal(schema['@type'],path.includes('/tools/')?'WebApplication':'Article');
       const card=await fetch(base+new URL(schema.image).pathname);
       assert.equal(card.status,200);
       const png=Buffer.from(await card.arrayBuffer());
@@ -157,8 +157,13 @@ try {
     }
   }
   assert.deepEqual(errors,[]);
-  assert.equal((await fetch(base+'/en/tools/water-tracker/')).status,404);
+  assert.ok(paths.includes('/en/tools/water-tracker/'));
+  assert.equal((await fetch(base+'/en/tools/unpublished-test-draft/')).status,404);
   const nojs=await browser.newPage({javaScriptEnabled:false});
+  await nojs.goto(base+'/en/tools/water-tracker/');
+  assert.equal(await nojs.locator('#drink-form').isVisible(),false);
+  assert.equal(await nojs.locator('.steps li').count(),4);
+  assert.equal(await nojs.locator('noscript').count()>=1,true);
   await nojs.goto(base+'/en/guides/adhd-shower-routine/');
   assert.equal(await nojs.locator('.steps li').count(),12);
   assert.equal(await nojs.locator('.story-layout .prose section').count()>=6,true);

@@ -82,12 +82,12 @@ def seo_head(origin, p, articles):
         if p.get('episode'):
             node['isPartOf'] = {'@type':'CreativeWorkSeries','name':'Puppy Explains'}
             node['position'] = p['episode']
-        if p.get('sources'):
-            node['citation']=[s['url'] for s in p['sources']]
-        if is_story:
-            node['image'] = image
-        if p.get('date'):
-            node['datePublished'] = p['date']
+    if p.get('sources'):
+        node['citation']=[s['url'] for s in p['sources']]
+    if is_story:
+        node['image'] = image
+    if p.get('date'):
+        node['datePublished'] = p['date']
     schema={'@context':'https://schema.org','@graph':[node,
         {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':label,'item':origin+path} for i,(label,path) in enumerate(items,1)]}]}
     data = json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')

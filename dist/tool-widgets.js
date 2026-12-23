@@ -91,152 +91,80 @@
   }
 
   function startWater() {
-    const key = "pupwell.water.today.v1";
-    const input = byId("drink-size");
-    const buttons = document.querySelectorAll(".water-widget [data-unit]");
-    const total = byId("water-total");
-    const status = byId("water-message");
-    const storageNote = byId("water-storage");
-    const undo = byId("drink-undo");
-    const clear = byId("drink-clear");
-    const history = document.querySelector(".drink-history");
+    const form = byId("drink-form");
+    const log = form.closest(".water-log");
+    const size = byId("drink-size");
+    const unit = byId("drink-unit");
     const list = byId("drink-list");
-    const ozToMl = 29.5735295625;
-    const units = {ml: "mL", oz: "fl oz"};
+    const actions = log.querySelector(".log-actions");
+    const confirm = log.querySelector(".log-confirm");
+    const error = byId("water-message");
     const format = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
-    let day = dateKey();
-    let unit = "ml";
-    let drinks = [];
-    let local = true;
-    let confirmClear = false;
+    const mlPerUSoz = 29.5735295625;
+    const entries = [];
 
-    function memoryOnly() {
-      local = false;
-      storageNote.textContent = "Browser storage is unavailable. Changes only last while this page is open.";
+    function draw() {
+      const total = entries.reduce((sum, entry) => sum + entry.ml, 0);
+      byId("water-total").textContent = format.format(total) + " mL";
+      byId("water-ounces").textContent = (total > 0 && total / mlPerUSoz < .005
+        ? "<0.01" : format.format(total / mlPerUSoz)) + " US fl oz";
+      list.hidden = actions.hidden = !entries.length;
+      confirm.hidden = true;
+      list.replaceChildren();
+      entries.forEach(({label}, i) => {
+        const row = document.createElement("li");
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", "Remove entry " + (i + 1) + ", " + label);
+        remove.onclick = () => {
+          entries.splice(i, 1);
+          draw();
+          (list.children[Math.min(i, entries.length - 1)]?.querySelector("button") || size).focus();
+        };
+        row.append(label, remove);
+        list.append(row);
+      });
     }
-    function load() {
-      if (!local) return;
-      drinks = [];
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return;
-        let data;
-        try { data = JSON.parse(raw); }
-        catch { localStorage.removeItem(key); return; }
-        if (data && data.day === day && Array.isArray(data.drinks) &&
-            data.drinks.every(ml => Number.isFinite(ml) && ml > 0 && ml <= 1e7)) {
-          drinks = data.drinks;
-          if (data.unit === "oz" || data.unit === "ml") unit = data.unit;
-        } else {
-          localStorage.removeItem(key);
-        }
-      } catch { memoryOnly(); }
-    }
-    function save() {
-      if (!local) return;
-      try {
-        if (drinks.length) localStorage.setItem(key, JSON.stringify({day, drinks, unit}));
-        else localStorage.removeItem(key);
-      } catch { memoryOnly(); }
-    }
-    const amount = ml => format.format(unit === "oz" ? ml / ozToMl : ml) + " " + units[unit];
-    function disarmClear() {
-      confirmClear = false;
-      clear.textContent = "Clear today";
-    }
-    function draw(message) {
-      disarmClear();
-      input.removeAttribute("aria-invalid");
-      select(buttons, Array.from(buttons).find(b => b.dataset.unit === unit));
-      byId("drink-unit").textContent = "(" + units[unit] + ")";
-      const sum = drinks.reduce((a, b) => a + b, 0);
-      total.textContent = amount(sum);
-      undo.disabled = clear.disabled = history.hidden = drinks.length === 0;
-      const count = drinks.length + (drinks.length === 1 ? " drink" : " drinks");
-      byId("history-label").textContent = count + " today";
-      list.replaceChildren(...drinks.map(ml => {
-        const item = document.createElement("li");
-        item.textContent = amount(ml);
-        return item;
-      }));
-      status.textContent = message || (drinks.length ? count + " logged today." : "No drinks logged yet.");
-    }
-    function checkDay() {
-      const today = dateKey();
-      if (day === today) return;
-      day = today;
-      load();
-      if (!local) drinks = [];
-      draw();
-    }
-    load();
-    if (unit === "oz") input.value = "8";
-    draw();
-    buttons.forEach(button => button.addEventListener("click", () => {
-      checkDay();
-      if (unit === button.dataset.unit) return;
-      unit = button.dataset.unit;
-      input.value = unit === "oz" ? "8" : "250";
-      save();
-      draw();
-    }));
-    byId("drink-form").addEventListener("submit", event => {
+    size.oninput = () => {
+      error.hidden = true;
+      size.removeAttribute("aria-invalid");
+    };
+    form.onsubmit = event => {
       event.preventDefault();
-      checkDay();
-      disarmClear();
-      const value = input.valueAsNumber;
-      if (!Number.isFinite(value) || value <= 0 || !input.validity.valid || value > 99999) {
-        input.setAttribute("aria-invalid", "true");
-        status.textContent = "Enter a drink size from 0.01 to 99,999 with up to two decimal places.";
-        input.focus();
+      const raw = size.value.trim().replace(",", ".");
+      const amount = Number(raw);
+      if (!/^(?:\d+|\d*\.\d{1,2})$/.test(raw) || amount <= 0) {
+        error.hidden = false;
+        error.textContent = "Enter a positive amount with up to two decimals, like 8.5.";
+        size.setAttribute("aria-invalid", "true");
+        size.focus();
         return;
       }
-      const ml = unit === "oz" ? value * ozToMl : value;
-      drinks.push(ml);
-      save();
-      draw("Added " + amount(ml) + ". Total today " + amount(drinks.reduce((a,b) => a+b, 0)) + ".");
-    });
-    undo.addEventListener("click", () => {
-      checkDay();
-      if (!drinks.length) return;
-      const removed = drinks.pop();
-      save();
-      draw("Removed " + amount(removed) + (drinks.length ? "." : ". The log is empty."));
-    });
-    clear.addEventListener("click", () => {
-      checkDay();
-      if (!drinks.length) return;
-      if (!confirmClear) {
-        confirmClear = true;
-        clear.textContent = "Confirm clear";
-        status.textContent = "Clear all of today’s drinks? Press Confirm clear to empty the log.";
-        return;
-      }
-      drinks = [];
-      save();
+      const oz = unit.value === "oz";
+      entries.push({ml: oz ? amount * mlPerUSoz : amount,
+                    label: format.format(amount) + (oz ? " US fl oz" : " mL")});
+      size.value = "";
       draw();
-      input.focus();
-    });
-    clear.addEventListener("blur", () => {
-      if (confirmClear) draw();
-    });
-    window.addEventListener("storage", event => {
-      if (local && (event.key === key || event.key === null)) {
-        day = dateKey();
-        const currentUnit = unit;
-        load();
-        unit = currentUnit;
-        draw();
-      }
-    });
-    function waitForMidnight() {
-      const now = new Date();
-      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-      setTimeout(() => { checkDay(); waitForMidnight(); }, tomorrow - now + 100);
-    }
-    waitForMidnight();
-    document.addEventListener("visibilitychange", checkDay);
-    window.addEventListener("pageshow", checkDay);
+      list.scrollTop = list.scrollHeight;
+    };
+    byId("drink-clear").onclick = () => {
+      confirm.hidden = false;
+      actions.hidden = true;
+      byId("drink-keep").focus();
+    };
+    byId("drink-keep").onclick = () => {
+      confirm.hidden = true;
+      actions.hidden = false;
+      byId("drink-clear").focus();
+    };
+    byId("drink-confirm").onclick = () => {
+      entries.length = 0;
+      draw();
+      size.focus();
+    };
+    byId("drink-print").onclick = () => window.print();
+    log.hidden = false;
   }
 
   function startJournal() {

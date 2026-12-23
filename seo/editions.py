@@ -30,12 +30,18 @@ ALARM = 'adhd-getting-out-of-bed-in-the-morning'
 RESET = 'weekly-reset'
 GROCERY = 'grocery-list-without-a-meal-plan'
 STACK = 'habit-stacking-for-beginners'
+WATER = 'water-tracker'
+SHIFTS = 'daily-routine-for-shift-workers'
+KITCHEN = 'kitchen-closing'
 EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
 EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
-           WAITING, REPLIES, PAPER, RESET, GROCERY, STACK, *EPISODES}
+           WAITING, REPLIES, PAPER, RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, *EPISODES}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    WATER: ('waterlog', 'tail', '2026-12-23', [SIP, BOTTLE, TRACKER]),
+    SHIFTS: ('shiftbag', 'notes', '2026-12-23', [DEPARTURE, WORKBAG, RESET]),
+    KITCHEN: ('kitchennight', 'wave', '2026-12-23', [DISHES, GROCERY, MORNING]),
     RESET: ('weekboard', 'notes', '2026-12-22', [GROCERY, WORKBAG, MORNING]),
     GROCERY: ('market', 'wave', '2026-12-22', [RESET, LUNCH, DISHES]),
     STACK: ('sketch', 'tail', '2026-12-22', [TRACKER, MORNING, 'restart-a-habit-after-a-break']),
@@ -96,6 +102,7 @@ def editions(legacy):
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
             next_up = {NIGHTSTAND:BEDTIME, PAPER:TEN_MINUTES, WAITING:LUNCH,
+                       RESET:SHIFTS, GROCERY:KITCHEN, STACK:WATER,
                        TEN_MINUTES:RESET, LUNCH:GROCERY, SIP:STACK,
                        WORKBAG:WAITING, 'start-a-task-when-overwhelmed':REPLIES, GUESTS:PAPER,
                        MORNING:BOTTLE, PROMPTS:FIRST_PAGE, TRACKER:DISHES,
@@ -150,11 +157,40 @@ def departure_clock():
         <output for="arrival trip margin prep" aria-live="polite" aria-atomic="true">For a 9 AM arrival with a 32-minute trip, 8 minutes to spare and 40 minutes to get ready, start at 7:40 AM and leave at 8:20 AM.</output>
       </section>'''
 
+def water_log():
+    return '''<section class="widget water-log" hidden aria-labelledby="log-title">
+        <h2 id="log-title">My water log</h2>
+        <output for="drink-size drink-unit" aria-live="polite" aria-atomic="true">
+          <strong id="water-total">0 mL</strong><span id="water-ounces">0 US fl oz</span>
+        </output>
+        <form id="drink-form" autocomplete="off">
+          <label>Amount<input id="drink-size" type="text" inputmode="decimal" placeholder="250" maxlength="12" required aria-describedby="water-message"></label>
+          <label>Unit<select id="drink-unit"><option value="ml">mL</option><option value="oz">US fl oz</option></select></label>
+          <button class="primary" type="submit">Add water</button>
+        </form>
+        <p id="water-message" role="alert" hidden></p>
+        <ol id="drink-list" aria-label="Entries" hidden></ol>
+        <div class="log-actions" hidden>
+          <button type="button" id="drink-clear">Clear log</button>
+          <button type="button" id="drink-print">Print log</button>
+        </div>
+        <div class="log-confirm" hidden>
+          <p>Clear all your entries?</p>
+          <button type="button" id="drink-keep">Keep log</button>
+          <button type="button" id="drink-confirm">Yes, clear</button>
+        </div>
+        <p class="fine">Entries stay in this tab. Print before reloading or closing it.</p>
+      </section>
+      <noscript><p>Turn on JavaScript for automatic totals or print the worksheet below.</p></noscript>'''
+
 def print_lines(title, labels):
     return '<section class="worksheet-lines"><h2>'+e(title)+'</h2>'+''.join(
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    WATER: ('My paper water log', ['Date and time range', 'Amounts and units', 'Total and any estimates']),
+    SHIFTS: ('My next shift', ['Start and end with dates', 'Get ready and leave by', 'When I get home']),
+    KITCHEN: ('Tonight’s kitchen notes', ['First thing to make tomorrow', 'Food saved and where', 'Who will finish what and when']),
     RESET: ('This week’s three notes', ['What changes this week?', 'Who needs to confirm what?', 'Dinner on the busiest night']),
     GROCERY: ('My grocery list', ['Meals to cover', 'Already at home', 'Buy and how much']),
     STACK: ('My first habit stack', ['After I…', 'I’ll…', 'What I’ll have ready']),
@@ -179,7 +215,7 @@ WORKSHEETS = {
 
 def personal_sheet(p, subtitle):
     title, labels = WORKSHEETS[p['key']]
-    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK}
+    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN}
              else '<input type="text" maxlength="90" autocomplete="off">')
     fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
@@ -202,6 +238,8 @@ def activity(p,t):
         first = ''
         subtitle = t['mylist']
     if p['lang']=='en':
+        if p['key']==WATER:
+            return water_log()+personal_sheet(p, 'Track on paper')
         if p['key'] in WORKSHEETS:
             return personal_sheet(p, subtitle)
         if p['key']==DEPARTURE:

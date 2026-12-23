@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#72c6f9"/><stop offset=".68" stop-color="#bcf2ff"/><stop offset="1" stop-color="#fff6d8"/>
+    </linearGradient>
+    <linearGradient id="table" x2=".14" y2="1">
+      <stop stop-color="#ffe5a8"/><stop offset="1" stop-color="#f7bf94"/>
+    </linearGradient>
+    <linearGradient id="bottle" x2="1" y2=".12">
+      <stop stop-color="#b3eff4"/><stop offset=".25" stop-color="#edfffa"/><stop offset=".76" stop-color="#c4f1ff"/><stop offset="1" stop-color="#8ed0e6"/>
+    </linearGradient>
+    <linearGradient id="water" x2=".27" y2="1">
+      <stop stop-color="#77e7f2"/><stop offset=".68" stop-color="#51c6e9"/><stop offset="1" stop-color="#56a7e1"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".16" y2="1">
+      <stop stop-color="#ffb687"/><stop offset="1" stop-color="#fa786c"/>
+    </linearGradient>
+    <path id="twinkle" d="M0-17Q2-2 13 0Q2 2 0 17Q-2 2-13 0Q-2-2 0-17Z" fill="#fffdeb"/>
+    <g id="bubble" stroke="#e4fffc" stroke-width="2.4">
+      <circle r="6" fill="#c9ffff" fill-opacity=".35"/><path d="M-3-2L-2-3"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H600V240H0Z"/>
+  <circle cx="109" cy="66" r="59" fill="#fffbda" opacity=".23"/>
+  <g transform="translate(109 66)">
+    <path d="M0-53V-45M0 45V53M-53 0H-45M45 0H53M-37-37L-32-32M37-37L32-32M-37 37L-32 32M37 37L32 32" stroke="#fff9c1" stroke-width="5"/>
+    <circle r="34" fill="#ffe47b" stroke="#da8c47" stroke-width="3.5"/>
+    <path d="M-23-12Q-18-22-7-24" stroke="#fff9be" stroke-width="6"/>
+  </g>
+  <g fill="#fffef5">
+    <path d="M0 80Q15 76 23 87C33 61 71 62 77 91Q95 85 105 102H0Z"/>
+    <path d="M172 62Q175 46 194 48C196 12 248 9 257 40Q280 29 292 51Q308 48 315 62Z"/>
+    <path d="M493 94Q496 75 520 79Q525 51 549 55Q562 29 600 41V94Z"/>
+    <path d="M197 73H235M247 73H263M25 112H62M565 105H606" stroke="#fffdf4" stroke-width="4"/>
+  </g>
+  <path d="M0 180Q89 137 172 167T337 161Q426 121 492 150T600 141V237H0Z" fill="#9bdbba" stroke="#72bca2" stroke-width="3"/>
+  <path d="M0 195Q50 188 115 204T232 196Q300 169 380 196T527 189Q572 170 600 179V237H0Z" fill="#c5e996" stroke="#8dc578" stroke-width="3"/>
+  <path d="M0 231H600V360H0Z" fill="url(#table)"/>
+  <path d="M0 231H600M0 241H600" stroke="#b6795e" stroke-width="3"/>
+  <path d="M0 331H72M87 331H112M246 345H343M561 333H600M568 255H600" stroke="#d68e68" stroke-width="4" opacity=".6"/>
+  <ellipse cx="136" cy="307" rx="104" ry="14" fill="#934e53" opacity=".19"/>
+  <ellipse cx="465" cy="282" rx="109" ry="15" fill="#934e53" opacity=".23"/>
+  <ellipse cx="360" cy="310" rx="90" ry="13" fill="#934e53" opacity=".22"/>
+  <g stroke="#32374c" stroke-width="4.5">
+    <path d="M468 57V43Q468 19 494 19H507Q533 19 533 44V78H518V44Q518 33 507 33H494Q483 33 483 44V57Z" fill="#fa8e77"/>
+    <path d="M482 27Q489 23 497 24H505" stroke="#ffd0a3" stroke-width="4"/>
+    <path d="M428 65H504V87Q504 96 519 105Q538 116 538 140V252Q538 281 512 284Q470 289 420 284Q394 281 394 252V140Q394 117 413 105Q428 96 428 87Z" fill="url(#bottle)"/>
+    <path d="M400 185H532V252Q532 275 510 278Q469 282 423 278Q400 275 400 252Z" fill="url(#water)" stroke="none"/>
+    <path d="M400 186Q427 172 459 182T532 180V194Q493 205 458 194T400 198Z" fill="#a2f9fa" stroke="none"/>
+    <path d="M400 186Q427 172 459 182T532 180" stroke="#3e9abb" stroke-width="3.3"/>
+    <path d="M411 266Q425 272 461 272T520 266" stroke="#96e1ee" stroke-width="5"/>
+    <path d="M522 134V157M522 203V241" stroke="#359fca" stroke-opacity=".5" stroke-width="6"/>
+    <path d="M413 156V140Q413 124 427 118M413 174V181M413 205V222" stroke="#fff" stroke-width="8"/>
+    <path d="M426 89Q467 94 506 89" stroke-width="3.5"/>
+    <rect x="416" y="50" width="100" height="31" rx="10" fill="url(#lid)"/>
+    <path d="M428 60H453M462 60H466" stroke="#ffe4bd" stroke-width="5"/>
+    <path d="M489 61V70M501 61V70" stroke="#b55758" stroke-width="3.5"/>
+    <path d="M425 79H507V90Q465 96 425 90Z" fill="#ffe67e" stroke-width="3.7"/>
+  </g>
+  <g transform="translate(469 182) rotate(7)">
+    <path d="M0-42C-7-26-32-8-32 9A32 32 0 0 0 32 9C32-9 8-25 0-42Z" fill="#fff9dc" stroke="#32374c" stroke-width="4"/>
+    <path d="M0-30C-7-17-25-4-25 9A25 25 0 0 0 25 9C25-4 7-17 0-30Z" fill="#83d8fa"/>
+    <path d="M-16 0Q-14-5-9-8" stroke="#fff" stroke-width="4"/>
+    <g fill="#32374c">
+      <ellipse cx="-11" cy="8" rx="3.1" ry="4.6"/><ellipse cx="11" cy="8" rx="3.1" ry="4.6"/>
+    </g>
+    <path d="M-5 14Q0 21 5 14" stroke="#32374c" stroke-width="3"/>
+    <path d="M-18 14H-15M16 14H19" stroke="#ff9aa2" stroke-width="4.5"/>
+  </g>
+  <use href="#bubble" x="500" y="240"/><use href="#bubble" transform="translate(512 223) scale(.58)"/>
+  <use href="#bubble" transform="translate(442 248) scale(.74)"/>
+  <g stroke="#32374c" stroke-width="4.4">
+    <path d="M279 165L294 291Q296 307 315 309Q349 315 380 309Q399 306 400 291L414 165Z" fill="url(#bottle)"/>
+    <path d="M291 210H403L394 288Q393 299 379 301Q348 306 316 301Q302 299 301 287Z" fill="url(#water)" stroke="none"/>
+    <ellipse cx="347" cy="210" rx="56" ry="8.5" stroke="#3e9abb" stroke-width="3" fill="#a6f6ef"/>
+    <path d="M302 209Q317 205 332 206" stroke="#fff" stroke-width="3.4"/>
+    <ellipse cx="347" cy="165" rx="68" ry="11.5" fill="#fffef3"/>
+    <path d="M292 166Q344 154 400 166" stroke="#9cced6" stroke-width="3.5"/>
+    <path d="M294 189L303 255M305 268L307 281" stroke="#fff" stroke-width="7"/>
+    <path d="M318 294Q349 299 377 294" stroke="#a5edfa" stroke-width="4"/>
+    <path d="M372 191H394M382 207H392M368 223H390M378 239H388M364 255H386M374 271H384M360 287H382" stroke="#374961" stroke-width="3.7"/>
+  </g>
+  <use href="#bubble" x="327" y="266"/><use href="#bubble" transform="translate(334 248) scale(.56)"/>
+  <use href="#bubble" transform="translate(353 232) scale(.81)"/>
+  <g fill="#7ee0f0" stroke="#32374c" stroke-width="3.6">
+    <path d="M314 136Q285 134 279 120C273 100 309 100 314 136Z"/>
+    <path d="M332 123Q318 99 330 89C344 78 353 106 332 123Z"/>
+    <path d="M350 136Q362 110 375 120Q387 137 350 136Z"/>
+  </g>
+  <path d="M286 116Q290 112 295 116M332 97L334 94" stroke="#fffdf1" stroke-width="4"/>
+  <use href="#twinkle" x="231" y="121"/><use href="#twinkle" transform="translate(207 103) scale(.55)"/>
+  <use href="#twinkle" transform="translate(382 60) scale(1.18)"/><use href="#twinkle" x="567" y="154"/>
+  <use href="#twinkle" transform="translate(553 130) scale(.56)"/><use href="#twinkle" x="446" y="316"/>
+</svg>
