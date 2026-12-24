@@ -33,12 +33,19 @@ STACK = 'habit-stacking-for-beginners'
 WATER = 'water-tracker'
 SHIFTS = 'daily-routine-for-shift-workers'
 KITCHEN = 'kitchen-closing'
+FOREST = 'forest-alternative'
+UNPACK = 'unpack-after-a-trip'
+WINS = 'notice-small-wins'
 EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
 EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
-           WAITING, REPLIES, PAPER, RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, *EPISODES}
+           WAITING, REPLIES, PAPER, RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN,
+           FOREST, UNPACK, WINS, *EPISODES}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    FOREST: ('forestpool', 'tail', '2026-12-24', [STUDY, 'study-without-checking-your-phone', REFOCUS]),
+    UNPACK: ('homecase', 'wave', '2026-12-24', [LAUNDRY, WORKBAG, PAPER]),
+    WINS: ('winflag', 'notes', '2026-12-24', [TRACKER, PROMPTS, STACK]),
     WATER: ('waterlog', 'tail', '2026-12-23', [SIP, BOTTLE, TRACKER]),
     SHIFTS: ('shiftbag', 'notes', '2026-12-23', [DEPARTURE, WORKBAG, RESET]),
     KITCHEN: ('kitchennight', 'wave', '2026-12-23', [DISHES, GROCERY, MORNING]),
@@ -102,6 +109,8 @@ def editions(legacy):
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
             next_up = {NIGHTSTAND:BEDTIME, PAPER:TEN_MINUTES, WAITING:LUNCH,
+                       'study-without-checking-your-phone':FOREST, LAUNDRY:UNPACK,
+                       'restart-a-habit-after-a-break':WINS,
                        RESET:SHIFTS, GROCERY:KITCHEN, STACK:WATER,
                        TEN_MINUTES:RESET, LUNCH:GROCERY, SIP:STACK,
                        WORKBAG:WAITING, 'start-a-task-when-overwhelmed':REPLIES, GUESTS:PAPER,
@@ -188,6 +197,9 @@ def print_lines(title, labels):
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    FOREST: ('My two focus sessions', ['Task and time for each round', 'Forest · work finished and detours', 'Pupwell · work finished and detours']),
+    UNPACK: ('My unpacking plan', ['Damp items and where they’re drying', 'Things I need in the morning', 'When I’ll finish and who can help']),
+    WINS: ('One win I want to keep', ['What I did', 'The part that took effort', 'How I’ll celebrate']),
     WATER: ('My paper water log', ['Date and time range', 'Amounts and units', 'Total and any estimates']),
     SHIFTS: ('My next shift', ['Start and end with dates', 'Get ready and leave by', 'When I get home']),
     KITCHEN: ('Tonight’s kitchen notes', ['First thing to make tomorrow', 'Food saved and where', 'Who will finish what and when']),
@@ -215,7 +227,7 @@ WORKSHEETS = {
 
 def personal_sheet(p, subtitle):
     title, labels = WORKSHEETS[p['key']]
-    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN}
+    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS}
              else '<input type="text" maxlength="90" autocomplete="off">')
     fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
@@ -267,8 +279,8 @@ def article(p,pages):
     label = e(p['topic'])
     if p.get('episode'):
         label = f'<a class="series-link" href="{HUBS[lang]}#puppy-explains">{label}</a>'
-    target = {STUDY:'study-clock', FINCH:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
-    table = '<section class="feature-table" id="comparison"><h2>'+t['table']+'</h2>'+comparison(p)+'</section>' if p['key']==FINCH else ''
+    target = {STUDY:'study-clock', FINCH:'comparison', FOREST:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
+    table = '<section class="feature-table" id="comparison"><h2>'+t['table']+'</h2>'+comparison(p)+'</section>' if target=='comparison' else ''
     return f'''<nav class="crumb" aria-label="{t['crumb']}"><a href="/{lang}/">{home}</a> / <a href="{HUBS[lang]}">{library}</a></nav>
     <article class="story edition story-{p['scene']}">
       <header class="story-intro"><div>

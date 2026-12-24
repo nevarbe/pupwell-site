@@ -42,7 +42,7 @@ try {
    await p.goto(base+hub);
    const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
    const list=paths;
-   assert.ok(list.length>=(lang==='en'?34:11));
+   assert.ok(list.length>=(lang==='en'?37:11));
    await p.fill('#query','finch');
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('#clear-search');
@@ -125,6 +125,7 @@ try {
      }
      if(episode || ['/en/checklists/weekly-reset/','/en/guides/grocery-list-without-a-meal-plan/','/en/guides/habit-stacking-for-beginners/',
          '/en/tools/water-tracker/','/en/guides/daily-routine-for-shift-workers/','/en/checklists/kitchen-closing/',
+         '/en/compare/forest-alternative/','/en/guides/unpack-after-a-trip/','/en/guides/notice-small-wins/',
          '/en/guides/clear-a-cluttered-nightstand/','/en/guides/pack-your-work-bag-the-night-before/','/en/guides/five-minute-guest-reset/',
          '/en/guides/adhd-waiting-mode-before-appointments/','/en/guides/adhd-forgetting-to-reply-to-texts/','/en/guides/adhd-paper-clutter/'].includes(path)){
        const notes=p.locator('.sheet-notes');

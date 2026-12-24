@@ -2,6 +2,9 @@
 .scene-waterlog .layer-1{width:42%;left:1%;bottom:4%}
 .scene-shiftbag .layer-1{width:41%;left:1.5%;bottom:5%}
 .scene-kitchennight .layer-1{width:42%;right:1%;bottom:1%;transform:scaleX(-1)}
+.scene-forestpool .layer-1{width:40%;left:2%;bottom:3%}
+.scene-homecase .layer-1{width:42%;left:1%;bottom:1%}
+.scene-winflag .layer-1{width:43%;left:2%;bottom:1%}
 .story-waterlog{--wash:#d6f3ff;--accent:#125377}
 .story-shiftbag{--wash:#eae5ff;--accent:#52437c}
 .story-kitchennight{--wash:#ffead4;--accent:#794021}
