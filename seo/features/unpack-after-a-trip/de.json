@@ -1,0 +1,86 @@
+{
+  "slug": "koffer-auspacken-nach-der-reise",
+  "kind": "guides",
+  "title": "Nach der Reise den Koffer in zwei Etappen auspacken",
+  "metaTitle": "Nach der Reise den Koffer in zwei Etappen auspacken",
+  "keyword": "Koffer auspacken nach dem Urlaub",
+  "description": "Hol zuerst Essen, feuchte Wäsche und ausgelaufene Flaschen heraus. Leg alles für die Nacht und den nächsten Morgen bereit.",
+  "topic": "Wieder zu Hause",
+  "action": "Packliste öffnen",
+  "jump": [
+    [
+      "Welche Tasche zuerst?",
+      0
+    ],
+    [
+      "Die zweite Runde",
+      3
+    ],
+    [
+      "Die letzte Tour",
+      5
+    ]
+  ],
+  "intro": "Hol zuerst Essen, feuchte Wäsche und ausgelaufene Flaschen heraus. Leg alles für die Nacht und den nächsten Morgen bereit. Für den trockenen Rest verabredest du mit dir eine zweite Runde.",
+  "sections": [
+    {
+      "heading": "Welche Tasche zuerst?",
+      "body": "Der große Koffer steht im Flur, der Joghurt steckt im kleinen Rucksack. Fang mit dem Rucksack an. Zähl kurz durch, was mit nach Hause gekommen ist. Denk an die Kühltasche im Auto und den Beutel, den dir jemand am Bahnhof in die Hand gedrückt hat.\n\nLass das Bett frei. Stell eine leere Stofftasche für die Runde durch die Wohnung bereit. Wenn im Flur wenig Platz ist, öffne den Reißverschluss nur ein Stück und hol die Packwürfel einzeln heraus."
+    },
+    {
+      "heading": "Was kann auslaufen?",
+      "body": "Prüfe die zuletzt gepackten Fächer. Im Schuh steckt vielleicht noch eine nasse Socke, im Plastikbeutel die Badehose. Häng beides auf oder gib es direkt in die Wäsche. Taste unter dem Kulturbeutel nach feuchten Stellen. Ist Shampoo ausgelaufen, prüfe auch das Fach auf der anderen Seite der Trennwand.\n\nBring Trinkbecher und Dosen in die Küche. Nimm die Deckel ab. Feuchte Kofferfächer bleiben leer und offen, bis auch das Futter trocken ist."
+    },
+    {
+      "heading": "Ein Probelauf für morgen",
+      "body": "Geh den Heimweg rückwärts durch. In welcher Jacke steckt die Fahrkarte? Hast du die Bankkarte in die Handyhülle geschoben? Bring Ausweis und Wertsachen an ihren sicheren Platz. Sammle Belege für die Reisekosten in einer Mappe.\n\nStell dich mit deiner Alltagstasche an die Tür. Könntest du jetzt das Rad aufschließen und ins Büro kommen? Steck den Dienstausweis ein. Leg Zahnbürste und Brille ins Bad, schließ das Ladekabel an und such Kleidung für den ersten Termin heraus."
+    },
+    {
+      "heading": "Die zweite Runde",
+      "body": "Nach dem Frühstück bringst du unbenutzte Kleidung im Packwürfel direkt zur Kommode. Häng das Jackett auf. Trenne Dinge zum Lüften von der Schmutzwäsche und schau beim Ausrollen nach Gürteln und zerbrechlichen Mitbringseln.\n\nWelche saubere Kleidung geht zuerst aus? Die Strandtücher nehmen viel Platz ein, aber vielleicht brauchst du das Hemd morgen. Plane die erste Wäsche nach Pflegeetikett und Trockenzeit. Musst du gleich weg, leg die Ladung bereit und entscheide, wann du Zeit zum Aufhängen hast."
+    },
+    {
+      "heading": "Ein Beispiel für drei",
+      "body": "Um 21 Uhr kommen zwei Erwachsene und ein Kind heim. Eine Person hängt die Badesachen auf, die andere leert Brotdosen und sucht Schlüssel. Das Kind holt Schlafanzug und Kuscheltier. Auf dem Blatt steht „Badesachen über der Wanne. Schulheft im grünen Rucksack. Nach dem Frühstück nimmt Alex die Wäsche, ich den Koffer.“\n\nAm Morgen fehlt nur noch das geliehene Ladegerät. Beide haben gedacht, der andere hätte es eingepackt. Die gemeinsame Kontrolle des flachen Vorderfachs spart eine Nachricht ans Hotel."
+    },
+    {
+      "heading": "Die letzte Tour",
+      "body": "Geh mit der Stofftasche einmal durch die Wohnung. Kabel zum Schreibtisch, Pflegeprodukte ins Bad, Buch ins Regal. Schreib auf ein Geschenk, für wen es ist und wann ihr euch seht. Wenn du bald wieder fährst, sammle reine Reiseartikel in einem trockenen Beutel. Notiere, was bis dahin noch zu Hause gebraucht wird.\n\nSchau unter die Gurte und in alle Seitentaschen. Entferne alte Gepäckanhänger. Prüfe Rollen und Griff und räum den trockenen Koffer weg. Steht er schon seit Wochen leer da? Sieh zuerst nach, was seinen Platz im Schrank belegt."
+    }
+  ],
+  "steps": [
+    "Auch Rucksack und Stoffbeutel prüfen.",
+    "Nasses aufhängen und Lebensmittel herausnehmen.",
+    "Schlüssel und Papiere zurücklegen.",
+    "Bad und Kleidung für morgen vorbereiten.",
+    "Wäsche sortieren und Kleinteile verteilen.",
+    "Alle Fächer prüfen und den trockenen Koffer verstauen."
+  ],
+  "sheet": [
+    "Mein Auspackplan",
+    [
+      "Was hängt wo zum Trocknen?",
+      "Was brauche ich morgen früh?",
+      "Wann packe ich mit wem fertig aus?"
+    ]
+  ],
+  "tip": "Leg einen leeren Kleiderbügel oben auf die trockenen Sachen. Morgen weißt du gleich, womit du anfangen kannst.",
+  "question": "Darf der Koffer über Nacht stehen bleiben?",
+  "answer": "Ja, wenn alles Dringende herausgenommen ist. Stell ihn so ab, dass nachts niemand darüber stolpert.",
+  "faqs": [
+    {
+      "question": "Und ohne eigene Waschmaschine?",
+      "answer": "Lass Feuchtes trocknen. Stell den Wäschebeutel zusammen mit Waschmittel und Waschkarte für den nächsten freien Termin bereit."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Star Hansen über die Vorbereitung auf die Rückkehr",
+      "url": "https://starhansen.com/travel-tips-how-to-unpack-like-a-pro/"
+    },
+    {
+      "label": "Trips With Tykes über das Auspacken mit Kindern",
+      "url": "https://tripswithtykes.com/unpacking-tips-after-vacation/"
+    }
+  ]
+}

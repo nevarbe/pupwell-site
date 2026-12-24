@@ -1,0 +1,86 @@
+{
+  "slug": "kueche-abends-aufraeumen",
+  "kind": "checklists",
+  "title": "Abends die Küche aufräumen mit Checkliste",
+  "metaTitle": "Abends die Küche aufräumen mit Checkliste",
+  "keyword": "Küche abends aufräumen Checkliste zum Ausdrucken",
+  "description": "Prüfe Herd und Ofen, stell Reste zeitnah kühl und räum das Geschirr weg. Mach dann die Arbeitsflächen sauber und lass Platz für das Frühstück.",
+  "topic": "Feierabend",
+  "action": "Checkliste öffnen",
+  "jump": [
+    [
+      "Herd und Reste",
+      0
+    ],
+    [
+      "Von oben nach unten",
+      2
+    ],
+    [
+      "Die kurze Schlussrunde",
+      4
+    ]
+  ],
+  "intro": "Prüfe Herd und Ofen, stell Reste zeitnah kühl und räum das Geschirr weg. Mach dann die Arbeitsflächen sauber und lass Platz für das Frühstück. Wer später isst, sollte wissen, wo die Portion steht.",
+  "sections": [
+    {
+      "heading": "Herd und Reste",
+      "body": "Beginne bei den Reglern der benutzten Kochfelder und des Backofens. Ist noch etwas auf dem Herd, bleib beim Kochen und klär, wer sich darum kümmert. Erst wenn tatsächlich alles aus ist, setzt du das Häkchen.\n\nTeile Reste in passende flache Behälter auf und stell verderbliche Speisen zeitnah in den Kühlschrank. Schreib Inhalt und Datum auf den Deckel. Wenn eine Portion morgen mit ins Büro soll, pack sie gleich getrennt ein."
+    },
+    {
+      "heading": "Was brauchst du früh?",
+      "body": "Stell dir vor, du betrittst morgen die Küche. Für den Kaffee unterwegs brauchst du Becher, Deckel und den kleinen Schieber. Such alle Teile zusammen. Schau vor dem Einräumen in die Maschine. Vielleicht liegt dort noch das saubere Sieb.\n\nSpül bei wenig Platz portionsweise. Fang mit der großen Schüssel an, unter der sich das Besteck sammelt. In einer schmalen Küche kann eine Person am Tisch abräumen, während die andere an der Spüle bleibt."
+    },
+    {
+      "heading": "Von oben nach unten",
+      "body": "Bring zuerst Gläser und Teller vom Tisch. Entferne Krümel und reinige die benutzten Flächen. Achte auf Griffe, die du mit klebrigen Händen angefasst hast. Halte dich beim Kochfeld an die Pflegehinweise des Herstellers.\n\nLeer das Sieb der Spüle, wisch Wasser am Rand auf und schau zuletzt auf den Boden. Geh den Weg vom Kühlschrank zum Tisch ab. Siehst du noch eine Pfütze oder liegen dort Nudeln, die jemand verteilen würde?"
+    },
+    {
+      "heading": "Wenn jemand später isst",
+      "body": "Ein Beispiel für das Blatt. „Morgen Müsli, Schale und Löffel im Regal. Toms Auflauf im Kühlschrank vorne links. Tom spült nach dem Essen die letzte Form.“ Jetzt weiß auch die Person, die erst um zehn heimkommt, was noch offen ist.\n\nWer sich vor dem Schlafengehen ein Brot macht, kann Brett und Messer direkt spülen und die Krümel wegwischen. Die ganze Liste muss dafür niemand noch einmal durchgehen."
+    },
+    {
+      "heading": "Die kurze Schlussrunde",
+      "body": "Wenn die Zeit knapp wird, prüfe zuerst die Geräte, kümmere dich um verderbliche Lebensmittel und beseitige verschüttete Flüssigkeiten. Klär konkret, wer das restliche Geschirr übernimmt. Wenn du allein bist, such dir den nächsten realistischen Zeitpunkt aus.\n\nProbier den ersten Handgriff für morgen. Lässt sich das Brett neben die Kaffeemaschine legen? Falls dort jeden Abend die Post landet, gib ihr einen anderen Platz. So wird die nächste Runde kürzer."
+    }
+  ],
+  "steps": [
+    "Herd und Ofen kontrollieren.",
+    "Reste kühl stellen und beschriften.",
+    "Geschirr spülen oder einräumen.",
+    "Tisch und Arbeitsfläche reinigen.",
+    "Spüle leeren und Boden prüfen.",
+    "Platz fürs Frühstück schaffen."
+  ],
+  "sheet": [
+    "Heute Abend in der Küche",
+    [
+      "Was mache ich morgen zuerst?",
+      "Welche Portion steht wo?",
+      "Wer erledigt was und wann?"
+    ]
+  ],
+  "tip": "Wenn jemand später isst, schreib die Farbe des Deckels dazu. „Suppe vorne links, blauer Deckel“ erspart die Suche zwischen gleichen Dosen.",
+  "question": "Was mache ich ohne Spülmaschine?",
+  "answer": "Spül zuerst das sperrige Teil, das den Abfluss verdeckt. Räume die Abtropffläche frei, bevor du den nächsten Schwung beginnst.",
+  "faqs": [
+    {
+      "question": "Was bleibt fürs Wochenende?",
+      "answer": "Schubladen sortieren und Schränke auswischen kannst du getrennt planen. Für heute reicht eine benutzbare Küche."
+    }
+  ],
+  "sources": [
+    {
+      "label": "US-Feuerwehrbehörde zur Sicherheit beim Kochen",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/"
+    },
+    {
+      "label": "FoodSafety.gov zu Reinigung und Kühlung",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety"
+    },
+    {
+      "label": "FoodSafety.gov zur Aufbewahrung von Resten",
+      "url": "https://www.foodsafety.gov/blog/leftovers-gift-keeps-giving"
+    }
+  ]
+}

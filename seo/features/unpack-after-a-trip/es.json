@@ -1,0 +1,86 @@
+{
+  "slug": "como-deshacer-la-maleta-al-volver",
+  "kind": "guides",
+  "title": "Cómo deshacer la maleta si llegas tarde a casa",
+  "metaTitle": "Cómo deshacer la maleta si llegas tarde a casa",
+  "keyword": "cómo deshacer la maleta después de un viaje",
+  "description": "Saca primero la comida, la ropa húmeda y los envases que goteen. Prepara lo necesario para dormir y salir mañana.",
+  "topic": "Vuelta a casa",
+  "action": "Abrir la lista",
+  "jump": [
+    [
+      "¿Por dónde empiezo?",
+      0
+    ],
+    [
+      "La segunda vuelta",
+      3
+    ],
+    [
+      "Los últimos objetos",
+      5
+    ]
+  ],
+  "intro": "Saca primero la comida, la ropa húmeda y los envases que goteen. Prepara lo necesario para dormir y salir mañana. El resto puede esperar a un momento concreto del día siguiente.",
+  "sections": [
+    {
+      "heading": "¿Por dónde empiezo?",
+      "body": "La maleta grande ocupa el recibidor, pero el yogur está en el bolsillo de la mochila. Empieza por la mochila. Cuenta los bultos, incluida la bolsa que te dieron al despedirte y la nevera portátil del coche.\n\nDeja la cama libre para poder acostarte cuando quieras. Busca una bolsa de tela vacía para repartir cosas por la casa. Si apenas hay espacio para abrir la maleta, saca un organizador cada vez y vacíalo antes de abrir el siguiente."
+    },
+    {
+      "heading": "Lo que puede mojar el resto",
+      "body": "Mira en los últimos bolsillos que llenaste. Puede quedar un bañador en una bolsa de plástico o un calcetín húmedo dentro de una zapatilla. Tiéndelos o llévalos a lavar. Palpa el forro debajo del neceser. Si se ha abierto un bote, revisa también el otro lado del separador.\n\nLleva los recipientes de comida a la cocina. Separa la tapa del vaso de viaje antes de fregarlo. Si un compartimento está húmedo, vacíalo y deja que se seque por completo."
+    },
+    {
+      "heading": "Ensaya la salida de mañana",
+      "body": "Recorre mentalmente el camino de vuelta en sentido inverso. ¿En qué bolsillo metiste las llaves al entrar? ¿Dejaste la tarjeta en la funda del móvil? Guarda los documentos en su sitio habitual y junta los recibos de trabajo en una carpeta.\n\nCoge tu bolso de diario y acércate a la puerta. ¿Podrías pagar el autobús y entrar en la oficina? Prepara la tarjeta de acceso. Deja el cepillo en el baño, enchufa el cargador y busca ropa limpia para la primera cita."
+    },
+    {
+      "heading": "La segunda vuelta",
+      "body": "Después de desayunar lleva la ropa sin usar directamente a los cajones. Cuelga la chaqueta y separa las prendas que solo necesitan airearse. Desenrolla cada camiseta con cuidado por si envolviste un recuerdo frágil. Vacía los bolsillos antes de preparar la colada.\n\nDecide qué necesitas primero. Quizá las toallas ocupen media maleta, pero para mañana te urge la camisa. Comprueba las etiquetas y cuenta el tiempo de secado. Si tienes que salir enseguida, deja la carga preparada y decide cuándo podrás tenderla."
+    },
+    {
+      "heading": "Un ejemplo en familia",
+      "body": "Son las nueve y volvéis con una maleta, dos mochilas y una bolsa de piscina. Una persona tiende los bañadores, otra vacía los táperes y busca las llaves. La pequeña saca el pijama y el peluche.\n\nLa ficha queda así. «Bañadores sobre la bañera. Carpeta del cole en la mochila verde. Después de desayunar, Dani pone la lavadora y yo vacío la maleta». Por la mañana falta un cargador prestado. Al revisar juntos el bolsillo plano de delante aparece enseguida."
+    },
+    {
+      "heading": "Los últimos objetos",
+      "body": "Con la bolsa de tela haz un solo recorrido. Deja los auriculares en el escritorio, los productos de aseo en el baño y el libro en la estantería. Pon el nombre de quien recibirá cada regalo y la fecha en que os veréis. Si sales de nuevo enseguida, guarda aparte los accesorios de viaje y apunta qué falta añadir.\n\nMira bajo las correas, detrás del portátil y dentro de los zapatos. Quita las etiquetas antiguas y comprueba las ruedas. Cuando todo esté seco, guarda la maleta. Si lleva semanas vacía en el pasillo, empieza por liberar su hueco en el armario."
+    }
+  ],
+  "steps": [
+    "Revisa todas las bolsas y mochilas.",
+    "Aparta comida, líquidos y ropa mojada.",
+    "Guarda documentos, llaves y objetos de valor.",
+    "Prepara el baño y la ropa de mañana.",
+    "Separa la colada y reparte el resto por habitaciones.",
+    "Comprueba los bolsillos y guarda la maleta seca."
+  ],
+  "sheet": [
+    "Mi plan para deshacer la maleta",
+    [
+      "Qué está secándose y dónde",
+      "Qué necesito por la mañana",
+      "Cuándo terminaré y con quién"
+    ]
+  ],
+  "tip": "Deja una percha encima de la ropa seca. Mañana sabrás por qué prenda empezar.",
+  "question": "¿Puedo dejar la maleta hasta mañana?",
+  "answer": "Sí. Saca primero lo urgente y deja la maleta apartada del paso. Si el forro se ha mojado, deja abierto el compartimento vacío.",
+  "faqs": [
+    {
+      "question": "¿Y si voy a la lavandería?",
+      "answer": "Deja secar la ropa húmeda. Prepara la bolsa, el detergente y el medio de pago para tu próxima visita."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Star Hansen sobre cómo preparar la vuelta",
+      "url": "https://starhansen.com/travel-tips-how-to-unpack-like-a-pro/"
+    },
+    {
+      "label": "Trips With Tykes sobre la vuelta en familia",
+      "url": "https://tripswithtykes.com/unpacking-tips-after-vacation/"
+    }
+  ]
+}

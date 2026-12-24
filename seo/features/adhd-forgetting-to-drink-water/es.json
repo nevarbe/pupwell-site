@@ -1,0 +1,89 @@
+{
+  "slug": "tdah-se-me-olvida-beber-agua",
+  "kind": "guides",
+  "title": "TDAH y olvidarse de beber agua durante el día",
+  "metaTitle": "TDAH y olvidarse de beber agua durante el día",
+  "keyword": "tengo TDAH y se me olvida beber agua",
+  "description": "Deja el agua donde suelas tener las manos libres un momento. Elige una pausa fácil de reconocer y piensa cómo volverá el vaso vacío al sitio donde lo llenas.",
+  "topic": "Puppy Explains",
+  "action": "Planear el próximo sorbo",
+  "jump": [
+    [
+      "Doce pasos hasta la cocina",
+      0
+    ],
+    [
+      "Un recordatorio concreto",
+      3
+    ],
+    [
+      "La próxima vez que la encuentres llena",
+      5
+    ]
+  ],
+  "intro": "Deja el agua donde suelas tener las manos libres un momento. Elige una pausa fácil de reconocer y piensa cómo volverá el vaso vacío al sitio donde lo llenas.",
+  "sections": [
+    {
+      "heading": "Doce pasos hasta la cocina",
+      "body": "Puppy tiene sed. La cocina está a doce pasos. Primero termina una frase, abre un mensaje y busca el cargador. Una hora después, el vaso sigue vacío junto al teclado. ¿En qué momento se perdió la idea de ir a por agua?\n\nRepasa la última vez que te pasó. ¿Te acordaste cuando no podías levantarte? ¿Tenías la botella al lado pero necesitabas las dos manos para abrir el tapón? Cada caso te da una pista distinta."
+    },
+    {
+      "heading": "En cuanto termine esto",
+      "body": "Si te acuerdas del agua a mitad de un párrafo, deja una señal para volver. Escribe en el margen «comprobar el dato de mayo». Así puedes ir a la cocina sin tener que recordar todo lo que estabas pensando.\n\nSi una tarea siempre enlaza con otra, aprovecha la transición. Termina la llamada, deja los auriculares y coge el vaso antes de abrir la siguiente ventana."
+    },
+    {
+      "heading": "Son las cinco y sigue llena",
+      "body": "Sigue el recorrido de la botella. Quizá viaja en la mochila por la mañana y vuelve dentro de ella por la tarde. Prueba a sacarla al mismo tiempo que el portátil y déjala sobre una superficie estable, separada del equipo.\n\nSi la ves todo el tiempo y aun así no te apetece usarla, cambia una cosa. Prueba una abertura distinta, un vaso que te guste o el agua a otra temperatura. Observa qué ocurre antes de añadir otro aviso."
+    },
+    {
+      "heading": "Un recordatorio concreto",
+      "body": "Un aviso que dice «¡Agua!» en mitad de una reunión se descarta enseguida. Prueba «Al colgar, lleva el vaso a la cocina». Elige un momento en que puedas hacerlo. Si siempre estás en otra sala cuando suena, cambia la ocasión.\n\nUna ficha rellena podría decir «Después de la primera reunión. Vaso en la mesita de la izquierda. Llevarlo al salir a comer». Ensaya también el recorrido de vuelta con el vaso vacío."
+    },
+    {
+      "heading": "Si no puedes entrar con agua",
+      "body": "En algunos lugares de trabajo las bebidas se quedan fuera. Busca un sitio permitido de camino a tu descanso, como una taquilla en la sala común. Asocia coger la botella con algo que ya hagas allí, por ejemplo abrir la bolsa del almuerzo.\n\nSi cambias mucho de sala, quizá te convenga una botella que cierre bien en el bolsillo exterior de la mochila. Localiza dónde puedes rellenarla en tu recorrido habitual."
+    },
+    {
+      "heading": "La próxima vez que la encuentres llena",
+      "body": "Aprovecha ese momento para responder una pregunta. ¿Qué pasó entre pensar en beber y poder hacerlo? Si el agua quedaba lejos, cambia el sitio. Si el vaso estaba vacío, cambia el recorrido de vuelta. Si el sonido te molestó, prueba una señal visual.\n\nPara la siguiente ronda basta con un intento. Puedes dejar la ficha a un lado o rellenarla de nuevo para un día con horarios distintos."
+    }
+  ],
+  "steps": [
+    "Elige una pausa breve.",
+    "Busca un vaso que te resulte cómodo.",
+    "Ponlo en un lugar estable y accesible.",
+    "Prueba a beber en esa pausa.",
+    "Decide cómo llevarás el vaso al fregadero."
+  ],
+  "sheet": [
+    "Mi próximo sorbo",
+    [
+      "Una pausa que ya hago",
+      "Dónde dejaré la bebida",
+      "Cómo volveré a llenarla"
+    ]
+  ],
+  "tip": "Siéntate en tu sitio habitual y busca la botella con la mirada. Detrás del monitor puede estar a un palmo de tu mano y pasar toda la tarde fuera de tu vista.",
+  "question": "¿Cuánta agua necesito?",
+  "answer": "Las necesidades varían. Esta ficha sirve para recordar el momento de beber. Si tienes una pauta personal, sigue las indicaciones de tu equipo sanitario.",
+  "faqs": [
+    {
+      "question": "¿Qué hago si se me pasa la pausa?",
+      "answer": "Prueba en la siguiente ocasión que te venga bien. No tienes que recuperar cada aviso que hayas dejado pasar."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Fundación CNTW del NHS sobre el TDAH y acordarse de beber",
+      "url": "https://www.cntw.nhs.uk/wp-content/uploads/2025/09/Supporting-nutrition-in-those-with-ADHD.pdf#page=7"
+    },
+    {
+      "label": "CDC sobre las necesidades individuales de agua",
+      "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html"
+    },
+    {
+      "label": "NIMH sobre el TDAH en adultos",
+      "url": "https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know"
+    }
+  ]
+}

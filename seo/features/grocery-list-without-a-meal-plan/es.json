@@ -1,0 +1,86 @@
+{
+  "slug": "lista-de-la-compra-sin-menu",
+  "kind": "guides",
+  "title": "Cómo hacer la lista de la compra sin un menú semanal",
+  "metaTitle": "Cómo hacer la lista de la compra sin un menú semanal",
+  "keyword": "hacer la lista de la compra sin planificar menús",
+  "description": "Cuenta las comidas y las personas que estarán en casa. Revisa las existencias y escoge ingredientes que combinen de varias formas.",
+  "topic": "La compra",
+  "action": "Hacer mi lista",
+  "jump": [
+    [
+      "Empieza por un ingrediente",
+      0
+    ],
+    [
+      "Desayunos y comidas fuera",
+      3
+    ],
+    [
+      "Reutiliza el recibo",
+      5
+    ]
+  ],
+  "intro": "Cuenta las comidas y las personas que estarán en casa. Revisa las existencias y escoge ingredientes que combinen de varias formas. Apunta solo lo que falta y cuánto necesitas.",
+  "sections": [
+    {
+      "heading": "Empieza por un ingrediente",
+      "body": "Saca la media bolsa de zanahorias del cajón. ¿Cómo te gustan? Quizá crudas con hummus y salteadas con arroz. Ya tienes dos posibilidades sin asignarles una fecha.\n\nComprueba si queda arroz y si el hummus está reservado para el almuerzo de mañana. Añade solo lo que falta. Si encuentras otro ingrediente en la tienda, piensa qué función tendría en esos platos."
+    },
+    {
+      "heading": "¿Cuántos vais a comer?",
+      "body": "Hasta la próxima compra quedan tres cenas. Dos noches seréis dos y una noche cenarás a solas. Eso suma cinco raciones. Si quieres llevarte una al trabajo, cuenta seis.\n\nMira en la nevera, el congelador y la despensa. Separa lo que ya tenga un destino. De poco sirve encontrar seis tortillas de trigo si tu compañera de piso cuenta con ellas para mañana."
+    },
+    {
+      "heading": "Una lista para dos",
+      "body": "En casa hay arroz, zanahorias, aceite y especias. Una posible compra son seis tortillas pequeñas, dos botes de alubias, un pepino, un yogur natural grande y dos pimientos. Ajusta las cantidades al apetito y al tamaño de los envases.\n\nSaltea el arroz con alubias y pimiento. Prepara una salsa de yogur y pepino para las tortillas rellenas. La noche que cenes a solas, combina lo que quede con tiras de zanahoria en un cuenco. Puedes decidir el orden al llegar."
+    },
+    {
+      "heading": "Desayunos y comidas fuera",
+      "body": "Imagina que abres el armario mañana. ¿Hay pan y algo para untar? ¿Quién necesita llevarse una merienda? Si preparas comida para el trabajo, comprueba si tienes recipiente y dónde refrigerarla cuando haga falta.\n\nReserva una posibilidad para la noche en que no puedas cocinar. Quizá con el pan, el hummus y el pepino que ya has incluido tengas suficiente."
+    },
+    {
+      "heading": "Cambios en la tienda",
+      "body": "Si no encuentras pimientos, ¿para qué los querías? Para dar un toque crujiente a las tortillas puedes usar más zanahoria. Para el arroz quizá te vengan bien unas verduras congeladas. Antes de aprovechar una oferta grande, comprueba que haya sitio y que vayas a usarlas.\n\nSi el carro se pasa de presupuesto, busca productos que cumplan la misma función. Puedes prescindir de una segunda salsa si ya tienes la de yogur. Compara el precio de la cantidad que aprovecharás."
+    },
+    {
+      "heading": "Reutiliza el recibo",
+      "body": "Antes de la siguiente compra marca en el recibo qué se terminó primero, qué sobró y qué tuviste que comprar a mitad de semana. Traslada esas notas a las cantidades de la ficha.\n\nSi cambia un turno, basta con ajustar las raciones. El arroz y las tortillas siguen siendo opciones. Puedes imprimir otra copia en blanco y actualizarla cada vez que cambien los planes."
+    }
+  ],
+  "steps": [
+    "Cuenta las raciones.",
+    "Mira la nevera, el congelador y la despensa.",
+    "Separa lo que ya tiene dueño.",
+    "Elige ingredientes que puedas combinar.",
+    "Revisa desayunos, tentempiés y una opción rápida.",
+    "Añade las cantidades."
+  ],
+  "sheet": [
+    "Mi lista de la compra",
+    [
+      "Comidas y personas",
+      "Lo que ya tengo",
+      "Qué comprar y cuánto"
+    ]
+  ],
+  "tip": "Haz una foto de la nevera antes de salir. Si en la tienda dudas entre comprar otro paquete o usar el que recuerdas, podrás comprobar si sigue ahí.",
+  "question": "¿Cómo compro para una persona?",
+  "answer": "Elige pocas cosas frescas que te gusten de dos maneras. Decide qué harás con la segunda mitad antes de abrir el paquete.",
+  "faqs": [
+    {
+      "question": "¿Cómo compartimos la lista?",
+      "answer": "Cada persona marca de qué se encarga. Anotad también lo que ya está comprado y para quién se ha reservado."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Universidad de Illinois sobre raciones e ingredientes para varios platos",
+      "url": "https://eat-move-save.extension.illinois.edu/save/make-plan"
+    },
+    {
+      "label": "Universidad Estatal de Iowa sobre existencias y listas reutilizables",
+      "url": "https://spendsmart.extension.iastate.edu/plan/shopping-tools/"
+    }
+  ]
+}

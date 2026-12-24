@@ -1,0 +1,86 @@
+{
+  "slug": "recoger-la-cocina-por-la-noche",
+  "kind": "checklists",
+  "title": "Lista para recoger la cocina por la noche",
+  "metaTitle": "Lista para recoger la cocina por la noche",
+  "keyword": "rutina para dejar la cocina recogida por la noche",
+  "description": "Comprueba que la placa y el horno estén apagados, refrigera las sobras y recoge la vajilla. Limpia las superficies y deja espacio para preparar el desayuno.",
+  "topic": "Después de cenar",
+  "action": "Abrir la lista",
+  "jump": [
+    [
+      "Los fuegos y la comida",
+      0
+    ],
+    [
+      "De la mesa al suelo",
+      2
+    ],
+    [
+      "Si tienes prisa",
+      4
+    ]
+  ],
+  "intro": "Comprueba que la placa y el horno estén apagados, refrigera las sobras y recoge la vajilla. Limpia las superficies y deja espacio para preparar el desayuno. Si alguien cena más tarde, indica dónde está su ración.",
+  "sections": [
+    {
+      "heading": "Los fuegos y la comida",
+      "body": "Empieza por los mandos de los fuegos que has usado y el horno. Si aún se está cocinando algo, quédate pendiente y aclara quién lo va a vigilar. Marca la casilla cuando hayas comprobado que todo está apagado.\n\nReparte las sobras en recipientes poco profundos y refrigera pronto los alimentos perecederos. Escribe qué contienen y la fecha. Si te llevas una ración al trabajo, sepárala ahora de la que va a cenar alguien más tarde."
+    },
+    {
+      "heading": "Piensa en el desayuno",
+      "body": "Para llevarte café necesitas el vaso, la tapa y la pieza pequeña que cierra la abertura. Busca las tres. Mira dentro del lavavajillas antes de meter platos. Quizá el colador que buscas ya esté limpio.\n\nSi tienes poco espacio, friega por tandas. Saca primero la fuente grande que esconde los cubiertos. En una cocina estrecha, una persona puede recoger la mesa mientras la otra trabaja en el fregadero."
+    },
+    {
+      "heading": "De la mesa al suelo",
+      "body": "Retira los vasos y platos que queden. Recoge las migas y limpia las zonas que has utilizado. Revisa los tiradores que tocaste con las manos pegajosas. Para la placa, sigue las instrucciones de limpieza del fabricante.\n\nVacía el filtro del fregadero, seca el borde y al final revisa el suelo. Recorre con la vista el camino desde la nevera hasta la mesa. Es fácil pasar por alto un charco o un trocito de pasta debajo de una silla."
+    },
+    {
+      "heading": "Cuando se cena por turnos",
+      "body": "Una ficha rellena podría decir «Mañana, cereales. Cuenco y cuchara en el estante. Lasaña de Leo en la nevera, delante a la izquierda. Leo lava la fuente al terminar». Así nadie tiene que adivinar qué queda pendiente al llegar a las diez.\n\nSi alguien se prepara una tostada después, basta con limpiar la tabla, el cuchillo y las migas. Puede dejar la zona como la encontró sin repetir toda la lista."
+    },
+    {
+      "heading": "Si tienes prisa",
+      "body": "Comprueba los aparatos, guarda la comida perecedera y seca los derrames. Acuerda quién se ocupa de los platos que queden. Si vives sin compañía, decide cuándo tendrás un rato para terminarlos.\n\nEnsaya el primer gesto de mañana. ¿Cabe la tabla junto a la cafetera? Si todas las noches se acumulan cartas ahí, busca otro lugar para el correo. En la próxima copia puedes apuntar qué te ahorró trabajo."
+    }
+  ],
+  "steps": [
+    "Comprueba la placa y el horno.",
+    "Refrigera las sobras y ponles fecha.",
+    "Friega o carga el lavavajillas.",
+    "Limpia la mesa y la encimera.",
+    "Despeja el fregadero y revisa el suelo.",
+    "Haz sitio para el desayuno."
+  ],
+  "sheet": [
+    "Notas para esta noche",
+    [
+      "Qué prepararé primero mañana",
+      "Qué guardé y dónde",
+      "Quién termina cada tarea y cuándo"
+    ]
+  ],
+  "tip": "Añade el color de la tapa a la nota. «Sopa delante a la izquierda, tapa azul» evita abrir tres recipientes parecidos.",
+  "question": "¿Cómo lo hago sin lavavajillas?",
+  "answer": "Empieza por la pieza grande que tapa el desagüe. Vacía el escurridor antes de pasar a la siguiente tanda.",
+  "faqs": [
+    {
+      "question": "¿Qué puedo dejar para otro día?",
+      "answer": "Ordenar cajones o limpiar los armarios por dentro puede tener su propio momento. Esta noche céntrate en lo que acabas de usar."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Administración de Incendios de EE. UU. sobre la cocina",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/"
+    },
+    {
+      "label": "FoodSafety.gov sobre limpieza y refrigeración",
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety"
+    },
+    {
+      "label": "FoodSafety.gov sobre conservación de sobras",
+      "url": "https://www.foodsafety.gov/blog/leftovers-gift-keeps-giving"
+    }
+  ]
+}

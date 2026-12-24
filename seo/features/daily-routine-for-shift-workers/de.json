@@ -1,0 +1,77 @@
+{
+  "slug": "tagesablauf-bei-schichtarbeit",
+  "kind": "guides",
+  "title": "Ein Tagesablauf für Früh-, Spät- und Nachtschicht",
+  "metaTitle": "Ein Tagesablauf für Früh-, Spät- und Nachtschicht",
+  "keyword": "Tagesablauf bei Schichtarbeit planen",
+  "description": "Rechne vom Dienstbeginn zurück, wann du losmusst und wann du dich fertig machst. Verknüpfe kleine Aufgaben mit dem Aufbruch und der Heimkehr.",
+  "topic": "Schichtarbeit",
+  "action": "Schicht planen",
+  "jump": [
+    [
+      "Vom Arbeitsplatz aus rechnen",
+      0
+    ],
+    [
+      "Spätdienst von 15 bis 23 Uhr",
+      2
+    ],
+    [
+      "Wenn jemand tauscht",
+      4
+    ]
+  ],
+  "intro": "Rechne vom Dienstbeginn zurück, wann du losmusst und wann du dich fertig machst. Verknüpfe kleine Aufgaben mit dem Aufbruch und der Heimkehr. Bei Nachtdienst gehören beide Daten aufs Blatt.",
+  "sections": [
+    {
+      "heading": "Vom Arbeitsplatz aus rechnen",
+      "body": "Eine Schicht beginnt um sieben am Arbeitsplatz. Der Bus hält zwar vor dem Gebäude, aber bis zum Spind und von dort zur Übergabe vergehen noch zehn Minuten. Schreib zuerst auf, wo du zum Dienstbeginn sein musst. Geh dann jede Station rückwärts durch.\n\nFür 25 Minuten Fahrt und zehn Minuten im Gebäude musst du spätestens um 6.25 Uhr los. Brauchst du zu Hause 35 Minuten, beginnst du um 5.50 Uhr. Fährt der passende Bus früher, nimm dessen Abfahrtszeit und rechne den Fußweg zur Haltestelle ein."
+    },
+    {
+      "heading": "Frühdienst von 7 bis 15 Uhr",
+      "body": "Leg am Vorabend Ausweis und Schlüssel zusammen. Liegt das Essen im Kühlschrank, klemm eine Notiz an die Schlüssel. Beim ersten Griff am Morgen musst du nichts suchen. Stell die Erinnerung fürs Fertigmachen und eine weitere für den Aufbruch nur dann, wenn dir dieser Übergang leicht entgeht.\n\nNach der Heimkehr kannst du die Dose direkt beim Händewaschen in die Küche bringen. Auch wenn die Übergabe länger dauert, funktioniert dieser Ablauf."
+    },
+    {
+      "heading": "Spätdienst von 15 bis 23 Uhr",
+      "body": "Bei denselben Wegzeiten brauchst du um 14.25 Uhr die Haustür hinter dir. Um 13.50 Uhr beginnt das Fertigmachen. Willst du vorher zeichnen, entscheide schon jetzt, wo die Skizze liegen bleiben kann. Dann musst du beim Klingeln keinen ganzen Tisch wegräumen.\n\nPrüfe die letzte Verbindung nach Hause. Wer holt dich ab, wenn du sie verpasst? Verabredet einen Treffpunkt und wann du Bescheid gibst."
+    },
+    {
+      "heading": "Nachtdienst über zwei Tage",
+      "body": "Trag „Dienstag 19 Uhr bis Mittwoch 7 Uhr“ ein. Markiere den Aufbruch am Dienstag um 18.25 Uhr. Am Mittwochmorgen prüfst du, ob abends eine weitere Nacht folgt. Wenn ja, füll die Tasche mit den Dingen auf, die du verbraucht hast. Nach der letzten Nacht kannst du sie ganz auspacken.\n\nPlane die Rückfahrt für Mittwoch. An Feiertagen oder am Wochenende kann morgens ein anderer Fahrplan gelten als am Abend davor."
+    },
+    {
+      "heading": "Wenn jemand tauscht",
+      "body": "Ändere im Kalender den einzelnen Dienst, falls nur ein Termin betroffen ist. Kontrolliere Wecker, Fahrt, Kinderbetreuung und die Person, die dich abholen wollte. Schick ihr die neue Uhrzeit samt Datum und lass die Absprache bestätigen.\n\nEine verschobene Pause kann bedeuten, dass du dein Buch heute nur kurz aufschlägst. Lass ein Lesezeichen an der Stelle, an der du wieder anfangen willst. Schreib nach der Schicht die tatsächliche Wegzeit auf, bevor du den Plan kopierst."
+    }
+  ],
+  "steps": [
+    "Ort und beide Daten prüfen.",
+    "Weg und Puffer zurückrechnen.",
+    "Erinnerung mit Datum einstellen.",
+    "Einen Handgriff mit dem Aufbruch verbinden.",
+    "Rückweg und Ankommen planen."
+  ],
+  "sheet": [
+    "Meine nächste Schicht",
+    [
+      "Beginn und Ende mit Datum",
+      "Fertigmachen und Aufbruch",
+      "Wenn ich nach Hause komme"
+    ]
+  ],
+  "tip": "Schreib den Wochentag zum Datum. Bei „Mittwoch um 00 Uhr“ siehst du dann gleich, dass du schon Dienstagabend losmusst.",
+  "question": "Was tun bei einer geteilten Schicht?",
+  "answer": "Plane für jeden Teil einen eigenen Aufbruch. Prüfe, ob sich die Heimfahrt dazwischen überhaupt lohnt und was du für beide Teile mitnehmen musst.",
+  "faqs": [
+    {
+      "question": "Wann übe ich eine neue Routine?",
+      "answer": "Teste sie einmal bei einer echten Schicht. Änder dann die Zeit für genau den Abschnitt, bei dem es eng wurde."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Google Kalender-Hilfe zum Bearbeiten eines einzelnen Serientermins",
+      "url": "https://support.google.com/calendar/answer/37115?co=GENIE.Platform%3DDesktop&hl=en"
+    }
+  ]
+}

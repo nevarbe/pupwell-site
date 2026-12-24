@@ -42,7 +42,7 @@ try {
    await p.goto(base+hub);
    const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
    const list=paths;
-   assert.ok(list.length>=(lang==='en'?37:11));
+   assert.ok(list.length>=(lang==='en'?37:lang==='fr'?11:21));
    await p.fill('#query','finch');
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('#clear-search');
@@ -75,7 +75,9 @@ try {
      const menu=await p.locator('.edition-switch a').evaluateAll(nodes=>Object.fromEntries(nodes.map(a=>[a.hreflang,a.pathname])));
      const variants=Object.entries(links).filter(([code])=>code!==lang && code!=='x-default');
      assert.deepEqual(menu,Object.fromEntries(variants.map(([code,url])=>[code,new URL(url).pathname])));
-     assert.ok(variants.length===4 || (variants.length===0 && lang==='en'),path);
+     const fourLanguages=variants.length===3;
+     if(fourLanguages) assert.deepEqual(Object.keys(links).sort(),['de','en','es','ja','x-default'],path);
+     else assert.ok(variants.length===4 || (variants.length===0 && lang==='en'),path);
      if(pairs.has(links.en)) assert.deepEqual(links,pairs.get(links.en));
      else pairs.set(links.en,links);
      visited.add(origin+path);
@@ -121,9 +123,9 @@ try {
      const episode=graph.isPartOf?.name==='Puppy Explains';
      if(episode){
        assert.ok(Number.isInteger(graph.position)&&graph.position>0);
-       assert.equal(await p.getAttribute('.series-link','href'),'/en/resources/#puppy-explains');
+       assert.equal(await p.getAttribute('.series-link','href'),hub+'#puppy-explains');
      }
-     if(episode || ['/en/checklists/weekly-reset/','/en/guides/grocery-list-without-a-meal-plan/','/en/guides/habit-stacking-for-beginners/',
+     if(fourLanguages || episode || ['/en/checklists/weekly-reset/','/en/guides/grocery-list-without-a-meal-plan/','/en/guides/habit-stacking-for-beginners/',
          '/en/tools/water-tracker/','/en/guides/daily-routine-for-shift-workers/','/en/checklists/kitchen-closing/',
          '/en/compare/forest-alternative/','/en/guides/unpack-after-a-trip/','/en/guides/notice-small-wins/',
          '/en/guides/clear-a-cluttered-nightstand/','/en/guides/pack-your-work-bag-the-night-before/','/en/guides/five-minute-guest-reset/',
@@ -134,7 +136,11 @@ try {
        assert.equal(await p.locator('.worksheet-lines').isVisible(),false);
        const words=await p.locator('article .prose section[id^="part-"] p').evaluateAll(nodes=>
          nodes.map(n=>n.innerText).join(' ').trim().split(/\s+/).length);
-       assert.ok(episode ? words>=1500 && words<=2000 : words>=2000,path+' body words '+words);
+       if(lang==='en') assert.ok(episode ? words>=1500 && words<=2000 : words>=2000,path+' body words '+words);
+       else {
+         assert.ok(await p.locator('article .prose section[id^="part-"]').count()>=5,path);
+         assert.ok(!(await notes.innerText()).includes('Your notes stay'),path);
+       }
        await notes.locator('summary').click();
        for(const width of [320,390,960,1280]){
          await p.setViewportSize({width,height:844});
@@ -156,7 +162,7 @@ try {
        await p.click('.board .reset');
        await p.setViewportSize({width:390,height:844});
      }
-     if(path==='/en/tools/water-tracker/'){
+     if(links.en===origin+'/en/tools/water-tracker/'){
        assert.equal(graph['@type'],'WebApplication');
        assert.equal(graph.offers.price,'0');
        const add=async (size,unit)=>{
@@ -170,8 +176,10 @@ try {
          assert.equal(await p.locator('#drink-list li').count(),0);
        }
        await add('250','ml');await add('12','oz');await add('150','ml');
-       assert.equal(await p.textContent('#water-total'),'754.88 mL');
-       assert.equal(await p.textContent('#water-ounces'),'25.53 US fl oz');
+       const decimal=new Intl.NumberFormat(lang,{maximumFractionDigits:2});
+       assert.equal(await p.textContent('#water-total'),decimal.format(754.88)+' mL');
+       assert.equal(await p.textContent('#water-ounces'),decimal.format(25.53)+' US fl oz');
+       if(lang!=='en')assert.notEqual(await p.textContent('#drink-list button'),'Remove');
        await p.emulateMedia({media:'print'});
        assert.equal(await p.locator('#drink-list li:visible').count(),3);
        assert.equal(await p.isVisible('#drink-form'),false);

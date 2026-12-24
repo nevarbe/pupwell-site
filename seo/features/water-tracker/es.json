@@ -1,0 +1,76 @@
+{
+  "slug": "registro-de-agua",
+  "kind": "tools",
+  "title": "Registro de agua diario para calcular e imprimir",
+  "metaTitle": "Registro de agua diario para calcular e imprimir",
+  "keyword": "registro de agua en ml para imprimir",
+  "description": "Registra el agua que bebes en vasos y botellas. Suma mililitros y onzas líquidas de EE. UU., corrige cantidades e imprime tu registro sin crear una cuenta.",
+  "topic": "Agua y medidas",
+  "action": "Registrar agua",
+  "jump": [
+    [
+      "Tu primer registro",
+      0
+    ],
+    [
+      "Combinar dos unidades",
+      2
+    ],
+    [
+      "Corregir e imprimir",
+      4
+    ]
+  ],
+  "intro": "Introduce lo que has bebido en mL o en onzas líquidas de EE. UU. Verás el total en ambas unidades. Puedes empezar a mitad de una botella, sin cuenta ni objetivo diario.",
+  "sections": [
+    {
+      "heading": "Tu primer registro",
+      "body": "Si acabas de beber un vaso de 200 mL, escribe 200, elige mL y pulsa «Añadir al registro». Introduce solo la cifra. Para media onza líquida estadounidense puedes escribir 0,5 y seleccionar US fl oz. Cada cantidad aparece en una línea.\n\nDecide qué intervalo te interesa. Para un viaje en tren, empieza al subir y termina antes de bajar. Anota las horas en la ficha de papel."
+    },
+    {
+      "heading": "Botellas a medias",
+      "body": "A las nueve quedaban 600 mL en la botella. A las once quedan 240 mL. Si no compartiste el agua ni derramaste nada, has bebido 360 mL. La capacidad impresa en la botella solo sirve de referencia inicial si estaba llena.\n\nSi alguien rellena tu vaso antes de que compruebes el nivel, marca la cantidad anterior como aproximada en la ficha. Retoma la cuenta a partir de la siguiente medida conocida."
+    },
+    {
+      "heading": "Combinar dos unidades",
+      "body": "Una onza líquida estadounidense equivale a unos 29,57 mL. Un vaso de 12 US fl oz contiene casi 355 mL. Las onzas líquidas británicas tienen otra equivalencia. Si tienes dudas, busca la medida en mililitros del envase.\n\nPrueba con 250 mL, 12 US fl oz y 150 mL. El resultado es 754,88 mL o 25,53 US fl oz. Son dos maneras de expresar el mismo total. El cálculo conserva los decimales y redondea al mostrar el resultado."
+    },
+    {
+      "heading": "Cambiar de recipiente",
+      "body": "Si pasas 150 mL de la botella al vaso, espera a beberlos. Puedes registrar el vaso y tomar el nivel restante de la botella como nuevo punto de partida. Otra opción es incluir el vaso en el cálculo final de la botella. Usar los dos métodos a la vez duplica la cantidad.\n\nCon hielo, mide el agua antes de servirla. Si queda parte de la bebida y el hielo se ha derretido, apunta una estimación en papel."
+    },
+    {
+      "heading": "Corregir e imprimir",
+      "body": "Si el total te sorprende, revisa las unidades y las filas repetidas. Quita la segunda fila del ejemplo. Deberían quedar 400 mL. Puedes volver a introducir el valor correcto. Para borrar el registro entero tendrás que confirmar la acción.\n\nSi cambias de dispositivo, imprime primero. En el nuevo registro lleva el total anterior una sola vez o copia cada fila por separado. Al acabar la tarde, fíjate en qué momento perdiste la cuenta. Quizá te resulte más fácil comprobar el nivel justo antes de rellenar."
+    }
+  ],
+  "steps": [
+    "Anota el día y la hora de inicio.",
+    "Registra cada cantidad con su unidad.",
+    "Mira cuánto queda antes de rellenar.",
+    "Suma una vez y marca las estimaciones."
+  ],
+  "sheet": [
+    "Mi registro en papel",
+    [
+      "Fecha y periodo",
+      "Cantidades y unidades",
+      "Total y estimaciones"
+    ]
+  ],
+  "tip": "Llena tu vaso favorito hasta donde sueles hacerlo. Vierte el agua en una jarra medidora una vez y apunta cuánto cabe hasta esa altura.",
+  "question": "¿Se guarda para mañana?",
+  "answer": "Los registros se pierden al cerrar o recargar la pestaña. Imprime antes o elige guardar como PDF si tu dispositivo lo permite.",
+  "faqs": [
+    {
+      "question": "¿Cuánto debería beber?",
+      "answer": "La herramienta suma las cantidades que introduces. No calcula un objetivo personal."
+    }
+  ],
+  "sources": [
+    {
+      "label": "NIST sobre la conversión de onzas líquidas estadounidenses a mililitros, apéndice B.8",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+    }
+  ]
+}

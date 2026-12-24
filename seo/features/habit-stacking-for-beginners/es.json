@@ -1,0 +1,86 @@
+{
+  "slug": "encadenar-habitos",
+  "kind": "guides",
+  "title": "Cómo encadenar hábitos con cinco ejemplos",
+  "metaTitle": "Cómo encadenar hábitos con cinco ejemplos",
+  "keyword": "apilamiento de hábitos para principiantes",
+  "description": "Une una acción pequeña a algo que ya haces. Completa la frase «Después de…, voy a…» y ensaya los dos pasos seguidos.",
+  "topic": "Hábitos diarios",
+  "action": "Probar dos pasos",
+  "jump": [
+    [
+      "¿Cómo se encadenan?",
+      0
+    ],
+    [
+      "Cinco ejemplos",
+      3
+    ],
+    [
+      "Cuando cambia el horario",
+      5
+    ]
+  ],
+  "intro": "Une una acción pequeña a algo que ya haces. Completa la frase «Después de…, voy a…» y ensaya los dos pasos seguidos. Elige una acción con un final fácil de reconocer.",
+  "sections": [
+    {
+      "heading": "¿Cómo se encadenan?",
+      "body": "«Leer más» deja abierta la pregunta de cuándo empezar. Prueba «Después de dejar la taza en la mesa del desayuno, voy a leer un párrafo». La taza ya acaba ahí cada mañana. El punto final marca cuándo has cumplido el paso.\n\nPuedes seguir si te apetece. En una mañana con prisas, bastan esas líneas. Esta noche deja el libro con el marcapáginas en la mesa."
+    },
+    {
+      "heading": "Busca una señal visible",
+      "body": "Repasa la mañana de ayer. ¿Qué gesto reconocerías en un vídeo sin sonido? Guardar el cepillo, colgar las llaves o cerrar la puerta del armario son momentos fáciles de distinguir dentro de una rutina larga.\n\nComprueba la frecuencia. Si te preparas té ocho veces al día y solo quieres leer una vez, elige la primera taza del desayuno. Para un hábito semanal, comprueba que la señal llegue cada semana."
+    },
+    {
+      "heading": "Una ficha rellena",
+      "body": "Marta quiere saber por dónde empezar al día siguiente. Escribe «Después de terminar la última llamada», «apuntaré a quién llamar primero mañana» y «papel y bolígrafo junto a los auriculares».\n\nAl ensayarlo descubre que nunca sabe cuál será la última llamada. Cambia la primera línea por «Después de poner a cargar los auriculares». Conserva las otras dos para comprobar si ese cambio basta."
+    },
+    {
+      "heading": "Cinco ejemplos",
+      "body": "Después de cepillarte los dientes, deja preparado el hilo dental. Al soltar la mochila, saca el táper. Cuando abras el portátil, escribe una pregunta para la reunión.\n\nDespués de quitarte los zapatos, cuelga las llaves. Al enchufar el móvil por la noche, guarda las gafas en el estuche. Elige la pareja cuyo primer gesto ya forme parte de tu día."
+    },
+    {
+      "heading": "¿Se te olvida o lo aplazas?",
+      "body": "Repite los dos movimientos en el sitio real. Si dejas la taza y te olvidas del libro, siéntate y comprueba si lo ves desde la silla. Si casi siempre desayunas fuera, busca una señal que te acompañe.\n\nSi ves el libro y aun así lo dejas para luego, prueba con una sola frase o escoge una lectura más ligera. Cambia una cosa cada vez para averiguar qué te ayuda."
+    },
+    {
+      "heading": "Cuando cambia el horario",
+      "body": "Si otra persona recoge la mesa, una señal como «al terminar de recoger» puede desaparecer. Busca un gesto que siga dependiendo de ti, como dejar tu propia taza. Si cambias de turno, coger la bolsa del trabajo puede servirte a distintas horas.\n\nTras varios intentos, pregúntate si recordaste el segundo paso en el lugar adecuado y si pudiste terminarlo allí. Esas dos respuestas te indican qué ajustar la próxima vez."
+    }
+  ],
+  "steps": [
+    "Elige una acción nueva.",
+    "Busca una señal cotidiana.",
+    "Define dónde termina el paso.",
+    "Completa la frase.",
+    "Deja a mano el material.",
+    "Prueba la combinación y ajusta una cosa."
+  ],
+  "sheet": [
+    "Mi primera combinación",
+    [
+      "Después de…",
+      "Voy a…",
+      "Qué dejaré a mano"
+    ]
+  ],
+  "tip": "Si tienes que cruzar la casa dos veces para empezar el segundo paso, prueba a cambiar de sitio lo que necesitas.",
+  "question": "¿Puedo añadir varias acciones?",
+  "answer": "Empieza con una pareja. Añade otro paso cuando sepas en qué momento y lugar te funciona el primero.",
+  "faqs": [
+    {
+      "question": "¿Y el fin de semana?",
+      "answer": "Si la señal desaparece, elige otra para los días libres o reserva la combinación para los días de trabajo."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Stanford Lifestyle Medicine sobre el método Tiny Habits de BJ Fogg",
+      "url": "https://lifestylemedicine.stanford.edu/leading-behavior-scientist-bj-fogg-phd-not-your-traditional-academic/"
+    },
+    {
+      "label": "James Clear sobre cómo elegir una señal cotidiana",
+      "url": "https://jamesclear.com/habit-stacking"
+    }
+  ]
+}

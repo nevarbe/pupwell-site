@@ -1,0 +1,117 @@
+{
+  "slug": "alternativa-a-forest-con-mascota",
+  "kind": "compare",
+  "title": "Forest o Pupwell para estudiar con una mascota",
+  "metaTitle": "Forest o Pupwell para estudiar con una mascota",
+  "keyword": "alternativa a Forest con mascota virtual",
+  "description": "Elige Forest si necesitas bloquear aplicaciones que te distraen. Prueba Pupwell si te apetece estudiar con un perrito en la piscina y tener tus hábitos a mano.",
+  "topic": "Concentración en el iPhone",
+  "action": "Comparar temporizadores",
+  "jump": [
+    [
+      "¿Qué pasó la última vez?",
+      0
+    ],
+    [
+      "Prueba la piscina",
+      3
+    ],
+    [
+      "Decide al día siguiente",
+      6
+    ]
+  ],
+  "intro": "Elige Forest si necesitas bloquear aplicaciones que te distraen. Prueba Pupwell si te apetece estudiar con un perrito en la piscina y tener tus hábitos a mano. Compara dos ratos de trabajo antes de cambiar de aplicación.",
+  "sections": [
+    {
+      "heading": "¿Qué pasó la última vez?",
+      "body": "Ibas a buscar una palabra y acabaste leyendo el chat de clase. Si ese desvío te costó media sesión, conviene probar las restricciones de Forest. Puede que un personaje más simpático te guste mucho y el chat te siga tentando igual.\n\nOtra posibilidad es que ayer acabaras sin problemas y hoy no supieras por dónde retomar el tema. En Pupwell puedes dejar un objetivo como «Repasar las tres tarjetas que fallé». La prueba consiste en ver si mañana esa pista te ayuda a empezar."
+    },
+    {
+      "heading": "Prepara dos rondas",
+      "body": "Divide veinte fichas de vocabulario de dificultad parecida en dos montones. En cada ronda tendrás quince minutos para decir la respuesta en voz alta y clasificar las fichas en dos grupos, las que sabes y las que quieres repetir.\n\nConfigura las aplicaciones de antemano y deja el móvil en el mismo sitio. Echa a suertes el orden. Si repites mañana, invierte los turnos para que la misma aplicación no se lleve siempre la ventaja de empezar con la cabeza despejada."
+    },
+    {
+      "heading": "Planta el primer árbol",
+      "body": "Comprueba qué aplicaciones puedes usar con Deep Focus en tu iPhone. Si vas a necesitar el diccionario, intenta dejarlo accesible. En una sesión estricta, salir antes de tiempo puede hacer que se marchite el árbol.\n\nTraza una raya a la izquierda del papel por cada consulta necesaria y otra a la derecha por cada distracción. Buscar cinco palabras y volver a las fichas puede costarte menos tiempo que abrir una sola notificación."
+    },
+    {
+      "heading": "Prueba la piscina",
+      "body": "Abre la sección de concentración de Pupwell. Elige la misma duración y escribe la primera acción, por ejemplo «Leer la ficha de arriba». Lee el aviso de salida. Si indica que la sesión se reinicia al salir durante los primeros cinco minutos, tenlo en cuenta cuando necesites el diccionario.\n\nAl terminar, cuenta las fichas. ¿Ver al perro te ayudó a volver al ejercicio? Si te has quedado mirando el flotador, aparta un poco el móvil en la próxima ronda."
+    },
+    {
+      "heading": "Una presentación de clase",
+      "body": "Imagina que Eva revisa dos grupos de ocho diapositivas. Con Forest comprueba las ocho fechas y rodea dos dudas. Con Pupwell revisa siete, contesta un mensaje y apunta que le ha costado menos sentarse a trabajar.\n\nPara la última revisión antes de exponer, Eva se queda con Forest. Para empezar los dibujos del sábado, que suele aplazar hasta la noche, quiere probar el objetivo diario con el perrito. Una misma persona puede valorar cosas distintas según el trabajo."
+    },
+    {
+      "heading": "Cuando necesitas el móvil",
+      "body": "Si sueles fotografiar recibos, ensaya con una lista de la compra. Abre la cámara si los ajustes lo permiten, saca la foto y vuelve. Anota si el reloj sigue contando, se pausa o te obliga a empezar otra vez. Cuenta también los pasos hasta recuperar el hilo.\n\nSi estudias con alguien, pregunta si quiere coincidir contigo o saber cómo te ha ido al final. Forest permite plantar juntos. En Pupwell podéis dejaros mensajes junto a la hoguera a distintas horas. Los dos necesitáis Plus para compartirla."
+    },
+    {
+      "heading": "Decide al día siguiente",
+      "body": "Sujeta con una goma las fichas pendientes. Mañana abre el bosque o la lista de objetivos e intenta empezar en un minuto. Si una nota sobre el montón te resuelve el problema, consérvala.\n\nPiensa en el trabajo que más repetirás esta semana. Antes de suscribirte, comprueba que las funciones que te sirvieron están incluidas en el plan elegido y revisa el importe de renovación."
+    }
+  ],
+  "steps": [
+    "Elige dos tareas parecidas.",
+    "Anota qué aplicaciones necesitas.",
+    "Consulta qué pasa al salir.",
+    "Dedica el mismo tiempo a cada ronda.",
+    "Apunta qué terminaste y qué te distrajo.",
+    "Elige según tu tarea más frecuente."
+  ],
+  "sheet": [
+    "Mis dos sesiones",
+    [
+      "Tarea y duración",
+      "Forest · avances y distracciones",
+      "Pupwell · avances y distracciones"
+    ]
+  ],
+  "tip": "Deja papel junto al libro para marcar las distracciones. Si desbloqueas el móvil para apuntar cada una, acabarás midiendo también esas interrupciones.",
+  "question": "¿Puedo importar mi bosque?",
+  "answer": "Pupwell no ofrece una importación de árboles. Puedes conservar tu bosque mientras pruebas la piscina.",
+  "faqs": [
+    {
+      "question": "¿Arranco los dos a la vez?",
+      "answer": "Haz las sesiones por separado para saber qué te aporta cada temporizador."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Forest explica cómo crece un árbol",
+      "url": "https://www.forestapp.cc/"
+    },
+    {
+      "label": "Forest en el App Store de EE. UU.",
+      "url": "https://apps.apple.com/us/app/forest-focus-for-productivity/id866450515"
+    },
+    {
+      "label": "Pupwell en el App Store",
+      "url": "https://apps.apple.com/app/id6831336724"
+    }
+  ],
+  "other": "Forest",
+  "rows": [
+    [
+      "Durante la sesión",
+      "Crece un árbol",
+      "Un perrito flota en la piscina"
+    ],
+    [
+      "Otras aplicaciones",
+      "Deep Focus permite restringir el acceso",
+      "Consulta el aviso antes de salir"
+    ],
+    [
+      "Al volver",
+      "Un bosque con tus sesiones",
+      "Objetivos diarios y cuidados del perro"
+    ],
+    [
+      "En compañía",
+      "Plantar juntos",
+      "Mensajes junto a la hoguera con Plus"
+    ]
+  ]
+}

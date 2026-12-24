@@ -38,8 +38,9 @@ UNPACK = 'unpack-after-a-trip'
 WINS = 'notice-small-wins'
 EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
 EN_ONLY = {BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
-           WAITING, REPLIES, PAPER, RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN,
-           FOREST, UNPACK, WINS, *EPISODES}
+           WAITING, REPLIES, PAPER, BEDTIME, TEN_MINUTES, LUNCH, ALARM}
+PARTIAL = {key: {'en','de','es','ja'} for key in
+           (FOREST, UNPACK, WINS, WATER, SHIFTS, KITCHEN, RESET, GROCERY, STACK, SIP)}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
@@ -80,7 +81,7 @@ def editions(legacy):
     for key in [*FEATURES, *legacy]:
         paths = {}
         for lang in result:
-            if lang != 'en' and key in EN_ONLY:
+            if (lang != 'en' and key in EN_ONLY) or (key in PARTIAL and lang not in PARTIAL[key]):
                 continue
             original = lang == 'en' and key in legacy
             # English-only recommendations must not change the source used for translations.
@@ -97,10 +98,12 @@ def editions(legacy):
             seen.add(path)
             paths[lang] = path
             p.update(key=key,lang=lang,path=path,alternates=paths)
-            if lang == 'en' and key in EPISODES:
+            if key in EPISODES:
                 p.update(episode=EPISODES[key],topic=f'Puppy Explains · {EPISODES[key]:03d}')
             if key in FEATURES:
                 scene, mascot, date, _ = FEATURES[key]
+                if key in PARTIAL and lang != 'en':
+                    date = '2026-12-24'
                 p.update(scene=scene,mascot=mascot,date=date)
             elif not original:
                 p.update(scene=COVERS[key][0], date='2026-12-18')
@@ -117,6 +120,14 @@ def editions(legacy):
                        MORNING:BOTTLE, PROMPTS:FIRST_PAGE, TRACKER:DISHES,
                        REFOCUS:EVENING, BOTTLE:DEPARTURE, DEPARTURE:WORKBAG,
                        DISHES:NIGHTSTAND, 'body-doubling-with-a-friend':GUESTS}.get(key)
+            if lang != 'en' and WATER in pages:
+                suggestions = {SIP:[WATER, STACK, MORNING], WATER:[SIP, TRACKER, STACK],
+                               SHIFTS:[RESET, MORNING, STACK], KITCHEN:[GROCERY, RESET, MORNING],
+                               FOREST:[STUDY, 'study-without-checking-your-phone', FINCH],
+                               UNPACK:[LAUNDRY, RESET, KITCHEN],
+                               TRACKER:[STACK, WINS, RESET], MORNING:[SHIFTS, KITCHEN, STACK],
+                               PROMPTS:[WINS, RESET, TRACKER]}
+                candidates = suggestions.get(key, candidates)
             p['related'] = list(dict.fromkeys(k for k in [next_up,*candidates,*pages] if k in pages and k!=key))[:3]
     return result
 
@@ -166,31 +177,32 @@ def departure_clock():
         <output for="arrival trip margin prep" aria-live="polite" aria-atomic="true">For a 9 AM arrival with a 32-minute trip, 8 minutes to spare and 40 minutes to get ready, start at 7:40 AM and leave at 8:20 AM.</output>
       </section>'''
 
-def water_log():
-    return '''<section class="widget water-log" hidden aria-labelledby="log-title">
-        <h2 id="log-title">My water log</h2>
+def water_log(t):
+    return f'''<section class="widget water-log" hidden aria-labelledby="log-title"
+        data-remove="{e(t['logRemove'])}" data-entry="{e(t['logEntry'])}" data-error="{e(t['logError'])}">
+        <h2 id="log-title">{e(t['logTitle'])}</h2>
         <output for="drink-size drink-unit" aria-live="polite" aria-atomic="true">
           <strong id="water-total">0 mL</strong><span id="water-ounces">0 US fl oz</span>
         </output>
         <form id="drink-form" autocomplete="off">
-          <label>Amount<input id="drink-size" type="text" inputmode="decimal" placeholder="250" maxlength="12" required aria-describedby="water-message"></label>
-          <label>Unit<select id="drink-unit"><option value="ml">mL</option><option value="oz">US fl oz</option></select></label>
-          <button class="primary" type="submit">Add water</button>
+          <label>{e(t['logAmount'])}<input id="drink-size" type="text" inputmode="decimal" placeholder="250" maxlength="12" required aria-describedby="water-message"></label>
+          <label>{e(t['logUnit'])}<select id="drink-unit"><option value="ml">mL</option><option value="oz">US fl oz</option></select></label>
+          <button class="primary" type="submit">{e(t['logAdd'])}</button>
         </form>
         <p id="water-message" role="alert" hidden></p>
-        <ol id="drink-list" aria-label="Entries" hidden></ol>
+        <ol id="drink-list" aria-label="{e(t['logEntries'])}" hidden></ol>
         <div class="log-actions" hidden>
-          <button type="button" id="drink-clear">Clear log</button>
-          <button type="button" id="drink-print">Print log</button>
+          <button type="button" id="drink-clear">{e(t['logClear'])}</button>
+          <button type="button" id="drink-print">{e(t['logPrint'])}</button>
         </div>
         <div class="log-confirm" hidden>
-          <p>Clear all your entries?</p>
-          <button type="button" id="drink-keep">Keep log</button>
-          <button type="button" id="drink-confirm">Yes, clear</button>
+          <p>{e(t['logConfirm'])}</p>
+          <button type="button" id="drink-keep">{e(t['logKeep'])}</button>
+          <button type="button" id="drink-confirm">{e(t['logYes'])}</button>
         </div>
-        <p class="fine">Entries stay in this tab. Print before reloading or closing it.</p>
+        <p class="fine">{e(t['logHint'])}</p>
       </section>
-      <noscript><p>Turn on JavaScript for automatic totals or print the worksheet below.</p></noscript>'''
+      <noscript><p>{e(t['logNoJS'])}</p></noscript>'''
 
 def print_lines(title, labels):
     return '<section class="worksheet-lines"><h2>'+e(title)+'</h2>'+''.join(
@@ -226,14 +238,14 @@ WORKSHEETS = {
 }
 
 def personal_sheet(p, subtitle):
-    title, labels = WORKSHEETS[p['key']]
+    title, labels = WORKSHEETS[p['key']] if p['lang']=='en' else p['sheet']
     field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS}
              else '<input type="text" maxlength="90" autocomplete="off">')
     fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
-        <p class="fine">Your notes stay in this tab. Print a copy to keep them.</p>
+        <p class="fine">{e(strings(p['lang'])['sheetHint'])}</p>
         {fields}</details>'''
-    return print_lines(title, labels) + checklist(p, subtitle, notes=notes)
+    return print_lines(title, labels) + checklist(p, subtitle, notes=notes, lang=p['lang'])
 
 def activity(p,t):
     if p['key'] in COVERS:
@@ -249,11 +261,11 @@ def activity(p,t):
     else:
         first = ''
         subtitle = t['mylist']
+    if p['key']==WATER:
+        return water_log(t)+personal_sheet(p, t['logPaper'])
+    if p['key'] in WORKSHEETS:
+        return personal_sheet(p, subtitle)
     if p['lang']=='en':
-        if p['key']==WATER:
-            return water_log()+personal_sheet(p, 'Track on paper')
-        if p['key'] in WORKSHEETS:
-            return personal_sheet(p, subtitle)
         if p['key']==DEPARTURE:
             first = departure_clock()
         elif p['key']==FIRST_PAGE:

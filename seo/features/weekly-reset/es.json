@@ -1,0 +1,76 @@
+{
+  "slug": "planificacion-semanal-en-20-minutos",
+  "kind": "checklists",
+  "title": "Cómo organizar la semana en 20 minutos",
+  "metaTitle": "Cómo organizar la semana en 20 minutos",
+  "keyword": "lista para organizar la semana en casa",
+  "description": "Busca un cambio en los próximos siete días, confirma un traslado y elige la cena de la tarde más apretada. Deja preparado algo que necesites llevarte.",
+  "topic": "Planificación semanal",
+  "action": "Preparar la semana",
+  "jump": [
+    [
+      "Minutos 0 a 4",
+      0
+    ],
+    [
+      "Minutos 13 a 17",
+      3
+    ],
+    [
+      "La versión de cinco minutos",
+      5
+    ]
+  ],
+  "intro": "Busca un cambio en los próximos siete días, confirma un traslado y elige la cena de la tarde más apretada. Deja preparado algo que necesites llevarte. La ficha reúne los acuerdos en tres líneas.",
+  "sections": [
+    {
+      "heading": "Minutos 0 a 4",
+      "body": "Pon juntos el calendario, los turnos y los avisos del colegio. Busca el primer cambio respecto a una semana normal. Tal vez el miércoles las clases acaben a las doce y normalmente vayas a recoger a tu hijo dos horas después.\n\nEscribe la consecuencia junto a la hora. «Miércoles, salida a las doce. Sigo en la oficina». Si hay varios cambios, empieza por el que dependa de una respuesta de otra persona."
+    },
+    {
+      "heading": "Minutos 4 a 8",
+      "body": "Pregunta algo concreto. «¿Puedes recoger a Leo el miércoles a las doce en la puerta lateral? ¿Me confirmas hoy antes de las seis?». Apunta una alternativa por si no puede. Deja la casilla pendiente hasta recibir respuesta.\n\nSi vives por tu cuenta, comprueba un horario de apertura o el último tren. Si compartís coche, contad desde que una persona sale de casa hasta que devuelve las llaves, incluido el trayecto de vuelta."
+    },
+    {
+      "heading": "Minutos 8 a 13",
+      "body": "Busca la tarde con menos tiempo entre llegar y volver a salir. El miércoles solo quedan 25 minutos antes del entrenamiento. Hay sopa en el congelador, pero falta pan. Escribe «sopa con pan» en la última línea y añade el pan a la compra.\n\nPregunta si alguien contaba con esa sopa para comer. Si ya tiene dueño, busca otra combinación con lo que queda. Puedes resolver solo esa cena y decidir el resto después."
+    },
+    {
+      "heading": "Minutos 13 a 17",
+      "body": "Coge algo que de verdad tenga que salir de casa. ¿Está la autorización firmada dentro de la mochila? ¿Cabe la botella en la bolsa de deporte? Si necesitas usar algo antes de salir, deja una nota junto a las llaves.\n\nSi trabajas a turnos, pon la hoja con la bolsa que vayas a usar primero. Para un turno de noche apunta también la fecha de la vuelta."
+    },
+    {
+      "heading": "Minutos 17 a 20",
+      "body": "Revisa las respuestas. Escribe quién va a recoger a Leo cuando te lo confirme. Si no hay respuesta, programa un aviso para las seis con el teléfono de tu segunda opción.\n\nLa ficha terminada podría decir «Miércoles, salida anticipada. Ana recoge a Leo a las doce. Sopa y pan antes del entrenamiento». Así nadie tiene que buscar la información en el chat."
+    },
+    {
+      "heading": "La versión de cinco minutos",
+      "body": "Dedica un minuto a mirar el calendario, dos a la pregunta más urgente y dos a preparar lo primero que tengas que llevarte mañana. Elige cuándo retomarás el resto.\n\nAl hacer la siguiente copia mira qué línea consultaste de verdad. Si acabaste preguntando la hora varias veces, la próxima vez anótala desde el principio."
+    }
+  ],
+  "steps": [
+    "Min 0–4 · Busca un cambio.",
+    "Min 4–8 · Pregunta por un traslado.",
+    "Min 8–13 · Decide una cena y revisa la despensa.",
+    "Min 13–17 · Prepara algo que llevarás.",
+    "Min 17–20 · Comprueba las respuestas."
+  ],
+  "sheet": [
+    "Tres notas para esta semana",
+    [
+      "Qué cambia",
+      "Qué falta confirmar y con quién",
+      "Cena del día más complicado"
+    ]
+  ],
+  "tip": "Envía la pregunta al principio. La otra persona podrá contestar mientras revisas qué tienes para cenar.",
+  "question": "¿Tiene que ser el domingo?",
+  "answer": "Escoge el momento en que ya sepas tus turnos o tengas los avisos del colegio. Cuenta siete días desde ahí.",
+  "faqs": [
+    {
+      "question": "¿Qué tareas de casa incluyo?",
+      "answer": "Las que hagan posible un compromiso concreto, como lavar la camiseta antes del partido. Puedes planificar el resto de la colada aparte."
+    }
+  ],
+  "sources": []
+}

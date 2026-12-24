@@ -1,0 +1,86 @@
+{
+  "slug": "einkaufsliste-ohne-speiseplan",
+  "kind": "guides",
+  "title": "Eine Einkaufsliste ohne festen Speiseplan schreiben",
+  "metaTitle": "Eine Einkaufsliste ohne festen Speiseplan schreiben",
+  "keyword": "Einkaufsliste ohne Wochenplan erstellen",
+  "description": "Zähl zuerst, für wie viele Mahlzeiten und Personen du einkaufst. Prüfe deine Vorräte und wähle Zutaten, die du auf verschiedene Arten kombinieren kannst.",
+  "topic": "Einkaufen",
+  "action": "Einkaufsliste schreiben",
+  "jump": [
+    [
+      "Mit einer Zutat anfangen",
+      0
+    ],
+    [
+      "Frühstück und unterwegs",
+      3
+    ],
+    [
+      "Vom Kassenbon zur Vorlage",
+      5
+    ]
+  ],
+  "intro": "Zähl zuerst, für wie viele Mahlzeiten und Personen du einkaufst. Prüfe deine Vorräte und wähle Zutaten, die du auf verschiedene Arten kombinieren kannst. Auf die Liste kommt nur, was noch fehlt.",
+  "sections": [
+    {
+      "heading": "Mit einer Zutat anfangen",
+      "body": "Nimm die halbe Tüte Möhren aus dem Gemüsefach. Was isst du gern dazu? Vielleicht magst du sie roh mit Hummus und warm mit Reis. Jetzt hast du schon zwei Möglichkeiten, ohne einen Wochentag festzulegen.\n\nPrüfe, ob Reis da ist und ob der Hummus noch für die Lunchbox gebraucht wird. Schreib nur die Lücken auf. Wenn du im Laden eine andere Zutat findest, frag dich, welche Aufgabe sie übernehmen soll."
+    },
+    {
+      "heading": "Für wie viele Personen?",
+      "body": "Bis zum nächsten Einkauf stehen drei Abendessen an. Zweimal seid ihr zu zweit, einmal isst du allein. Das ergibt fünf Portionen. Willst du einmal etwas für die Arbeit mitnehmen, rechne eine sechste dazu.\n\nSieh in Kühlfach, Tiefkühler und Schrank. Kennzeichne, was schon verplant ist. Eine volle Packung Tortillas hilft heute wenig, wenn deine Mitbewohnerin sie morgen mit zur Arbeit nimmt."
+    },
+    {
+      "heading": "Ein Einkauf für zwei",
+      "body": "Im Haus sind Reis, Möhren, Öl und Gewürze. Auf dem Zettel stehen zum Beispiel sechs kleine Tortillas, zwei Dosen Bohnen, eine Gurke, ein Becher Naturjoghurt und zwei Paprika. Passe die Mengen an euren Hunger und die Packungsgrößen an.\n\nKombiniere Reis, Bohnen und Paprika in einer Pfanne. Aus Gurke und Joghurt wird ein Dip für gefüllte Tortillas. An einem Abend allein kannst du aus den restlichen Zutaten eine Schüssel mit Möhrenstreifen zusammenstellen. Die Reihenfolge entscheidet ihr nach Feierabend."
+    },
+    {
+      "heading": "Frühstück und unterwegs",
+      "body": "Öffne gedanklich morgen früh den Schrank. Reichen Brot und Aufstrich? Wie viele Personen brauchen etwas für unterwegs? Wenn du Essen mitnehmen willst, prüfe auch, ob eine passende Dose und bei Bedarf eine Kühlmöglichkeit verfügbar sind.\n\nPlane für einen Abend ohne Kochzeit etwas ein, das sich direkt zusammenstellen lässt. Brot, ein vorhandener Aufstrich und die Gurke können dafür schon reichen."
+    },
+    {
+      "heading": "Ersatz im Laden",
+      "body": "Es gibt keine Paprika? Für knackige Streifen kannst du mehr Möhren nehmen. Für die warme Pfanne passt vielleicht Tiefkühlgemüse. Wenn du weder Platz im Gefrierfach noch eine zweite Verwendung hast, lohnt die große Tüte trotz Rabatt kaum.\n\nIst der Korb zu teuer, prüfe zuerst Zutaten, die denselben Zweck erfüllen. Lass eine zusätzliche Soße weg, wenn der Joghurt schon als Dip eingeplant ist. Vergleiche danach den Preis für die Menge, die du tatsächlich verbrauchst."
+    },
+    {
+      "heading": "Vom Kassenbon zur Vorlage",
+      "body": "Markiere vor dem nächsten Einkauf auf dem Bon, was zuerst ausging, was übrig blieb und was du spontan nachkaufen musstest. Schreib diese drei Hinweise neben die Mengen.\n\nWenn sich ein Dienst verschiebt, ändert ihr nur die Zahl der Portionen. Gefüllte Tortillas und die Reispfanne sind weiterhin möglich. Für den nächsten Einkauf kannst du dieselbe Liste ausdrucken und die Mengen neu eintragen."
+    }
+  ],
+  "steps": [
+    "Mahlzeiten und Personen zählen.",
+    "Kühlschrank, Vorräte und Gefrierfach prüfen.",
+    "Reservierte Zutaten kennzeichnen.",
+    "Mehrfach verwendbare Zutaten wählen.",
+    "Frühstück, Pausen und schnelle Lösung prüfen.",
+    "Mengen aufschreiben."
+  ],
+  "sheet": [
+    "Meine Einkaufsliste",
+    [
+      "Mahlzeiten und Personen",
+      "Schon vorhanden",
+      "Fehlende Zutaten mit Menge"
+    ]
+  ],
+  "tip": "Fotografiere den Inhalt des Kühlschranks vor dem Aufbruch. So kannst du im Laden nachsehen, ob die Packung, an die du denkst, wirklich noch da ist.",
+  "question": "Was kaufe ich für eine Person?",
+  "answer": "Nimm eine kleine Menge Frisches, das du auf zwei Arten verwenden kannst. Entscheide vorher, wie du die zweite Hälfte nutzen wirst.",
+  "faqs": [
+    {
+      "question": "Wie teile ich die Liste?",
+      "answer": "Jede Person markiert, was sie übernimmt. Schreibt auch auf, was schon gekauft wurde und für wen es gedacht ist."
+    }
+  ],
+  "sources": [
+    {
+      "label": "University of Illinois über Mahlzeiten und mehrfach verwendbare Zutaten",
+      "url": "https://eat-move-save.extension.illinois.edu/save/make-plan"
+    },
+    {
+      "label": "Iowa State University über Vorräte und Einkaufslisten",
+      "url": "https://spendsmart.extension.iastate.edu/plan/shopping-tools/"
+    }
+  ]
+}

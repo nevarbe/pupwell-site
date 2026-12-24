@@ -1,0 +1,76 @@
+{
+  "slug": "trinkprotokoll-wasser",
+  "kind": "tools",
+  "title": "Trinkprotokoll für Wasser mit Rechner und Druckvorlage",
+  "metaTitle": "Trinkprotokoll für Wasser mit Rechner und Druckvorlage",
+  "keyword": "Trinkmenge dokumentieren kostenlos",
+  "description": "Trinkprotokoll zum Ausdrucken mit kostenlosem Rechner. Wasser in mL und US fl oz addieren, Reste abziehen und die Liste ohne Anmeldung drucken.",
+  "topic": "Trinkprotokoll",
+  "action": "Menge eintragen",
+  "jump": [
+    [
+      "Den ersten Wert eingeben",
+      0
+    ],
+    [
+      "Zwei Einheiten mischen",
+      2
+    ],
+    [
+      "Wenn die Summe überrascht",
+      4
+    ]
+  ],
+  "intro": "Gib die getrunkene Menge in mL oder US fl oz ein. Das Protokoll zeigt die Summe in beiden Einheiten. Du kannst ohne Konto und ohne festes Tagesziel anfangen.",
+  "sections": [
+    {
+      "heading": "Den ersten Wert eingeben",
+      "body": "Du hast ein Glas mit 200 mL ausgetrunken. Tipp 200 ein, wähle mL und füge die Menge hinzu. Gib nur die Zahl ein. Bei einer halben US-Flüssigunze funktioniert auch 0,5. Die Liste zeigt jede Eingabe einzeln, darunter kannst du einen falschen Eintrag entfernen.\n\nEntscheide, welchen Zeitraum du beobachten möchtest. Für eine Zugfahrt kannst du beim Einsteigen beginnen und vor dem Aussteigen aufhören. Halte die Uhrzeiten auf dem Papierbogen fest."
+    },
+    {
+      "heading": "Eine angebrochene Flasche",
+      "body": "Um neun sind 600 mL in der Flasche. Um elf bleiben 240 mL. Du hast 360 mL getrunken, sofern nichts verschüttet oder geteilt wurde. Schreib 360 auf. Die aufgedruckte Füllmenge wäre nur bei einer anfangs vollen Flasche ein guter Startwert.\n\nFüllt jemand ungefragt nach, bevor du den Rest gesehen hast, kennzeichne den alten Abschnitt auf Papier als Schätzung. Beginne beim nächsten bekannten Füllstand neu."
+    },
+    {
+      "heading": "Zwei Einheiten mischen",
+      "body": "Eine US-Flüssigunze entspricht rund 29,57 mL. Ein Becher mit 12 US fl oz fasst also knapp 355 mL. Bei einer Angabe in britischen Flüssigunzen brauchst du einen anderen Umrechnungsfaktor. Nutze im Zweifel die mL-Angabe des Behälters.\n\nProbiere drei Einträge mit 250 mL, 12 US fl oz und 150 mL. Oben erscheinen 754,88 mL und 25,53 US fl oz. Das sind zwei Ansichten derselben Menge. Der Rechner rundet erst für die Anzeige."
+    },
+    {
+      "heading": "Wasser umfüllen und Eis",
+      "body": "Du schenkst dir 150 mL aus deiner Flasche ein. Entweder du erfasst das ausgetrunkene Glas einzeln und misst den neuen Stand der Flasche oder du rechnest das Glas am Ende mit dem Flaschenverbrauch ab. Beides zusammen würde dieselbe Portion zweimal zählen.\n\nEis macht die Höhe im Glas schwer ablesbar. Miss das Wasser vor dem Eingießen ab. Wenn ein Teil stehen bleibt und das Eis schmilzt, reicht auf dem Papier eine ungefähre Angabe."
+    },
+    {
+      "heading": "Wenn die Summe überrascht",
+      "body": "Such nach einem doppelten Eintrag oder einer falschen Einheit. Entferne im Beispiel die mittlere Zeile. Jetzt sollten 400 mL übrig sein. Gib den richtigen Wert noch einmal ein. Zum vollständigen Löschen gibt es eine Rückfrage.\n\nMöchtest du das Protokoll unterwegs fortsetzen, druck es zuerst aus. Übernimm auf dem anderen Gerät entweder die bisherige Summe oder die Einzelmengen. Halte zum Schluss fest, wann das Eintragen leicht war und an welcher Stelle dir ein Messwert fehlte."
+    }
+  ],
+  "steps": [
+    "Beginn und Datum notieren.",
+    "Jedes Getränk mit Einheit eintragen.",
+    "Vor dem Nachfüllen den Rest prüfen.",
+    "Einträge einmal addieren und Schätzungen kennzeichnen."
+  ],
+  "sheet": [
+    "Trinkprotokoll auf Papier",
+    [
+      "Datum und Zeitraum",
+      "Mengen mit Einheit",
+      "Summe und geschätzte Werte"
+    ]
+  ],
+  "tip": "Füll dein Lieblingsglas einmal bis zur gewohnten Höhe und gieß das Wasser in einen Messbecher. Damit kennst du deine Portion auch ohne Markierung am Glas.",
+  "question": "Bleiben die Daten morgen erhalten?",
+  "answer": "Die Einträge gelten für diesen Tab. Druck die Liste vor dem Schließen oder Neuladen aus oder speichere sie im Druckdialog als PDF.",
+  "faqs": [
+    {
+      "question": "Wie viel sollte ich trinken?",
+      "answer": "Der Rechner addiert deine Angaben. Er gibt kein persönliches Trinkziel vor."
+    }
+  ],
+  "sources": [
+    {
+      "label": "NIST zu US-Flüssigunzen und Millilitern, Anhang B.8",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+    }
+  ]
+}

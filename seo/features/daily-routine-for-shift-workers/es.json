@@ -1,0 +1,77 @@
+{
+  "slug": "rutina-para-turnos-rotativos",
+  "kind": "guides",
+  "title": "Cómo organizar tu rutina si trabajas a turnos",
+  "metaTitle": "Cómo organizar tu rutina si trabajas a turnos",
+  "keyword": "rutina diaria para turnos rotativos",
+  "description": "Cuenta hacia atrás desde la hora de entrada para saber cuándo salir y cuándo prepararte. Mantén el orden de los pasos aunque cambie el horario.",
+  "topic": "Trabajo a turnos",
+  "action": "Planificar mi turno",
+  "jump": [
+    [
+      "Calcula dos horas",
+      0
+    ],
+    [
+      "Tarde de 15 a 23",
+      2
+    ],
+    [
+      "Si cambias de turno",
+      4
+    ]
+  ],
+  "intro": "Cuenta hacia atrás desde la hora de entrada para saber cuándo salir y cuándo prepararte. Mantén el orden de los pasos aunque cambie el horario. Si trabajas de noche, apunta las dos fechas.",
+  "sections": [
+    {
+      "heading": "Calcula dos horas",
+      "body": "A las siete debes estar en tu puesto. Aunque el autobús pare en la puerta, todavía necesitas pasar por la taquilla y llegar al relevo. Empieza por el lugar exacto donde te esperan y recorre el camino hacia atrás.\n\nSi tardas 25 minutos en llegar y necesitas otros diez dentro del edificio, sal a las 6.25. Si prepararte lleva 35 minutos, empieza a las 5.50. Cuando el autobús salga antes, usa el horario real y suma el paseo hasta la parada."
+    },
+    {
+      "heading": "Mañana de 7 a 15",
+      "body": "La noche anterior deja la acreditación con las llaves. Si llevas comida, pon una nota junto a ellas para acordarte de abrir la nevera. Un aviso puede indicar cuándo empezar a vestirte. Añade otro para salir si es ahí donde sueles perder la noción del tiempo.\n\nAl volver, lleva el táper a la cocina cuando vayas a lavarte las manos. Podrás seguir ese orden aunque se haya alargado el relevo."
+    },
+    {
+      "heading": "Tarde de 15 a 23",
+      "body": "Con los mismos tiempos, empieza a prepararte a las 13.50 y sal a las 14.25. Si quieres dibujar antes, elige dónde dejarás el boceto a medias. Cuando suene el aviso podrás parar sin tener que recoger una mesa entera.\n\nConsulta el último autobús de vuelta. Si alguien puede recogerte en caso de perderlo, acordad un punto de encuentro y la hora a la que le avisarás."
+    },
+    {
+      "heading": "Noche de 19 a 7",
+      "body": "Escribe «Martes a las 19 hasta el miércoles a las 7». Marca la salida el martes a las 18.25. La vuelta corresponde al miércoles. Si es festivo, los primeros trenes pueden seguir un horario distinto.\n\nAl llegar comprueba si vuelves a trabajar esa noche. Si tienes otro turno, repón lo que gastaste y deja la bolsa preparada. Después de la última noche puedes vaciarla y quitar el aviso que ya no necesitas."
+    },
+    {
+      "heading": "Si cambias de turno",
+      "body": "Cuando el cambio afecta a una sola fecha, edita esa cita en el calendario. Revisa la alarma, el transporte y cualquier acuerdo para recoger a los niños. Envía la hora nueva con la fecha y espera confirmación antes de dar por hecho el relevo.\n\nSi la pausa se acorta, aprovecha para leer una página y deja el marcapáginas puesto. Al terminar, anota cuánto tardaste de verdad en llegar. Ese dato te sirve para el siguiente turno en el mismo lugar."
+    }
+  ],
+  "steps": [
+    "Comprueba lugar y fechas.",
+    "Resta el trayecto y el margen.",
+    "Programa un aviso con fecha.",
+    "Asocia una tarea al momento de salir.",
+    "Revisa la vuelta y elige qué harás al llegar."
+  ],
+  "sheet": [
+    "Mi próximo turno",
+    [
+      "Inicio y fin con fechas",
+      "Hora de prepararme y de salir",
+      "Al volver a casa"
+    ]
+  ],
+  "tip": "Añade el día de la semana a la fecha. Si entras el miércoles a medianoche, tendrás que salir el martes por la noche.",
+  "question": "¿Y si tengo turno partido?",
+  "answer": "Calcula la salida para cada tramo. Comprueba si te da tiempo a volver a casa entre ambos y prepara lo que necesites para las dos partes.",
+  "faqs": [
+    {
+      "question": "¿Cuándo ajusto las horas?",
+      "answer": "Prueba el plan durante un turno real. Modifica el tramo que te llevó más tiempo del previsto."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Ayuda de Google Calendar para cambiar una sola cita periódica",
+      "url": "https://support.google.com/calendar/answer/37115?co=GENIE.Platform%3DDesktop&hl=en"
+    }
+  ]
+}

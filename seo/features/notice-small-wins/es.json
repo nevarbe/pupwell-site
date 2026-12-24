@@ -1,0 +1,85 @@
+{
+  "slug": "como-celebrar-pequenos-logros",
+  "kind": "guides",
+  "title": "Cómo celebrar pequeños logros sin sumar tareas",
+  "metaTitle": "Cómo celebrar pequeños logros sin sumar tareas",
+  "keyword": "cómo celebrar los pequeños logros diarios",
+  "description": "Celebra un pequeño logro con ideas sencillas, mensajes para compartir y una ficha imprimible, incluso si el proyecto sigue a medias.",
+  "topic": "Pequeños avances",
+  "action": "Recordar un logro",
+  "jump": [
+    [
+      "¿Qué quieres recordar?",
+      0
+    ],
+    [
+      "Cuando te lo cuentan a ti",
+      3
+    ],
+    [
+      "Un ejemplo para la ficha",
+      5
+    ]
+  ],
+  "intro": "Di qué hiciste, reconoce qué parte te costó y elige una forma sencilla de disfrutarlo ahora. Puedes escuchar una canción, mandar una foto o sentarte en el rincón que acabas de despejar.",
+  "sections": [
+    {
+      "heading": "¿Qué quieres recordar?",
+      "body": "La llamada duró tres minutos. Buscar el número, comprobar el horario y ensayar la primera frase te ocupó casi todo el descanso. Al colgar, ya estás pensando en el formulario que te van a enviar.\n\nVuelve unos segundos atrás. Tal vez seguiste en la línea cuando volvió a sonar la música de espera. O pediste que te repitieran una fecha hasta tenerla clara. Puedes salir con tu café al balcón y mandar un simple emoji de teléfono a tu hermana. Si conocía la historia, lo entenderá."
+    },
+    {
+      "heading": "Disfruta de lo que cambió",
+      "body": "Si despejaste un extremo de la mesa, come ahí con espacio para apoyar los codos. Si cosiste el botón de la camisa, póntela esta tarde. Si por fin te salió el compás difícil de una canción, toca el pasaje entero por el gusto de oírlo.\n\nHay resultados invisibles, como guardar una copia de las fotos. Puedes dibujar una estrella en el calendario o hacer un redoble con los dedos antes de cerrar la pantalla. Elige algo que de verdad te apetezca, aunque solo sea mirar por la ventana."
+    },
+    {
+      "heading": "Qué escribir a un amigo",
+      "body": "«¿Me regalas un aplauso? Abrí el documento que llevaba días evitando y ya tengo el primer párrafo». Le das una pista de la respuesta que te gustaría recibir. La fecha de entrega puede esperar.\n\nSi quieres mantener los detalles en privado, prueba «Hoy ha salido bien algo importante para mí. ¿Me mandas tu GIF de celebración más exagerado?». Si prefieres compartir una foto, vale con «Por favor, admira lo recta que ha quedado esta balda»."
+    },
+    {
+      "heading": "Cuando te lo cuentan a ti",
+      "body": "Una amiga ha cruzado sola en coche el puente que tanto le costaba. «¡Lo cruzaste! Me acuerdo de todas las veces que practicaste esa ruta». Haz una pausa. Quizá quiera contarte cómo fue o reírse del aparcamiento que encontró al otro lado.\n\nAntes de felicitar a alguien en un grupo, pregúntale si le apetece. Hasta una bienvenida cariñosa por volver a clase puede provocar preguntas que esa persona prefiera responder en privado."
+    },
+    {
+      "heading": "Cuando hay dos emociones",
+      "body": "Preparaste por primera vez la cena de Navidad sin la persona que solía cocinar contigo. La receta salió perfecta y la silla vacía sigue doliendo. Puedes poner tu versión manuscrita junto a la suya, llamar a alguien que recuerde esa mesa o sentarte a cenar tranquilamente.\n\nTambién puedes reconocer el esfuerzo en un proyecto que sigue abierto. Quizá hayas borrado media página, pero ya decidiste empezar con la historia del autobús. Deja esa decisión por escrito para mañana y cierra el portátil."
+    },
+    {
+      "heading": "Un ejemplo para la ficha",
+      "body": "En la primera casilla escribe «Devolví los libros». En la segunda, «Encontré el último detrás del sofá y llegué antes de que cerraran». En la tercera, «Leer el primer capítulo de la nueva novela en la terraza». Puedes imprimir la ficha y usarla de marcapáginas.\n\nQuizá dentro de unas semanas la visita a la biblioteca sea habitual. Entonces puede bastar con disfrutar de la charla con la bibliotecaria. El siguiente momento que quieras contar podría ser el día en que te animaste a preguntar por el club de lectura."
+    }
+  ],
+  "steps": [
+    "Elige algo que haya cambiado hoy.",
+    "Identifica la parte difícil.",
+    "Decide si quieres compartirlo.",
+    "Busca una forma de celebrarlo ahora.",
+    "Disfruta del momento antes de seguir."
+  ],
+  "sheet": [
+    "Un logro que quiero recordar",
+    [
+      "Qué hice",
+      "Qué me costó",
+      "Cómo quiero celebrarlo"
+    ]
+  ],
+  "tip": "Si piensas «cualquiera podría hacerlo», repasa lo que ocurrió entre decidirte y terminar. ¿Qué parte te gustaría que alguien hubiera visto?",
+  "question": "¿Cuenta una tarea a medias?",
+  "answer": "Claro. Si escribiste el borrador, puedes alegrarte de tener las primeras líneas aunque falte enviar la carta.",
+  "faqs": [
+    {
+      "question": "¿Y si no tengo tiempo ni dinero?",
+      "answer": "Antes de cerrar el archivo, lee en voz alta tu frase favorita. Al colgar, recuerda qué te alegró haberte atrevido a preguntar."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Harvard Summer School sobre los avances hacia una meta",
+      "url": "https://summer.harvard.edu/blog/why-celebrating-small-wins-matters/"
+    },
+    {
+      "label": "Southern New Hampshire University sobre los logros al estudiar",
+      "url": "https://www.snhu.edu/about-us/newsroom/community/celebrating-small-wins"
+    }
+  ]
+}

@@ -99,7 +99,8 @@
     const actions = log.querySelector(".log-actions");
     const confirm = log.querySelector(".log-confirm");
     const error = byId("water-message");
-    const format = new Intl.NumberFormat("en-US", {maximumFractionDigits: 2});
+    const format = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 2});
+    const ui = log.dataset;
     const mlPerUSoz = 29.5735295625;
     const entries = [];
 
@@ -107,7 +108,7 @@
       const total = entries.reduce((sum, entry) => sum + entry.ml, 0);
       byId("water-total").textContent = format.format(total) + " mL";
       byId("water-ounces").textContent = (total > 0 && total / mlPerUSoz < .005
-        ? "<0.01" : format.format(total / mlPerUSoz)) + " US fl oz";
+        ? "<" + format.format(0.01) : format.format(total / mlPerUSoz)) + " US fl oz";
       list.hidden = actions.hidden = !entries.length;
       confirm.hidden = true;
       list.replaceChildren();
@@ -115,8 +116,8 @@
         const row = document.createElement("li");
         const remove = document.createElement("button");
         remove.type = "button";
-        remove.textContent = "Remove";
-        remove.setAttribute("aria-label", "Remove entry " + (i + 1) + ", " + label);
+        remove.textContent = ui.remove || "Remove";
+        remove.setAttribute("aria-label", (ui.entry || "Remove entry {n}").replace("{n}", i + 1) + ", " + label);
         remove.onclick = () => {
           entries.splice(i, 1);
           draw();
@@ -132,11 +133,11 @@
     };
     form.onsubmit = event => {
       event.preventDefault();
-      const raw = size.value.trim().replace(",", ".");
+      const raw = size.value.normalize("NFKC").trim().replace(",", ".");
       const amount = Number(raw);
       if (!/^(?:\d+|\d*\.\d{1,2})$/.test(raw) || amount <= 0) {
         error.hidden = false;
-        error.textContent = "Enter a positive amount with up to two decimals, like 8.5.";
+        error.textContent = ui.error || "Enter a positive amount with up to two decimals, like 8.5.";
         size.setAttribute("aria-invalid", "true");
         size.focus();
         return;

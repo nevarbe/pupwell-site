@@ -1,0 +1,86 @@
+{
+  "slug": "habit-stacking-fuer-anfaenger",
+  "kind": "guides",
+  "title": "Habit Stacking mit Beispielen und Vorlage",
+  "metaTitle": "Habit Stacking mit Beispielen und Vorlage",
+  "keyword": "Gewohnheiten verknüpfen für Anfänger",
+  "description": "Häng eine kleine neue Handlung an etwas, das du ohnehin tust. Schreib den Satz „Nachdem ich …, werde ich …“ auf und probier beide Schritte zusammen aus.",
+  "topic": "Gewohnheiten",
+  "action": "Ein Paar ausprobieren",
+  "jump": [
+    [
+      "Wie sieht ein Paar aus?",
+      0
+    ],
+    [
+      "Fünf Ideen zum Anpassen",
+      3
+    ],
+    [
+      "Wenn jemand übernimmt",
+      5
+    ]
+  ],
+  "intro": "Häng eine kleine neue Handlung an etwas, das du ohnehin tust. Schreib den Satz „Nachdem ich …, werde ich …“ auf und probier beide Schritte zusammen aus. Wähle einen Abschluss, den du leicht erkennst.",
+  "sections": [
+    {
+      "heading": "Wie sieht ein Paar aus?",
+      "body": "„Mehr lesen“ lässt offen, wann du anfangen möchtest. Probiere „Nachdem ich meine Tasse auf den Frühstückstisch gestellt habe, lese ich einen Absatz.“ Die Tasse landet ohnehin dort. Der Punkt hinter dem Absatz markiert das Ende.\n\nDu kannst natürlich weiterlesen. An einem hektischen Morgen ist die Verabredung nach ein paar Zeilen erfüllt. Leg das Buch samt Lesezeichen heute Abend an den Tisch."
+    },
+    {
+      "heading": "Ein gutes Signal finden",
+      "body": "Spul den gestrigen Morgen in Gedanken ab. Welche Bewegung würdest du auf einem stummen Video erkennen? Der Wasserkocher klickt, du stellst die Bürste zurück, du hängst den Schlüssel auf. Ein bestimmter Handgriff lässt sich leichter wiederfinden als „irgendwann nach dem Frühstück“.\n\nPrüfe die Häufigkeit. Wenn du am Tag acht Tassen Tee trinkst und nur einmal lesen willst, nimm die erste Tasse am Frühstückstisch. Bei einem wöchentlichen Vorhaben kann das Herausstellen der Papiertonne zu selten sein."
+    },
+    {
+      "heading": "Ein ausgefülltes Blatt",
+      "body": "Mira möchte nach der Arbeit wissen, wie sie morgen anfängt. In die erste Zeile schreibt sie „Nachdem ich das letzte Gespräch beendet habe“. In die zweite „notiere ich den ersten Anruf für morgen“. In die dritte „Stift und Karte neben dem Headset“.\n\nBeim Probelauf fällt ihr auf, dass sie nie weiß, welches Gespräch das letzte ist. Sie wechselt zum Moment, in dem sie das Headset zum Laden einsteckt. Alles andere bleibt gleich."
+    },
+    {
+      "heading": "Fünf Ideen zum Anpassen",
+      "body": "Nach dem Zähneputzen legst du die Zahnseide bereit. Sobald du die Schultasche abstellst, nimmst du die Brotdose heraus. Nach dem Öffnen des Laptops schreibst du eine Frage für die Besprechung auf.\n\nWenn du deine Schuhe ausziehst, hängst du den Schlüssel an den Haken. Wenn du abends das Handy zum Laden anschließt, legst du die Brille ins Etui. Such ein Beispiel aus, dessen erster Teil schon zu deinem Tag gehört."
+    },
+    {
+      "heading": "Vergessen oder aufgeschoben?",
+      "body": "Geh beide Schritte einmal in Echtzeit durch. Vergisst du das Buch, obwohl du die Tasse hinstellst, schau nach, ob du es vom Sitzplatz aus sehen kannst. Prüfe das Signal, falls du meist unterwegs frühstückst.\n\nSiehst du das Buch und schiebst das Lesen trotzdem auf, probier einen einzigen Satz oder ein leichteres Buch. Ändere bei jedem Versuch nur eine Sache. Sonst bleibt unklar, was geholfen hat."
+    },
+    {
+      "heading": "Wenn jemand übernimmt",
+      "body": "Räumt heute jemand anders den Frühstückstisch ab, fällt dein gewohnter Anlass vielleicht aus. Wähle eine Bewegung, die bei dir bleibt, etwa das Abstellen der eigenen Tasse. Bei wechselnden Diensten kann der Griff zur Arbeitstasche verlässlicher sein als eine Uhrzeit.\n\nFrag nach ein paar Versuchen, ob dir der zweite Schritt am richtigen Ort einfiel und du ihn dort beenden konntest. Genau diese beiden Antworten helfen dir bei der nächsten Anpassung."
+    }
+  ],
+  "steps": [
+    "Eine neue Handlung auswählen.",
+    "Ein passendes Alltagssignal suchen.",
+    "Ein klares Ende bestimmen.",
+    "Den Satz vervollständigen.",
+    "Material griffbereit legen.",
+    "Einmal testen und nachbessern."
+  ],
+  "sheet": [
+    "Mein erstes Paar",
+    [
+      "Nachdem ich …",
+      "werde ich …",
+      "Das lege ich bereit"
+    ]
+  ],
+  "tip": "Wenn du zwei Wege durch die Wohnung brauchst, um den zweiten Schritt zu beginnen, teste einen anderen Ort für die Hilfsmittel.",
+  "question": "Kann ich gleich mehrere Dinge anhängen?",
+  "answer": "Probier zunächst ein einziges Paar. Ergänze einen Schritt, wenn du weißt, wann und wo der erste zuverlässig klappt.",
+  "faqs": [
+    {
+      "question": "Was passiert am Wochenende?",
+      "answer": "Fehlt der gewohnte Anlass, wähle für freie Tage einen eigenen oder lass die Verknüpfung nur an Arbeitstagen gelten."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Stanford Lifestyle Medicine über die Methode Tiny Habits von BJ Fogg",
+      "url": "https://lifestylemedicine.stanford.edu/leading-behavior-scientist-bj-fogg-phd-not-your-traditional-academic/"
+    },
+    {
+      "label": "James Clear zur Wahl eines passenden Auslösers",
+      "url": "https://jamesclear.com/habit-stacking"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "slug": "wochenplanung-in-20-minuten",
+  "kind": "checklists",
+  "title": "Wochenplanung in 20 Minuten zum Ausdrucken",
+  "metaTitle": "Wochenplanung in 20 Minuten zum Ausdrucken",
+  "keyword": "Weekly Reset Checkliste für die Woche",
+  "description": "Schau zuerst, welcher Termin anders ist als sonst. Klär eine Fahrt, plane das Essen für den engsten Abend und leg etwas für unterwegs bereit.",
+  "topic": "Wochenplanung",
+  "action": "Woche vorbereiten",
+  "jump": [
+    [
+      "Minute 0 bis 4",
+      0
+    ],
+    [
+      "Minute 13 bis 17",
+      3
+    ],
+    [
+      "Wenn nur fünf Minuten bleiben",
+      5
+    ]
+  ],
+  "intro": "Schau zuerst, welcher Termin anders ist als sonst. Klär eine Fahrt, plane das Essen für den engsten Abend und leg etwas für unterwegs bereit. Nach 20 Minuten stehen die wichtigsten Absprachen auf einem Blatt.",
+  "sections": [
+    {
+      "heading": "Minute 0 bis 4",
+      "body": "Leg Kalender, Dienstplan und Nachrichten der Schule nebeneinander. Geh sieben Tage durch und such die erste Abweichung. Vielleicht endet der Unterricht am Mittwoch um zwölf und dein üblicher Abholtermin liegt zwei Stunden später.\n\nSchreib die Änderung samt Folge in die erste Zeile. „Mittwoch 12 Uhr Schulschluss, ich bin noch im Büro.“ Wenn mehrere Dinge zusammenfallen, beginne mit dem Termin, bei dem noch jemand mitentscheiden muss."
+    },
+    {
+      "heading": "Minute 4 bis 8",
+      "body": "Frag konkret „Kannst du Ben am Mittwoch um zwölf am Seiteneingang abholen? Sagst du mir heute bis sechs Bescheid?“ Schreib auf, was du tust, falls die Zusage ausbleibt. Eine abgeschickte Nachricht ist noch keine bestätigte Fahrt.\n\nWohnst du allein, prüfe stattdessen eine Öffnungszeit oder die letzte Verbindung zurück. Teilen sich zwei Personen ein Auto, vergleicht die gesamte Zeit von Haustür zu Haustür einschließlich Rückfahrt und Schlüsselübergabe."
+    },
+    {
+      "heading": "Minute 8 bis 13",
+      "body": "An welchem Abend ist am wenigsten Zeit zwischen Ankunft und Aufbruch? Am Mittwoch bleiben vor dem Training 25 Minuten. Im Tiefkühlfach liegt Suppe, im Brotkasten fehlt Brot. Schreib „Suppe und Brot“ in die letzte Zeile und Brot auf die Einkaufsliste.\n\nPrüfe, ob die Suppe schon für jemandes Mittagessen vorgesehen ist. Falls ja, such eine Alternative aus den Vorräten. Für die Wochenplanung genügt eine Lösung für genau diesen Abend."
+    },
+    {
+      "heading": "Minute 13 bis 17",
+      "body": "Nimm eine Sache in die Hand, die am betreffenden Tag wirklich mitmuss. Steckt der unterschriebene Zettel schon im Ranzen? Passt die Trinkflasche in die Sporttasche? Was am Vorabend noch gebraucht wird, bekommt eine Erinnerung an der Tür.\n\nBei wechselnden Schichten leg das Blatt zu der Tasche, die du als Nächstes nimmst. Trage bei einer Nachtschicht auch das Datum des Heimwegs ein."
+    },
+    {
+      "heading": "Minute 17 bis 20",
+      "body": "Sieh nach, ob eine Antwort da ist. Trag den Namen der abholenden Person erst nach der Zusage ein. Fehlt sie noch, stell dir für sechs eine Erinnerung mit der Telefonnummer der Ersatzperson.\n\nAuf dem fertigen Blatt könnte stehen „Mittwoch früher Schluss. Pia holt Ben um zwölf ab. Suppe und Brot vor dem Training.“ Jetzt kann jeder die drei wichtigen Informationen finden, ohne den Chat zu durchsuchen."
+    },
+    {
+      "heading": "Wenn nur fünf Minuten bleiben",
+      "body": "Nimm eine Minute für den Kalender, zwei für die dringendste Absprache und zwei für den ersten Gegenstand, den du morgen mitnehmen musst. Verschiebe die übrigen Entscheidungen auf einen konkreten Zeitpunkt.\n\nSchau nächste Woche, welche Zeile du tatsächlich gebraucht hast. Wenn du regelmäßig eine Uhrzeit nachschlagen musst, schreib sie künftig gleich dazu."
+    }
+  ],
+  "steps": [
+    "0–4 Min. · Eine Änderung suchen.",
+    "4–8 Min. · Eine Absprache anstoßen.",
+    "8–13 Min. · Essen und Vorräte prüfen.",
+    "13–17 Min. · Eine Sache bereitstellen.",
+    "17–20 Min. · Antworten und Erinnerungen prüfen."
+  ],
+  "sheet": [
+    "Drei Notizen für diese Woche",
+    [
+      "Was ändert sich?",
+      "Welche Zusage fehlt noch?",
+      "Essen am vollsten Abend"
+    ]
+  ],
+  "tip": "Schick die Frage nach der Fahrt gleich am Anfang. Während du in der Küche nachsiehst, kann die andere Person schon antworten.",
+  "question": "Muss ich das am Sonntag machen?",
+  "answer": "Wähle den Zeitpunkt, an dem du deinen Dienstplan kennst oder die Termine fürs Kind vorliegen. Schau von dort sieben Tage voraus.",
+  "faqs": [
+    {
+      "question": "Welche Hausarbeit gehört dazu?",
+      "answer": "Nimm auf, was einen konkreten Termin möglich macht, etwa das Waschen des Trikots vor dem Spiel. Die übrige Wäsche kann ihren eigenen Termin bekommen."
+    }
+  ],
+  "sources": []
+}
