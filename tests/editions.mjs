@@ -125,7 +125,8 @@ try {
        assert.ok(Number.isInteger(graph.position)&&graph.position>0);
        assert.equal(await p.getAttribute('.series-link','href'),hub+'#puppy-explains');
      }
-     if(fourLanguages || episode || ['/en/checklists/weekly-reset/','/en/guides/grocery-list-without-a-meal-plan/','/en/guides/habit-stacking-for-beginners/',
+     if(fourLanguages || episode || ['/en/checklists/evening-wind-down/','/en/guides/choose-your-first-three-goals/','/en/checklists/carry-on-packing/',
+         '/en/checklists/weekly-reset/','/en/guides/grocery-list-without-a-meal-plan/','/en/guides/habit-stacking-for-beginners/',
          '/en/tools/water-tracker/','/en/guides/daily-routine-for-shift-workers/','/en/checklists/kitchen-closing/',
          '/en/compare/forest-alternative/','/en/guides/unpack-after-a-trip/','/en/guides/notice-small-wins/',
          '/en/guides/clear-a-cluttered-nightstand/','/en/guides/pack-your-work-bag-the-night-before/','/en/guides/five-minute-guest-reset/',
