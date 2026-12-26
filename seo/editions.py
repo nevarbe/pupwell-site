@@ -39,14 +39,18 @@ WINS = 'notice-small-wins'
 WIND_DOWN = 'evening-wind-down'
 THREE_GOALS = 'choose-your-first-three-goals'
 CARRY_ON = 'carry-on-packing'
+STRUCTURED = 'structured-alternative'
+REMOTE = 'work-from-home'
 EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
-EN_ONLY = {WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
+EN_ONLY = {STRUCTURED, REMOTE, WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
            WAITING, REPLIES, PAPER, BEDTIME, TEN_MINUTES, LUNCH, ALARM}
 PARTIAL = {key: {'en','de','es','ja'} for key in
            (FOREST, UNPACK, WINS, WATER, SHIFTS, KITCHEN, RESET, GROCERY, STACK, SIP)}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    STRUCTURED: ('dayplanner', 'notes', '2026-12-26', [THREE_GOALS, SHIFTS, FOREST]),
+    REMOTE: ('morningdesk', 'wave', '2026-12-26', [MORNING, REFOCUS, THREE_GOALS]),
     WIND_DOWN: ('lastchapter', 'tail', '2026-12-25', [BEDTIME, KITCHEN, NIGHTSTAND]),
     THREE_GOALS: ('threecards', 'notes', '2026-12-25', [RESET, STACK, WINS]),
     CARRY_ON: ('seatpocket', 'wave', '2026-12-25', [UNPACK, WORKBAG, DEPARTURE]),
@@ -117,7 +121,8 @@ def editions(legacy):
     for lang,pages in result.items():
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
-            next_up = {BEDTIME:WIND_DOWN, WINS:THREE_GOALS, UNPACK:CARRY_ON, NIGHTSTAND:BEDTIME, PAPER:TEN_MINUTES, WAITING:LUNCH,
+            next_up = {THREE_GOALS:STRUCTURED, SHIFTS:REMOTE,
+                       BEDTIME:WIND_DOWN, WINS:THREE_GOALS, UNPACK:CARRY_ON, NIGHTSTAND:BEDTIME, PAPER:TEN_MINUTES, WAITING:LUNCH,
                        'study-without-checking-your-phone':FOREST, LAUNDRY:UNPACK,
                        'restart-a-habit-after-a-break':WINS,
                        RESET:SHIFTS, GROCERY:KITCHEN, STACK:WATER,
@@ -215,6 +220,8 @@ def print_lines(title, labels):
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    STRUCTURED: ('My planner switch test', ['A fixed time and a flexible task', 'What changed and what I moved', 'What I’ll keep in each place']),
+    REMOTE: ('My first ten minutes', ['First commitment, time and place', 'First work action and file or tool', 'If interrupted, where I’ll resume']),
     WIND_DOWN: ("Tonight’s full and short versions", ["One loose end and where I’ll resume it", "One pleasure and its stopping cue", "My version for a late night"]),
     THREE_GOALS: ("My goals for today", ["First goal, finish line and time available", "One maintenance goal and its opening", "Optional third goal or a date to reconsider it"]),
     CARRY_ON: ("Where I packed it", ["Reachable during the journey", "In the overhead bag or bottom of my case", "Still in use: what to collect and where"]),
@@ -248,7 +255,7 @@ WORKSHEETS = {
 
 def personal_sheet(p, subtitle):
     title, labels = WORKSHEETS[p['key']] if p['lang']=='en' else p['sheet']
-    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON}
+    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON, STRUCTURED, REMOTE, PAPER}
              else '<input type="text" maxlength="90" autocomplete="off">')
     fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
@@ -295,12 +302,14 @@ def article(p,pages):
     mins = round(sum(len(s['body'])/430 if lang=='ja' else len(s['body'].split())/185 for s in p['sections']))+1
     tools = activity(p,t)
     links = ''.join(related_card(pages[key]) for key in p['related'])
-    published = published_date(p['date'],lang)
+    published = f'<time datetime="{p["date"]}">{published_date(p["date"],lang)}</time>'
+    if p.get('modified'):
+        published += f' · {t["updated"]} <time datetime="{p["modified"]}">{published_date(p["modified"],lang)}</time>'
     focal = localized.timer(t) if p['key']==STUDY else scene(p)
     label = e(p['topic'])
     if p.get('episode'):
         label = f'<a class="series-link" href="{HUBS[lang]}#puppy-explains">{label}</a>'
-    target = {STUDY:'study-clock', FINCH:'comparison', FOREST:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
+    target = {STUDY:'study-clock', FINCH:'comparison', FOREST:'comparison', STRUCTURED:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
     table = '<section class="feature-table" id="comparison"><h2>'+t['table']+'</h2>'+comparison(p)+'</section>' if target=='comparison' else ''
     return f'''<nav class="crumb" aria-label="{t['crumb']}"><a href="/{lang}/">{home}</a> / <a href="{HUBS[lang]}">{library}</a></nav>
     <article class="story edition story-{p['scene']}">
@@ -313,7 +322,7 @@ def article(p,pages):
         <aside class="do-it" id="activity" aria-label="{e(p['action'])}">{tools}</aside>
         <div class="prose">{prose(p)}</div>
       </div>
-      <p class="byline">{t['team']} · <time datetime="{p['date']}">{published}</time> · <a href="/{lang}/support/">{t['feedback']}</a> · <a href="#main">{t['top']} ↑</a></p>
+      <p class="byline">{t['team']} · {published} · <a href="/{lang}/support/">{t['feedback']}</a> · <a href="#main">{t['top']} ↑</a></p>
     </article>
     <section class="related"><div class="heading row"><h2>{t['more']}</h2><a href="{HUBS[lang]}">{library} {ARROW}</a></div>
     <div class="more">{links}</div></section>'''

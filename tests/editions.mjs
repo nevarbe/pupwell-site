@@ -42,7 +42,13 @@ try {
    await p.goto(base+hub);
    const paths=await p.locator('a.story-card').evaluateAll(a=>a.map(x=>x.pathname));
    const list=paths;
-   assert.ok(list.length>=(lang==='en'?37:lang==='fr'?11:21));
+   assert.ok(list.length>=(lang==='en'?42:lang==='fr'?11:21));
+   if(lang==='en'){
+     assert.ok(list.includes('/en/compare/structured-alternative/'));
+     assert.ok(list.includes('/en/checklists/work-from-home/'));
+     assert.ok(list.includes('/en/guides/adhd-paper-clutter/'));
+     assert.ok(!list.includes('/en/guides/sort-a-pile-of-mail/'));
+   }
    await p.fill('#query','finch');
    assert.ok(await p.locator('.story-card:visible').count()>=1);
    await p.click('#clear-search');
@@ -125,7 +131,16 @@ try {
        assert.ok(Number.isInteger(graph.position)&&graph.position>0);
        assert.equal(await p.getAttribute('.series-link','href'),hub+'#puppy-explains');
      }
-     if(fourLanguages || episode || ['/en/checklists/evening-wind-down/','/en/guides/choose-your-first-three-goals/','/en/checklists/carry-on-packing/',
+     if(path==='/en/guides/adhd-paper-clutter/'){
+       assert.equal(graph.datePublished,'2026-12-21');
+       assert.equal(graph.dateModified,'2026-12-26');
+       assert.deepEqual(await p.locator('.byline time').evaluateAll(nn=>nn.map(n=>n.dateTime)),[graph.datePublished,graph.dateModified]);
+     }
+     if(path==='/en/compare/structured-alternative/'){
+       assert.deepEqual(await p.locator('#comparison thead th').allTextContents().then(h=>h.slice(1)),['Structured','Pupwell']);
+     }
+     if(fourLanguages || episode || ['/en/compare/structured-alternative/','/en/checklists/work-from-home/',
+         '/en/checklists/evening-wind-down/','/en/guides/choose-your-first-three-goals/','/en/checklists/carry-on-packing/',
          '/en/checklists/weekly-reset/','/en/guides/grocery-list-without-a-meal-plan/','/en/guides/habit-stacking-for-beginners/',
          '/en/tools/water-tracker/','/en/guides/daily-routine-for-shift-workers/','/en/checklists/kitchen-closing/',
          '/en/compare/forest-alternative/','/en/guides/unpack-after-a-trip/','/en/guides/notice-small-wins/',

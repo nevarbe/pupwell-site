@@ -174,6 +174,10 @@ def middle(p,idx):
         from .localized import middle as localized_middle
         return localized_middle(p,idx)
     slug=p['slug']
+    if slug=='structured-alternative' and idx==3:
+        return f'<a class="pick-task" href="#activity">Fill in your planner switch test {ARROW}</a>'
+    if slug=='work-from-home' and idx==8:
+        return f'<a class="pick-task" href="/en/guides/refocus-after-an-interruption/#activity">Make a plan for returning to a task {ARROW}</a>'
     if slug=='forest-alternative' and idx==2:
         return f'<a class="pick-task" href="#activity">Fill out your two-session checklist {ARROW}</a>'
     if slug=='unpack-after-a-trip' and idx==5:

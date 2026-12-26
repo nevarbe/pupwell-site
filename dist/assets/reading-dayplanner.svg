@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="wall" x1="0" x2="0.75" y1="0" y2="1"><stop stop-color="#fff0d8"/><stop offset="1" stop-color="#ebdcff"/></linearGradient>
+    <linearGradient id="spine"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#efe3d0"/></linearGradient>
+    <path id="twinkle" d="M0-14Q2-1 12 0Q2 1 0 14Q-2 1-12 0Q-2-1 0-14" fill="#ffdc6c" stroke="#594055" stroke-width="2.5"/>
+  </defs>
+  <rect width="600" height="360" fill="url(#wall)"/>
+  <path d="M0 240h600v120H0Z" fill="#fbcda1"/><path d="M0 240h600" stroke="#fff9df" stroke-width="9"/>
+  <path d="M1 277h598M0 329h600M167 278l-10 50m324-51 12 51m-457 15h70m446-83h35" stroke="#e7a97e" stroke-width="3"/>
+  <ellipse cx="405" cy="305" rx="171" ry="15" fill="#8a4f3b" opacity=".19"/>
+  <g stroke="#4d3a42" stroke-width="5" fill="none">
+    <g transform="translate(119 69) rotate(-9)">
+      <circle r="46" fill="#f5b552"/><circle r="38" fill="#fffcef" stroke-width="3"/>
+      <path d="M0-32v4m32 28h-4M0 32v-4M-32 0h4" stroke-width="3"/><path d="M0-20V0l15 8"/>
+      <circle r="3" fill="#fd765b"/>
+    </g>
+    <g transform="translate(411 176) rotate(5)">
+      <rect x="-145" y="-105" width="292" height="219" rx="16" fill="#9879c9"/>
+      <path d="M-133-97Q-65-119 0-96V103Q-66 81-133 101Z" fill="url(#spine)"/>
+      <path d="M0-96Q68-120 134-97V101Q67 81 0 103Z" fill="#fffef5"/>
+      <path d="M-9-75H9M-9-26H9M-9 23H9M-9 73H9" stroke-width="9"/>
+      <path d="M-9-77H9M-9-28H9M-9 21H9M-9 71H9" stroke="#eaded8" stroke-width="3"/>
+      <path d="M-103-60V60" stroke-width="3"/>
+      <g stroke-width="3.5">
+        <circle cx="-103" cy="-56" r="6" fill="#ffb0a6"/><circle cx="-103" cy="-6" r="6" fill="#ffc857"/><circle cx="-103" cy="49" r="6" fill="#91e0bd"/>
+        <rect x="-87" y="-71" width="65" height="32" rx="8" fill="#fbaaa2"/><rect x="-87" y="-21" width="65" height="32" rx="8" fill="#ffe48c"/>
+        <rect x="-87" y="34" width="65" height="32" rx="8" fill="#a7e3ba"/>
+        <path d="M-74-55h38M-74-6h24M-74 50h32" stroke="#775857"/>
+        <rect x="28" y="-39" width="19" height="19" rx="5" fill="#a7e3ba"/><rect x="28" y="-1" width="19" height="19" rx="5"/><rect x="28" y="37" width="19" height="19" rx="5"/>
+        <path d="M32-32l6 6 13-16m9 12h46M60 8h35M60 46h46"/>
+      </g>
+      <path d="M44-77h48" stroke="#a185c6" stroke-width="10"/>
+      <path d="M84 92v39l12-9 12 9V93Z" fill="#ff8e79" stroke-width="4"/>
+    </g>
+    <path d="M209 79q7-39 48-32m-9-13 13 14-17 10" stroke="#7855a5" stroke-width="6"/>
+  </g>
+  <use href="#twinkle" x="44" y="122"/><use href="#twinkle" x="573" y="54"/><use href="#twinkle" x="248" y="169"/>
+</svg>

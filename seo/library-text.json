@@ -1,4 +1,5 @@
 {
+  "updated": {"en":"Updated","de":"Aktualisiert am","es":"Actualizado el","fr":"Mis à jour le","ja":"更新日"},
   "sheetHint": {"en":"Your notes stay in this tab. Print a copy to keep them.","de":"Deine Notizen bleiben in diesem Tab. Druck sie aus, um sie zu behalten.","es":"Las notas solo se guardan en esta pestaña. Imprímelas para conservarlas.","fr":"Vos notes restent dans cet onglet. Imprimez-les pour les conserver.","ja":"メモはこのタブだけに残ります。残しておきたいときは印刷してください。"},
   "logTitle": {"en":"My water log","de":"Mein Trinkprotokoll","es":"Mi registro de agua","fr":"Mon suivi de l’eau","ja":"飲んだ水の記録"},
   "logAmount": {"en":"Amount","de":"Menge","es":"Cantidad","fr":"Quantité","ja":"飲んだ量"},

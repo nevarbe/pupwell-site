@@ -88,6 +88,8 @@ def seo_head(origin, p, articles):
         node['image'] = image
     if p.get('date'):
         node['datePublished'] = p['date']
+    if p.get('modified'):
+        node['dateModified'] = p['modified']
     schema={'@context':'https://schema.org','@graph':[node,
         {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':label,'item':origin+path} for i,(label,path) in enumerate(items,1)]}]}
     data = json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')

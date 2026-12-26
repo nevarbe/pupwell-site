@@ -1,4 +1,8 @@
 /* Localized guides and printable worksheets */
+.scene-dayplanner .layer-1{width:43%;left:1%;bottom:3%}
+.story-dayplanner{--wash:#e8e1fc;--accent:#554382}
+.scene-morningdesk .layer-1{width:42%;left:2%;bottom:4%}
+.story-morningdesk{--wash:#d1f1eb;--accent:#175b50}
 .scene-waterlog .layer-1{width:42%;left:1%;bottom:4%}
 .scene-shiftbag .layer-1{width:41%;left:1.5%;bottom:5%}
 .scene-kitchennight .layer-1{width:42%;right:1%;bottom:1%;transform:scaleX(-1)}
