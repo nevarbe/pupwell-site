@@ -22,6 +22,7 @@ try {
  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
  assert.equal(new Set(urls).size,urls.length);
  const pairs=new Map(),visited=new Set();
+ const newWorksheets=['/en/tools/puppy-focus-timer/','/en/guides/first-apartment-chores/','/en/checklists/bathroom-cleaning/'];
  const preview=async name=>{
    if(process.env.SAVE_PREVIEWS) await p.screenshot({path:'proof/edition-'+name+'.png'});
  };
@@ -44,6 +45,7 @@ try {
    const list=paths;
    assert.ok(list.length>=(lang==='en'?42:lang==='fr'?11:21));
    if(lang==='en'){
+     for(const path of newWorksheets) assert.ok(list.includes(path),path);
      assert.ok(list.includes('/en/compare/structured-alternative/'));
      assert.ok(list.includes('/en/checklists/work-from-home/'));
      assert.ok(list.includes('/en/guides/adhd-paper-clutter/'));
@@ -139,7 +141,7 @@ try {
      if(path==='/en/compare/structured-alternative/'){
        assert.deepEqual(await p.locator('#comparison thead th').allTextContents().then(h=>h.slice(1)),['Structured','Pupwell']);
      }
-     if(fourLanguages || episode || ['/en/compare/structured-alternative/','/en/checklists/work-from-home/',
+     if(fourLanguages || episode || newWorksheets.includes(path) || ['/en/compare/structured-alternative/','/en/checklists/work-from-home/',
          '/en/checklists/evening-wind-down/','/en/guides/choose-your-first-three-goals/','/en/checklists/carry-on-packing/',
          '/en/checklists/weekly-reset/','/en/guides/grocery-list-without-a-meal-plan/','/en/guides/habit-stacking-for-beginners/',
          '/en/tools/water-tracker/','/en/guides/daily-routine-for-shift-workers/','/en/checklists/kitchen-closing/',
@@ -177,6 +179,53 @@ try {
        await notes.locator('summary').click();
        await p.click('.board .reset');
        await p.setViewportSize({width:390,height:844});
+     }
+     if(path==='/en/tools/puppy-focus-timer/'){
+       assert.equal(graph['@type'],'WebApplication');
+       assert.equal(graph.offers.price,'0');
+       const timer=p.locator('#puppy-timer'), dial=timer.getByRole('timer');
+       const button=timer.locator('.primary'), custom=timer.locator('fieldset input');
+       for (const minutes of [5,10,15,25,45]) {
+         await timer.locator('[data-duration="'+minutes+'"]').click();
+         assert.equal(await dial.textContent(),String(minutes).padStart(2,'0')+':00');
+       }
+       for (const invalid of ['0','1.5','121','-1','1e1','']) {
+         await custom.fill(invalid);
+         assert.ok(await button.isDisabled());
+         assert.ok(await timer.getByRole('alert').isVisible());
+       }
+       await custom.fill('120');
+       assert.equal(await dial.textContent(),'120:00');
+       await custom.fill('1');
+       await timer.locator('label input').fill('A private task');
+       // Advance wall time without waiting for background tab ticks.
+       await p.evaluate(()=>{ Date.now=()=>1000; });
+       const advance=ms=>p.evaluate(delta=>{
+         const now=Date.now()+delta;
+         Date.now=()=>now;
+         document.dispatchEvent(new Event('visibilitychange'));
+       },ms);
+       await button.click();
+       assert.ok(await custom.isDisabled());
+       assert.ok(!(await p.title()).includes('private'));
+       await advance(13500);
+       assert.equal(await dial.textContent(),'00:47');
+       await button.click();
+       await advance(75000);
+       assert.equal(await dial.textContent(),'00:47');
+       assert.equal(await button.textContent(),'Resume');
+       await button.click();
+       await advance(46500);
+       assert.equal(await dial.textContent(),'00:00');
+       assert.equal(await button.textContent(),'Start again');
+       assert.match(await timer.locator('.layer-1').getAttribute('src'),/wave/);
+       await button.click();
+       await advance(1000);
+       assert.equal(await dial.textContent(),'00:59');
+       await timer.locator('.timer-reset').click();
+       assert.equal(await dial.textContent(),'01:00');
+       assert.equal(await timer.locator('label input').inputValue(),'A private task');
+       assert.ok(await custom.isEnabled());
      }
      if(links.en===origin+'/en/tools/water-tracker/'){
        assert.equal(graph['@type'],'WebApplication');

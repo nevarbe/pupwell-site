@@ -41,14 +41,20 @@ THREE_GOALS = 'choose-your-first-three-goals'
 CARRY_ON = 'carry-on-packing'
 STRUCTURED = 'structured-alternative'
 REMOTE = 'work-from-home'
+PUPPY_TIMER = 'puppy-focus-timer'
+APARTMENT = 'first-apartment-chores'
+BATHROOM = 'bathroom-cleaning'
 EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
-EN_ONLY = {STRUCTURED, REMOTE, WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
+EN_ONLY = {PUPPY_TIMER, APARTMENT, BATHROOM, STRUCTURED, REMOTE, WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
            WAITING, REPLIES, PAPER, BEDTIME, TEN_MINUTES, LUNCH, ALARM}
 PARTIAL = {key: {'en','de','es','ja'} for key in
            (FOREST, UNPACK, WINS, WATER, SHIFTS, KITCHEN, RESET, GROCERY, STACK, SIP)}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    PUPPY_TIMER: ('puppyclock', 'tail', '2026-12-27', [STUDY, REFOCUS, 'body-doubling-with-a-friend']),
+    APARTMENT: ('apartment', 'notes', '2026-12-27', [KITCHEN, LAUNDRY, BATHROOM]),
+    BATHROOM: ('washbasin', 'wave', '2026-12-27', [APARTMENT, GUESTS, LAUNDRY]),
     STRUCTURED: ('dayplanner', 'notes', '2026-12-26', [THREE_GOALS, SHIFTS, FOREST]),
     REMOTE: ('morningdesk', 'wave', '2026-12-26', [MORNING, REFOCUS, THREE_GOALS]),
     WIND_DOWN: ('lastchapter', 'tail', '2026-12-25', [BEDTIME, KITCHEN, NIGHTSTAND]),
@@ -121,7 +127,8 @@ def editions(legacy):
     for lang,pages in result.items():
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
-            next_up = {THREE_GOALS:STRUCTURED, SHIFTS:REMOTE,
+            next_up = {STUDY:PUPPY_TIMER, KITCHEN:APARTMENT, 'adhd-shower-routine':BATHROOM,
+                       THREE_GOALS:STRUCTURED, SHIFTS:REMOTE,
                        BEDTIME:WIND_DOWN, WINS:THREE_GOALS, UNPACK:CARRY_ON, NIGHTSTAND:BEDTIME, PAPER:TEN_MINUTES, WAITING:LUNCH,
                        'study-without-checking-your-phone':FOREST, LAUNDRY:UNPACK,
                        'restart-a-habit-after-a-break':WINS,
@@ -148,6 +155,36 @@ def scene(p):
     return f'''<div class="scene scene-{p['scene']}" aria-hidden="true">
     <img class="layer-0" src="/assets/reading-{p['scene']}.svg" alt="" draggable="false">
     <img class="layer-1" src="/assets/mascot-{p['mascot']}-poster.png" alt="" draggable="false"></div>'''
+
+def puppy_timer(p):
+    face = '''<div class="puppy-dial">
+       <svg viewBox="0 0 100 100" aria-hidden="true">
+         <circle cx="50" cy="50" r="46" fill="none" stroke="#e8e3d5" stroke-width="4"/>
+         <circle class="remaining" cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="4"
+          transform="rotate(-90 50 50)" pathLength="100" stroke-dasharray="100" stroke-linecap="round"/>
+       </svg>
+       <span role="timer" aria-label="Time remaining">25:00</span>
+    </div>'''
+    presets = ''.join(f'<button type="button" data-duration="{n}" aria-pressed="{str(n==25).lower()}">{n}<span class="sr-only"> minutes</span></button>'
+                      for n in (5, 10, 15, 25, 45))
+    return f'''<section id="puppy-timer" aria-label="Puppy focus timer" tabindex="-1">
+      <noscript>Enable JavaScript for the countdown or use the printable session sheet below.</noscript>
+      <div class="timer-panel" hidden>
+        <div class="puppy-landscape">{scene(p)}{face}</div>
+        <div class="timer-controls">
+          <strong role="status">Ready when you are</strong>
+          <fieldset><legend>Minutes</legend>
+            <div class="durations">{presets}
+              <input type="text" inputmode="numeric" placeholder="Custom" aria-label="Custom minutes, 1 to 120" autocomplete="off" aria-describedby="duration-error">
+            </div>
+          </fieldset>
+          <div id="duration-error" role="alert" hidden>Enter a whole number from 1 to 120.</div>
+          <label>One task (optional)<input type="text" maxlength="90" autocomplete="off" placeholder="Write the first paragraph"></label>
+          <div class="timer-actions"><button type="button" class="primary">Start</button><button type="button" class="timer-reset">Reset</button></div>
+          <div class="timer-foot">Silent · Keep this tab open · <a href="#activity">Session sheet</a></div>
+        </div>
+      </div>
+    </section>'''
 
 def week(t):
     days = t['days'].split()
@@ -220,6 +257,9 @@ def print_lines(title, labels):
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    PUPPY_TIMER: ('My focus session', ['Minutes and one task', 'What I got done', 'Where to start next time']),
+    APARTMENT: ('Our first week of chores', ['After use · job, person and finish', 'Weekly · day, person and job', 'When supplies run low · trigger, person and next step']),
+    BATHROOM: ('My bathroom notes', ['Room, date and time it’s free', 'One extra job or supply to buy', 'What’s left, who and when']),
     STRUCTURED: ('My planner switch test', ['A fixed time and a flexible task', 'What changed and what I moved', 'What I’ll keep in each place']),
     REMOTE: ('My first ten minutes', ['First commitment, time and place', 'First work action and file or tool', 'If interrupted, where I’ll resume']),
     WIND_DOWN: ("Tonight’s full and short versions", ["One loose end and where I’ll resume it", "One pleasure and its stopping cue", "My version for a late night"]),
@@ -255,7 +295,7 @@ WORKSHEETS = {
 
 def personal_sheet(p, subtitle):
     title, labels = WORKSHEETS[p['key']] if p['lang']=='en' else p['sheet']
-    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON, STRUCTURED, REMOTE, PAPER}
+    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON, STRUCTURED, REMOTE, PAPER, PUPPY_TIMER, APARTMENT, BATHROOM}
              else '<input type="text" maxlength="90" autocomplete="off">')
     fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
@@ -306,10 +346,12 @@ def article(p,pages):
     if p.get('modified'):
         published += f' · {t["updated"]} <time datetime="{p["modified"]}">{published_date(p["modified"],lang)}</time>'
     focal = localized.timer(t) if p['key']==STUDY else scene(p)
+    if p['key']==PUPPY_TIMER:
+        focal = puppy_timer(p)
     label = e(p['topic'])
     if p.get('episode'):
         label = f'<a class="series-link" href="{HUBS[lang]}#puppy-explains">{label}</a>'
-    target = {STUDY:'study-clock', FINCH:'comparison', FOREST:'comparison', STRUCTURED:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
+    target = {STUDY:'study-clock', PUPPY_TIMER:'puppy-timer', FINCH:'comparison', FOREST:'comparison', STRUCTURED:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
     table = '<section class="feature-table" id="comparison"><h2>'+t['table']+'</h2>'+comparison(p)+'</section>' if target=='comparison' else ''
     return f'''<nav class="crumb" aria-label="{t['crumb']}"><a href="/{lang}/">{home}</a> / <a href="{HUBS[lang]}">{library}</a></nav>
     <article class="story edition story-{p['scene']}">

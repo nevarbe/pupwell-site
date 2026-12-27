@@ -1,0 +1,113 @@
+{
+  "slug": "puppy-focus-timer",
+  "kind": "tools",
+  "title": "Free online focus timer with a pet",
+  "metaTitle": "Free Online Focus Timer With a Puppy",
+  "keyword": "free online focus timer with a pet",
+  "description": "Start a quiet focus timer with a puppy beside you. Choose a preset or enter 1 to 120 minutes, add a task and print a session plan. No sign-up needed.",
+  "topic": "Focus & study",
+  "action": "Go to the timer",
+  "jump": [
+    [
+      "A one-minute test",
+      0
+    ],
+    [
+      "Custom minutes",
+      3
+    ],
+    [
+      "A 25/5 session",
+      7
+    ]
+  ],
+  "intro": "Choose a preset or enter 1 to 120 minutes. Press Start and keep your puppy in view for a quiet finish. No sign-up needed.",
+  "steps": [
+    "Put one task within reach.",
+    "Choose how long to spend on it.",
+    "Keep the puppy and clock in view.",
+    "Press Start and make the first move.",
+    "Save your work or mark your place."
+  ],
+  "tip": "Try putting the puppy near the spot where you naturally look up. If you’re copying a sketch from a photo, put the timer beside the photo. You’ll see the clock each time you check a detail.",
+  "question": "Is the puppy focus timer free without an account?",
+  "answer": "Yes. All five presets, custom minutes, the task note and the printable session plan are free to use here in your browser. You can leave the note blank.",
+  "faqs": [
+    {
+      "question": "What happens to the puppy if I stop early?",
+      "answer": "You can reset the clock or leave the page whenever you need to. There’s no feeding schedule, streak or penalty for ending a session."
+    },
+    {
+      "question": "Can I turn on a sound or get a notification?",
+      "answer": "This timer gives you a visual finish on the page. If you’ll be looking away or need to leave at a particular time, set a separate alarm on your device."
+    },
+    {
+      "question": "Does this timer block other websites?",
+      "answer": "No. You can look up a reference, open your class materials or visit another site during a session. Keep the timer page open in its own tab or window."
+    },
+    {
+      "question": "Will my task or past sessions show up in the Pupwell app?",
+      "answer": "The web timer keeps no session history and doesn’t sync with the app. Put anything you want to keep in the session planner and print it before you leave."
+    }
+  ],
+  "sources": [
+    {
+      "label": "USC Kortschak Center · Pomodoro work and break schedule (PDF)",
+      "url": "https://kortschakcenter.usc.edu/wp-content/uploads/2022/05/Pomodoro-Technique-.pdf"
+    },
+    {
+      "label": "MDN · How browsers handle timers on hidden pages",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API"
+    },
+    {
+      "label": "Chrome for Developers · When a browser can freeze or discard a page",
+      "url": "https://developer.chrome.com/docs/web-platform/page-lifecycle-api"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Try a one-minute round with the puppy",
+      "body": "If you have a pen nearby, turn over a scrap of paper. Enter 1 in the custom minutes field. For the task, try “Draw the puppy from memory.” Take a good look at those ears. Press Start.\n\nLook down at the paper and draw whatever you remember. Which way does the tail go? How far apart are the eyes? When you look up, check how much time you have left. Add one detail you missed. If you’ve drawn a very convincing rabbit, keep it. You may have just designed a friend for the puppy.\n\nAt zero, you’ll see the puppy in a new pose and the clock reads 00:00. The finish screen stays there, so you can take a good look even if you missed the moment it happened. There’s no chime. If you had to lean over your desk to check the time, move the screen closer before you start a longer round.\n\nFor another minute, press Start again. For a different length, choose a preset or type a new number. You can see your choice on the clock before you start. The timer opens at 25 minutes on a fresh visit."
+    },
+    {
+      "heading": "Give the puppy one thing to watch",
+      "body": "Imagine a very attentive dog at your desk. What could you point to and say, “Keep an eye on that for me”? Type your answer in the optional One task field. When you find yourself looking at the puppy halfway through a round, you’ll have a reminder of what you came here to do.\n\nFor a decision, name the options. “Choose a cover photo from the three beach shots” lets you close the rest of the album. If the photos are on your phone, set the timer on a laptop so you can keep the three choices in front of you.\n\nFor a job that keeps growing, put a boundary in the note. Try “Match the socks in the blue basket.” When you spot a second basket behind the door, you already know which one has your attention today.\n\nFor a hard question, say what kind of help you need. “Find the step where my drawing went sideways” gives you permission to hold the sketch up to the original, mark the difference and ask your teacher about it later.\n\nOn a shared screen, a short label like “blue folder” can stand in for a client name. Save private details for the document where they belong."
+    },
+    {
+      "heading": "Set up a silent timer you’ll actually see",
+      "body": "In a quiet library, put your phone upright beside the book with the timer facing you. Read to the next heading, then look up. On a long page with no headings, use each page turn as the cue. You can leave your headphones in your bag.\n\nOn a computer, open the timer in its own narrow window. Pull your work alongside it and check that you can still see the countdown and reach Pause. If you need the whole screen for your document, look for the time in the timer tab’s title. Check whether it fits alongside your other tabs. Try the setup for a minute before committing the whole afternoon to it.\n\nIf you find yourself watching every second, move the timer a little to the side. On paper, try drawing a small paw beside the line where you plan to check in. Look up when your pencil gets there. If you reach the paw quickly, move the next one farther down.\n\nBrowsers can slow down updates in hidden tabs. The countdown catches up when you come back to a tab that’s still open. Some browsers can also unload a background page and reload it when you return, which can cost you the session. Keep the timer open and visible while you use it. For anything that needs to happen at an exact time, set a separate alarm you can hear or feel."
+    },
+    {
+      "heading": "Fit a custom timer into an odd gap",
+      "body": "It’s 4:08. You’ve promised to meet a friend outside at 4:30. You need five minutes to gather your things and take the elevator down. That leaves 17 minutes at your desk. Enter 17, set a separate reminder for 4:25 and give the puppy a job.\n\nSuppose you’re making a flyer for a neighborhood dog walk. You’ve already chosen a photo and the event details are in a message. Put “Can a newcomer find us?” in the task box. Open the flyer and the message before pressing Start.\n\nRead the flyer as someone arriving alone. It says Saturday at the park. Which Saturday? Which entrance? Check the date and meeting spot against the message, then add them near the event name. If the organizer only said “the gate” and the park has three, send a quick question.\n\nWith a few minutes left, shrink the flyer to the size it might appear on a phone. Can you pick out the date and the meeting place? Save a draft. If you’re waiting for the organizer, put “Confirm which gate before sharing” on the session sheet.\n\nIf getting the files open took until 4:11, enter 14 instead. The time you promised your friend stays put."
+    },
+    {
+      "heading": "Use ten minutes to get out of a photo loop",
+      "body": "A friend asks for one picture of your puppy for the family calendar. You have 87 photos from the same afternoon, including a surprisingly good series of the inside of your pocket. Set ten minutes. Your task is “Pick one picture for June.”\n\nBefore you start, look at the space in the calendar. A wide rectangle with the month printed across the top tells you two useful things. You need a photo that can fit a wide crop and enough room above the puppy’s head for the lettering.\n\nStart the timer. Look at the small previews first. Mark a few candidates that meet both conditions. When you find three, open those at full size. Check the eyes, the edges of the frame and anything in the background you’d rather keep private. Leave the original photos alone while you choose.\n\nIf you’re down to two almost identical frames, try covering the top strip of each with a piece of paper to stand in for the month. In one picture the lettering might cover the tips of both ears. There’s your answer.\n\nIf the clock reaches zero before you decide, send the two finalists to the person making the calendar and ask which fits the layout. You’ve given them a choice they can make in a glance."
+    },
+    {
+      "heading": "Rehearse a short talk for an audience of one",
+      "body": "For a three-minute introduction at a club meeting, enter 3 and place the puppy at about eye level. Put three words on a card in front of you. For the dog walk, the words could be “welcome,” “route” and “questions.” Give the talk to the puppy.\n\nEach time you reach a new word, glance at the clock. If you arrive at “route” with only 40 seconds left, you have a good place to start editing. Keep the first welcome sentence and move the story of how the group started to the end, where you can leave it out if time runs short.\n\nFor the next take, practice just the directions. Set one minute and explain the route as though your listener has never been to the park. If you hear yourself saying “turn at the usual place,” swap in a landmark a newcomer can see. Try the full introduction again when you’re ready.\n\nThe puppy can sit through as many rehearsals as you like. For feedback on what someone actually understood, ask a person to listen once and tell you where they’d go after the welcome. Their answer may uncover a missing turn even if your timing was perfect."
+    },
+    {
+      "heading": "When to pause, reset or let the clock run",
+      "body": "Use Pause when you want to give the task a certain amount of your time. Say you’ve set aside 15 minutes to practice guitar. Six minutes in, someone asks you to help carry in the groceries. Press Pause. When you sit down again, press Resume to get the remaining nine minutes of practice.\n\nLeave the clock running when the end time matters more. If you’re borrowing the rehearsal room until four, a trip to the front desk for a music stand comes out of your booking. Check the wall clock when you get back. Allow time to pack up and give the next person the room.\n\nPress Reset if you want a fresh run at the same thing. The timer goes back to the length you chose and keeps your task note. Reset also lets you change the minutes, which stay locked while the clock is running or paused. That’s handy when you get two lines into a rehearsal and discover you’re reading the old version. Find the right page, then press Start.\n\nYou can also finish early. If the job was to change one guitar string and the new one is on, put the guitar away. The puppy needs nothing from you before you go. When you come back for a different task, check the note and replace it if you need to."
+    },
+    {
+      "heading": "Run a 25/5 Pomodoro session by hand",
+      "body": "For a Pomodoro-style round, pick 25 minutes of work and follow it with a five-minute break. You’ll start each part yourself. Here’s one way to try it with a reading assignment and a library book you need to return today.\n\nOpen your notes and write the question the assignment asks. Suppose you need an example of how the neighborhood changed after a train station opened. Enter “Find one before-and-after detail” beside the timer. Choose 25 minutes and press Start.\n\nUse the index to find the station. As you read, keep two columns on paper, one for the street before the station opened and one for the street afterward. When you find a detail that belongs in either column, put the page number next to it. A map may give you something the chapter leaves out. Check the date on each map before you compare them.\n\nAt the finish, circle any gap in your notes. Select 5 minutes, change the note to “Break” and start the clock. Sit back and stretch your hands. When the puppy changes pose again, decide whether to return to the book. If you do, switch the timer back to 25 and use the gap you circled as the next task. Check the page numbers before you return the book."
+    },
+    {
+      "heading": "Keep a longer project on the table for 45 minutes",
+      "body": "Try this one when you’d love to work on a hobby and the prospect of putting everything away keeps you from getting it out. You have a dining table until dinner and a half-finished jigsaw puzzle on a board in the closet. Choose 45 minutes, including cleanup.\n\nBefore you start, think through the trip back to the closet. Which loose pieces can stay on the board when you lift it? Find a shallow box for everything else. Leave the lid where you can use it as a sorting tray.\n\nPick a patch of the picture that has an easy place to stop. In a street scene, try the striped awning over the bakery. Put pieces with red stripes in the lid, work on the awning and glance at the puppy whenever you reach for another handful.\n\nWith about ten minutes left, try attaching the section to the main puzzle. If you still have a little island of stripes, let it travel in the lid. Put the loose pieces in the box. Give yourself enough room to carry the board flat and clear the table before dinner.\n\nIf the trip back took longer than you expected, write “Start cleanup with 15 left” on the box. Next time you may be able to go straight to the bakery."
+    },
+    {
+      "heading": "What if you missed the end or closed the tab?",
+      "body": "You look up and the puppy is already in the finish pose. If all you wanted was a stopping point, take it now. If you wanted to measure how long a job took, the countdown alone can only tell you that you reached the end of the interval. Use a clock to record the actual finish time.\n\nFor example, you start sorting receipts at 2:10 with a ten-minute timer. The next time you look up it’s 2:24. Assuming you worked straight through, the job has taken 14 minutes so far. If there’s still a stack left, put a paper clip around the part you’ve checked before taking a break.\n\nIf you close or reload the page by accident, the timer has no saved session to retrieve. If you wrote down the planned finish time, subtract the current time to get the minutes left. For a round due to end at 2:20, coming back at 2:16 gives you four minutes. Enter 4 to finish that stretch.\n\nIf you have no idea when you started, look at what’s still in front of you. Three receipts might be worth finishing now. A whole shoebox can wait until you have a place to spread it out again."
+    },
+    {
+      "heading": "Print a session plan you can pick up tomorrow",
+      "body": "Follow the Session sheet link under the timer and open My focus session in the checklist. The three lines work well for a job you’ll return to in pieces. Fill in the first before you start and save the other two for the end. You can also print the sheet blank and write on it away from the screen.\n\nImagine you’re labeling a family recipe binder with your aunt. On the first line, write “15 minutes. Give the loose recipes page numbers.” Keep a pencil and a handful of sticky tabs nearby in case you find two versions of the same cake.\n\nOn the second line, record what actually happened. “Numbered pages 1 through 18. Found two lemon cakes.” Now someone else can help without opening every page to see how far you got.\n\nUse the third line to leave a question or an instruction. “Ask Aunt Jo which lemon cake has the crunchy top. Start at 19.” If you keep this note in the binder, it’ll be waiting in exactly the right place.\n\nThe task box by the clock and the lines on the sheet are separate. Copy over anything you want on paper, then use the print button and check the preview before closing the page. You can tuck the finished sheet between pages 18 and 19 and call it a day."
+    }
+  ]
+}

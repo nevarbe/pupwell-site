@@ -94,6 +94,8 @@ def seo_head(origin, p, articles):
         {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':label,'item':origin+path} for i,(label,path) in enumerate(items,1)]}]}
     data = json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     extra = '<script src="/tool-widgets.js" defer></script>' if kind == 'tools' or p.get('key',slug) == PUBLISHED[4] else ''
+    if slug == 'puppy-focus-timer':
+        extra = '<script defer src="/puppy-timer.js"></script>'
     if is_story or kind == 'hub':
         extra += '<link rel="stylesheet" href="/stories.css">'
     if is_story:

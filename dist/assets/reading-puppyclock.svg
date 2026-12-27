@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ccc8fc"/><stop offset="1" stop-color="#ffdfcc"/></linearGradient>
+    <path id="star" d="M0-14Q2-2 12 0Q2 2 0 14Q-2 2-12 0Q-2-2 0-14" fill="#ffde67" stroke="#45355c" stroke-width="2.6"/>
+    <g id="daisy" stroke="#665379" stroke-width="2"><path d="M0-6C2-23 17-12 9-4C24-6 19 11 8 6C13 21-6 19-4 8C-17 18-22-1-10-2C-22-13-4-19 0-6" fill="#fffdf5"/><circle r="5" fill="#ffd361"/></g>
+  </defs>
+  <rect width="600" height="360" fill="url(#sky)"/>
+  <circle cx="108" cy="99" r="57" fill="#ffe1a3"/>
+  <path d="M-20 126H173C179 107 164 91 146 96C145 57 91 55 85 88C65 80 47 95 48 108Q28 100-20 107M174 74h90q4-18-16-16c-3-28-40-27-43 2q-23-9-31 14" fill="#fffbf1"/>
+  <path d="M0 206Q67 147 161 173T357 181T600 150V360H0" fill="#a4b8d6"/>
+  <path d="M0 175Q80 142 211 222Q304 261 415 207T600 209V360H0" fill="#92cdad"/>
+  <path d="M0 247Q93 219 251 250T600 244V360H0" fill="#ccdf9f"/>
+  <path d="M28 233l-4-12m9 10 4-9m184 24-3-13m8 13 7-10m331 31-3-13m8 12 7-9M53 331l-4-11m10 10 6-9" fill="none" stroke="#6dac74" stroke-width="4"/>
+  <ellipse cx="395" cy="315" rx="171" ry="14" fill="#629468" opacity=".3"/>
+  <g stroke="#423855" stroke-width="5">
+    <path d="M325 260l-24 47q-5 11 12 9l47-34m136-24 23 49q6 11-11 9l-45-34" fill="#ad89e7"/>
+    <path d="M410 64V24m-21-5q0-9 10-9h22q10 0 10 9v8h-42z" fill="#fdb770"/>
+    <path d="M280 110Q238 57 304 24Q344 7 365 55zm260 0q42-53-24-86Q476 7 455 55z" fill="#ffc775"/>
+    <path d="M278 76Q277 55 300 44M488 39Q514 32 529 57" fill="none" stroke="#fff3cb" stroke-width="7"/>
+    <circle cx="410" cy="174" r="140" fill="#aa93e5"/>
+    <circle cx="410" cy="174" r="124" fill="#fffdf2" stroke-width="4"/>
+    <path d="M410 69v13m0 184v13M305 174h13m184 0h13M336 100l7 7m134 134 7 7M336 248l7-7m134-134 7-7" stroke-width="7"/>
+    <path d="M359 135l51 39 62-56" fill="none" stroke-width="11"/>
+    <circle cx="410" cy="174" r="12" fill="#ff937e" stroke-width="4"/>
+    <path d="M411 187l-18 47" fill="none" stroke="#e98079" stroke-width="4"/>
+  </g>
+  <use href="#star" x="208" y="126"/><use href="#star" x="33" y="50"/><use href="#star" x="565" y="37"/>
+  <use href="#daisy" x="257" y="312"/><use href="#daisy" x="565" y="295"/>
+  <use href="#daisy" transform="translate(34 269) scale(.72)"/>
+</svg>
