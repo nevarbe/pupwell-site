@@ -1,0 +1,118 @@
+{
+  "slug": "routine-builder",
+  "kind": "tools",
+  "title": "Free daily routine builder",
+  "metaTitle": "Free Daily Routine Builder With a Printable Plan",
+  "keyword": "free daily routine builder",
+  "description": "Build a daily routine with up to eight steps. See the time for each step and how many minutes you have to spare. Copy or print your plan for free.",
+  "topic": "Daily planning",
+  "action": "Build my routine",
+  "jump": [
+    [
+      "A lunch break",
+      0
+    ],
+    [
+      "An eight-step day",
+      4
+    ],
+    [
+      "Running late",
+      7
+    ]
+  ],
+  "intro": "Set a start time, name your steps and enter the minutes each takes. Add a deadline to see what fits. Copy your schedule or print a timed checklist for free. No account needed.",
+  "steps": [
+    "Write down when you can start.",
+    "Note any deadline.",
+    "List the steps in order.",
+    "Include any breaks and travel.",
+    "Add each step’s minutes to its start time.",
+    "Check how much time you have left."
+  ],
+  "tip": "Try reading two neighboring steps out loud with the word “immediately” between them. “Finish pottery class and immediately get on the bus.” How far is the stop from the studio?",
+  "question": "Can I build and print a daily routine for free?",
+  "answer": "Yes. You can edit the steps, check the times, copy the text and print a checklist in your browser without signing up or installing an app.",
+  "faqs": [
+    {
+      "question": "Do I need to know my finish time?",
+      "answer": "No. Leave Finish by blank and the last step will show you when the routine ends. Add a deadline later to see how many minutes you have to spare or how far you’ll run over."
+    },
+    {
+      "question": "How many steps can I add?",
+      "answer": "Use one to eight named steps. Each name can have up to 48 characters. Enter 1 to 240 whole minutes per step and keep the total under 24 hours."
+    },
+    {
+      "question": "Will the builder remind me when to switch tasks?",
+      "answer": "No. The times are a plan you can read. For a reminder, set an alarm on your device for the start of the step you’re likely to miss."
+    },
+    {
+      "question": "Can I reopen my routine tomorrow?",
+      "answer": "The builder doesn’t save routines or sync with a calendar or the Pupwell app. Before closing or reloading the page, print your plan or paste a copy into a note you can find tomorrow."
+    }
+  ],
+  "sources": [
+    {
+      "label": "University of Washington · Comparing estimated and actual times (PDF)",
+      "url": "https://academicsupport.uw.edu/site/assets/files/3104/increasing_time_awareness_on_tasks_worksheet_docx.pdf"
+    },
+    {
+      "label": "Stanford Center for Teaching and Learning · Breaking up projects and leaving time between tasks",
+      "url": "https://ctl.stanford.edu/project-planning-graduate-school"
+    },
+    {
+      "label": "University of Kansas · Allowing for travel and unscheduled time",
+      "url": "https://cte.ku.edu/managing-your-time"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Try a 45-minute lunch break",
+      "body": "To build your own routine, replace the three sample steps. Type each name in Step and the minutes it takes in Min. Change Start time to see the whole schedule shift. If you have a deadline, enter it in Finish by.\n\nWant to try the example first? Leave the three rows as they are. You take lunch at 12:10 PM and need to be back at your desk by 12:55 PM. You’ve been carrying a little sketchbook to work every day. So far the only thing on the first page is a grocery list. How much time could you spend drawing outside?\n\n“Pick up lunch and find a seat” takes eight minutes, putting you in the courtyard at 12:18. “Eat lunch” takes 20 minutes, bringing you to 12:38. Allow seven minutes for “Walk back to my desk” and you’d finish at 12:45.\n\nThat gives you ten minutes to draw. If you’d like a few minutes in case there’s a line at the counter, try seven.\n\nChoose Add step, name it “Sketch one detail” and enter 7. Look at where that new step falls. Are you still in the courtyard when you open your sketchbook?"
+    },
+    {
+      "heading": "Move a step and check what changes",
+      "body": "Move the new sketch step up one spot so it comes before the walk back. At 12:38 you can open the sketchbook. At 12:45 you’ll start walking back. You’ll reach your desk at 12:52, three minutes ahead of your deadline.\n\nMove the sketch down again and watch the finish time. It’s still 12:52. Both plans take 42 minutes. One gives you a view of the courtyard fountain. The other gives you a very good look at the stapler.\n\nUse the up and down controls to try an order that suits the place you’ll be. If you’re deciding between two orders, look for the first step that takes you out of a room. Read the rows below it. Would you have to come back for anything?\n\nSometimes switching the order also saves a trip. Say you usually spend four minutes going back downstairs for a package. If you can pick it up on your way in, remove the separate trip and include the time at the mailroom in your walk back. Changing the order alone leaves every duration as you entered it."
+    },
+    {
+      "heading": "Name a step you’ll know how to finish",
+      "body": "What would you have to see before you could check off “Sketch one detail”? Maybe it’s the shape of the fountain bowl and the crooked head of the stone bird on top. Write “Draw the bird on the fountain” if you already know what caught your eye.\n\nFor something you do every day, leave room for the subject to change. “Draw one shape and its shadow” will work on the day someone drains the fountain and wraps it in a blue tarp. It also gives you an easy place to stop when it’s time to head back.\n\nYou can use the same idea for a job with no natural end. Suppose you answer questions for a neighborhood group each afternoon. Read “Catch up on messages” as though someone has just handed you the list. Would you open the oldest thread, check for new requests or answer the person who sent four follow-ups?\n\nTry “Reply to questions about tonight’s event.” If the inbox is busy, set aside the last minute of that step to mark any questions still waiting for an answer. Tomorrow you can change just the last few words to fit what’s coming up."
+    },
+    {
+      "heading": "Find the minutes missing between two rows",
+      "body": "A step starts the moment the one above it ends. The builder skips blank rows, so leaving a space in the list won’t give you a break. Give that time a name and a length.\n\nTake an afternoon on campus. You finish a lab at 2:15 PM, want to pick up a book and have a tutoring appointment at 3:00. Enter the parts you know first. Walking to the library takes 8 minutes, finding the book takes 12 and checking it out takes 5. You’re done at 2:40.\n\nWhere are you at 2:40? Still at the checkout desk. The tutoring center is a ten-minute walk away. Add that trip as a fourth step and you’ll arrive at 2:50.\n\nYou could leave those last ten minutes open. If you’d like to sit down for five minutes in the library courtyard, add a five-minute break and move it above the walk. Now you’ll leave the library at 2:45 and reach tutoring at 2:55.\n\nTry pointing to the building where each step ends on a campus map. If your finger has to jump across the quad to start the next one, add the walk."
+    },
+    {
+      "heading": "Plan a workday in eight steps",
+      "body": "For a view of the whole day, give each stretch of time one row. Choose Copy plan and paste your lunch list into a note, then use Clear to remove the steps. Set the start to 9:00 AM and the finish to 5:00 PM. Try this schedule for someone who helps run a community arts center.\n\nThe first two rows are “Set up the gallery” for 150 minutes and “Meet with volunteers” for 40. The meeting runs from 11:30 to 12:10.\n\nFor rows three and four, use “Lunch” for 45 minutes and “Open the registration desk” for 5. The desk will be ready at 1:00.\n\nNext put in “Take class registrations” for 135 minutes and “Afternoon break” for 15. That gets you to 3:30. The last two rows are “Write class descriptions” for 75 minutes and “Leave notes for tomorrow” for 15.\n\nThe eight rows fill exactly 480 minutes. What happened to the three minutes you had left at lunch? They’re still inside that 45-minute lunch block. Using all 45 here keeps the desk setup at 12:55 even if you get back a little early.\n\nIf you want the details at noon, keep the shorter list next to the day’s schedule. You can check off the walk on one sheet and lunch on the other."
+    },
+    {
+      "heading": "What if the meeting has to start at 11:30?",
+      "body": "Finish by checks the end of the entire routine. A meeting in the middle can still land at the wrong time, even when the last row looks perfect.\n\nTry it on the arts center schedule. A delivery of frames will add 15 minutes to gallery setup. Increase the first row to 165 minutes. Your list now puts the meeting at 11:45 and the end of the day at 5:15.\n\nCut 15 minutes from writing class descriptions and the end time goes back to 5:00. The volunteers will still spend a quarter of an hour waiting for you. Check the time beside their meeting.\n\nWhich part of setup could wait until the afternoon? Suppose you can put the new frames in the office and hang them after your break. Put setup back at 150 minutes. Change the writing row to “Hang frames and write class descriptions” and give it the full 75 minutes, with 15 for the frames and 60 for writing.\n\nIf you need to see that split on paper, make an afternoon schedule of its own starting at 3:30. You’ll be able to see at a glance when to put the hammer down."
+    },
+    {
+      "heading": "Count overlapping tasks once",
+      "body": "Suppose you make prints of your drawings to sell at the arts center. Each afternoon you spend five minutes choosing the files and loading paper. The printer then runs for 20 minutes. You need another ten minutes to put labels on envelopes and five to count the finished prints.\n\nAs four separate rows, those jobs take 40 minutes. If you start at 4:00 PM, the last box on the checklist takes you to 4:40. But you can label envelopes while the prints come out.\n\nTry three rows. Keep the first five minutes for setup. Call the middle row “Print batch and label envelopes” and give it 20 minutes. Keep five minutes for the count. You’ll finish at 4:30.\n\nThere’s a useful question to ask before you combine two steps. How soon can you actually start the second one? If the labels need a number from the last print in the batch, you’ll have to wait until 4:25 to begin. Keep the separate ten-minute row in that case.\n\nTry writing the start and stop times of the shorter job under the longer one on paper. If one end sticks out, add just those extra minutes to your plan."
+    },
+    {
+      "heading": "Rebuild the rest of a routine when you’re running late",
+      "body": "Back in the courtyard, the line was six minutes longer than you expected. You’ve just sat down with lunch at 12:24. There are 31 minutes until you need to be at your desk. Is there still time to draw?\n\nGo back to the lunchtime list with the seven-minute sketch before the walk. Remove the pickup step because you’ve already done it. Change Start time to 12:24 PM and keep Finish by at 12:55 PM.\n\nLunch, drawing and walking still take 34 minutes. You’ll get back at 12:58, three minutes over. The first half of the delay used up the three minutes you had to spare.\n\nFor a quick drawing, change the sketch to “Draw the outline” and give it two minutes. You’ll eat until 12:44, draw until 12:46 and get back at 12:53. Or remove the sketch and take the walk at 12:44. You’ll have four minutes to settle in at your desk.\n\nIf you’re already halfway through a step when you check the time, enter just the part that’s left. Keeping all 20 minutes for lunch after you’ve spent ten of them eating would count those ten twice."
+    },
+    {
+      "heading": "Check a routine that crosses midnight",
+      "body": "Every day you and a friend in another city send each other photos of your sketches. It’s 11:45 PM where you live, and you’ve agreed to send yours by 12:15 AM. Use your own local time for both entries. The earlier reading on the clock puts the deadline on the next day.\n\nGive yourself 12 minutes to finish a drawing, eight to photograph it and five to write a note and send it. You’ll put the pencil down at 11:57 PM. The photo will be ready at 12:05 AM and the note will go out by 12:10 AM. Look for the next-day marker and five minutes to spare.\n\nIf you expected half an hour and the schedule gives you most of a day, check AM and PM first. For a deadline just after midnight, you want 12:15 AM. A quarter past noon is 12:15 PM.\n\nThe start and deadline have to be different. If all you need is the time you’ll finish, leave the deadline empty. If the clocks change overnight, split the plan in two and check the local time before starting the second part."
+    },
+    {
+      "heading": "What to check when the schedule looks wrong",
+      "body": "If an activity is missing, look at the Step field. A number on its own won’t give you a named step. If you meant to keep ten minutes free, enter “Open time” beside the 10. If you see a trip you never planned to take, check for a sample row you haven’t replaced.\n\nIf you’ve just wiped the list by mistake, choose Undo clear.\n\nIf a duration won’t work, check the unit. An hour and a quarter is 75 in the Min field. Use whole minutes from 1 to 240. For a five-hour booking at a booth, enter 150 minutes at the table, a 15-minute break and 135 more minutes at the table. With two stretches of 150 and a break you’d run over by 15 minutes.\n\nIf you’ve reached eight rows, look for two small jobs you always do together. “Count cash and close the register” can fit on one line. Add their minutes together if you do one after the other. Keep separate rows for anything you need to check off independently.\n\nThe whole list must take less than 24 hours. For a longer plan, keep a separate copy for each day."
+    },
+    {
+      "heading": "Replace a guess with a time you’ve measured",
+      "body": "Pick one row you’re unsure about. On the printed checklist, jot down when you actually start it and when you finish. Compare the difference with the minutes you entered. The University of Washington has a worksheet for doing this across several tasks if you’d like more room.\n\nFor the lunch pickup, check your watch as you leave your desk and again when you sit down in the courtyard. If you only time the wait at the counter, you’ll miss the elevator ride and the hunt for a dry bench.\n\nSay Monday’s trip takes eight minutes, Tuesday’s takes 14 and Wednesday’s takes nine. Tuesday was the day you stood in line to order. On the other two days you’d ordered ahead.\n\nTry two versions of the first row. For an order that’s ready, allow nine minutes. For a walk-up order, allow 14. Keeping the 20-minute lunch and seven-minute walk leaves nine minutes for drawing and delays on one day and four on the other.\n\nIf you’d like two minutes to spare either way, you can put seven minutes of drawing on the first schedule and two on the second. Now you can pick a plan by checking whether you’ve already ordered."
+    },
+    {
+      "heading": "Keep a copy for tomorrow",
+      "body": "When a version looks right, choose Copy plan and paste the text into a note. If a box labeled “Select and copy your plan” appears, select the text there and use your device’s Copy command. Give the note a name you’ll recognize at lunchtime, like “Ordered ahead.” Check that you can see the last step in the note before you change anything in the builder.\n\nTo keep a second version, edit the pickup and drawing times, copy again and paste below the first plan. Name this one “Order at the counter.” Both routines end at 12:53 PM, so check the first two rows to tell them apart.\n\nChoose Print plan while the version you want is on the screen. Check the preview for the right start time and the boxes next to your steps. If the pages look alike, write the name of each plan across the top as it comes out of the printer.\n\nIf the interactive builder doesn’t load, print the blank schedule and use the “Before I start” checklist underneath. Write the start time beside the first step. Add its minutes, write down the result beside the next step and keep going until you’ve added the minutes for the last one. Circle the time you need to start walking back. Slip the page inside the cover of your sketchbook."
+    }
+  ]
+}

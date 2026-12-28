@@ -1,4 +1,10 @@
 /* Localized guides and printable worksheets */
+.scene-lunchplan .layer-1{width:40%;left:2%;bottom:3%}
+.story.story-lunchplan{--wash:#d9f0e4;--accent:#265a4f}
+.scene-chorequest .layer-1{width:43%;left:1.5%;bottom:3%}
+.story.story-chorequest{--wash:#eee6ff;--accent:#5b438b}
+.scene-campusbag .layer-1{width:39%;right:1%;bottom:4%;transform:scaleX(-1)}
+.story.story-campusbag{--wash:#ffebc4;--accent:#824516}
 .scene-apartment .layer-1{width:42%;left:1%;bottom:2%}
 .story-apartment{--wash:#fae4cc;--accent:#84471d}
 .scene-washbasin .layer-1{width:42%;right:1%;bottom:1%;transform:scaleX(-1)}

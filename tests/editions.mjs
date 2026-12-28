@@ -22,7 +22,8 @@ try {
  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
  assert.equal(new Set(urls).size,urls.length);
  const pairs=new Map(),visited=new Set();
- const newWorksheets=['/en/tools/puppy-focus-timer/','/en/guides/first-apartment-chores/','/en/checklists/bathroom-cleaning/'];
+ const newWorksheets=['/en/tools/puppy-focus-timer/','/en/guides/first-apartment-chores/','/en/checklists/bathroom-cleaning/',
+   '/en/compare/habitica-alternative/','/en/checklists/college-backpack/'];
  const preview=async name=>{
    if(process.env.SAVE_PREVIEWS) await p.screenshot({path:'proof/edition-'+name+'.png'});
  };
@@ -46,6 +47,7 @@ try {
    assert.ok(list.length>=(lang==='en'?42:lang==='fr'?11:21));
    if(lang==='en'){
      for(const path of newWorksheets) assert.ok(list.includes(path),path);
+     assert.ok(list.includes('/en/tools/routine-builder/'));
      assert.ok(list.includes('/en/compare/structured-alternative/'));
      assert.ok(list.includes('/en/checklists/work-from-home/'));
      assert.ok(list.includes('/en/guides/adhd-paper-clutter/'));
@@ -114,6 +116,13 @@ try {
        await p.setViewportSize({width,height:width>900?930:844});
        const overflow=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('h1,h2,.steps li,.seven,.prompt-picker,.logo,.edition-switch,.jump,.shelf,.actions,.topbar,.bottom,.story-copy,.filters,details,summary,.widget button,.tabs,table,.info,.clock-panel,.promo a,.widget,.gallery,.do-it,.prose,.wash-fields')].filter(x=>!x.classList.contains('sr-only')&&x.clientWidth>0&&x.scrollWidth>x.clientWidth+1).map(x=>[x.tagName,x.className,x.scrollWidth-x.clientWidth]));
        if(overflow.length)errors.push(path+' width '+width+' '+JSON.stringify(overflow));
+       if(path==='/en/tools/routine-builder/'){
+         assert.ok(await p.locator('.story-intro .scene').evaluate(scene=>{
+           const rect=scene.getBoundingClientRect();
+           const art=scene.querySelector('img').getBoundingClientRect();
+           return rect.width>0 && art.width<=rect.width+1 && art.height<=rect.height+1;
+         }),'Routine illustration outside header at '+width);
+       }
        if([390,1280].includes(width))await preview(slug+'-'+width);
      }
      if(path===hub)continue;
@@ -179,6 +188,68 @@ try {
        await notes.locator('summary').click();
        await p.click('.board .reset');
        await p.setViewportSize({width:390,height:844});
+     }
+     if(path==='/en/compare/habitica-alternative/'){
+       assert.deepEqual((await p.locator('#comparison thead th').allTextContents()).slice(1),['Habitica','Pupwell']);
+     }
+     if(path==='/en/tools/routine-builder/'){
+       assert.equal(graph['@type'],'WebApplication');
+       assert.equal(graph.offers.price,'0');
+       const words=await p.locator('article .prose section[id^="part-"] p').evaluateAll(nodes=>
+         nodes.map(n=>n.innerText).join(' ').trim().split(/\s+/).length);
+       assert.ok(words>=2000);
+       const rows=p.locator('#plan-steps li'), list=p.locator('#plan-list li');
+       const summary=()=>p.textContent('#plan-summary');
+       assert.match(await summary(),/35 minutes .*12:45 PM .*10 minutes to spare/);
+       await list.last().locator('input').check();
+       await p.click('#add-step');
+       assert.equal(await list.count(),3);
+       await rows.last().locator('input').first().fill('Sketch <something>');
+       const duration=rows.last().locator('input').last();
+       for(const value of ['','0','1.5','241','1e2','-5']){
+         await duration.fill(value);
+         assert.equal(await list.count(),0);
+         assert.ok(await p.isDisabled('#copy-plan')&&await p.isDisabled('#print-plan'));
+         assert.match(await summary(),/whole minutes/);
+       }
+       await duration.fill('7');
+       await rows.last().locator('[data-move=up]').click();
+       assert.match(await summary(),/42 minutes .*12:52 PM .*3 minutes to spare/);
+       assert.match(await list.nth(2).textContent(),/Sketch <something>/);
+       assert.ok(await list.last().locator('input').isChecked());
+       await p.click('#copy-plan');
+       assert.match(await p.evaluate(()=>window.__copied),/\[x\] 12:45 PM .*12:52 PM .*Walk back/);
+       await p.click('#clear-plan');
+       assert.equal(await list.count(),0);
+       await p.click('#undo-clear');
+       assert.equal(await list.count(),4);
+       await rows.nth(2).locator('[data-move=down]').click();
+       await rows.last().locator('[data-move=remove]').click();
+       assert.ok(await list.last().locator('input').isChecked());
+       await p.fill('#plan-start','23:50');
+       await p.fill('#plan-end','00:20');
+       assert.match(await summary(),/12:25 AM next day .*5 minutes over/);
+       await p.fill('#plan-end','00:25');
+       assert.match(await summary(),/Right on time/);
+       await p.fill('#plan-end','23:50');
+       assert.match(await summary(),/different finish/);
+       await p.fill('#plan-end','');
+       assert.equal(await summary(),'35 minutes · Ends at 12:25 AM next day');
+       await p.fill('#plan-start','');
+       assert.ok(await p.isDisabled('#print-plan'));
+       await p.fill('#plan-start','23:50');
+       for(let i=3;i<8;i++)await p.click('#add-step');
+       assert.ok(await p.isDisabled('#add-step'));
+       for(const row of await rows.all()){
+         await row.locator('input').first().fill('x'.repeat(48));
+         await row.locator('input').last().fill('180');
+       }
+       assert.match(await summary(),/under 24 hours/);
+       await duration.fill('179');
+       assert.equal(await list.count(),8);
+       await pdf(slug+'-filled');
+       await p.reload();
+       assert.equal(await list.count(),3);
      }
      if(path==='/en/tools/puppy-focus-timer/'){
        assert.equal(graph['@type'],'WebApplication');

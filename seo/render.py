@@ -94,8 +94,9 @@ def seo_head(origin, p, articles):
         {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':label,'item':origin+path} for i,(label,path) in enumerate(items,1)]}]}
     data = json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     extra = '<script src="/tool-widgets.js" defer></script>' if kind == 'tools' or p.get('key',slug) == PUBLISHED[4] else ''
-    if slug == 'puppy-focus-timer':
-        extra = '<script defer src="/puppy-timer.js"></script>'
+    if slug in ('puppy-focus-timer', 'routine-builder'):
+        script = 'puppy-timer' if slug=='puppy-focus-timer' else 'routine-builder'
+        extra = f'<script defer src="/{script}.js"></script>'
     if is_story or kind == 'hub':
         extra += '<link rel="stylesheet" href="/stories.css">'
     if is_story:
@@ -104,6 +105,8 @@ def seo_head(origin, p, articles):
         alternatives = {**p['alternates'],'x-default':p['alternates']['en']}
         extra += ''.join(f'<link rel="alternate" hreflang="{code}" href="{origin}{path}">' for code,path in alternatives.items())
         extra += '<link rel="stylesheet" href="/editions.css">'
+        if slug == 'routine-builder':
+            extra += '<link rel="stylesheet" href="/routine-builder.css">'
         extra += '<script defer src="/editions.js"></script>'
     return f'''<!doctype html>
 <html lang="{lang}"><head>

@@ -44,14 +44,20 @@ REMOTE = 'work-from-home'
 PUPPY_TIMER = 'puppy-focus-timer'
 APARTMENT = 'first-apartment-chores'
 BATHROOM = 'bathroom-cleaning'
+HABITICA = 'habitica-alternative'
+BACKPACK = 'college-backpack'
+BUILDER = 'routine-builder'
 EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
-EN_ONLY = {PUPPY_TIMER, APARTMENT, BATHROOM, STRUCTURED, REMOTE, WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
+EN_ONLY = {HABITICA, BACKPACK, BUILDER, PUPPY_TIMER, APARTMENT, BATHROOM, STRUCTURED, REMOTE, WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
            WAITING, REPLIES, PAPER, BEDTIME, TEN_MINUTES, LUNCH, ALARM}
 PARTIAL = {key: {'en','de','es','ja'} for key in
            (FOREST, UNPACK, WINS, WATER, SHIFTS, KITCHEN, RESET, GROCERY, STACK, SIP)}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    BUILDER: ('lunchplan', 'notes', '2026-12-28', [MORNING, SHIFTS, PUPPY_TIMER]),
+    BACKPACK: ('campusbag', 'wave', '2026-12-28', [STUDY, 'study-without-checking-your-phone', BOTTLE]),
+    HABITICA: ('chorequest', 'tail', '2026-12-28', [APARTMENT, TRACKER, FINCH]),
     PUPPY_TIMER: ('puppyclock', 'tail', '2026-12-27', [STUDY, REFOCUS, 'body-doubling-with-a-friend']),
     APARTMENT: ('apartment', 'notes', '2026-12-27', [KITCHEN, LAUNDRY, BATHROOM]),
     BATHROOM: ('washbasin', 'wave', '2026-12-27', [APARTMENT, GUESTS, LAUNDRY]),
@@ -127,7 +133,8 @@ def editions(legacy):
     for lang,pages in result.items():
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
-            next_up = {STUDY:PUPPY_TIMER, KITCHEN:APARTMENT, 'adhd-shower-routine':BATHROOM,
+            next_up = {FINCH:HABITICA, EVENING:BACKPACK, STRUCTURED:BUILDER,
+                       STUDY:PUPPY_TIMER, KITCHEN:APARTMENT, 'adhd-shower-routine':BATHROOM,
                        THREE_GOALS:STRUCTURED, SHIFTS:REMOTE,
                        BEDTIME:WIND_DOWN, WINS:THREE_GOALS, UNPACK:CARRY_ON, NIGHTSTAND:BEDTIME, PAPER:TEN_MINUTES, WAITING:LUNCH,
                        'study-without-checking-your-phone':FOREST, LAUNDRY:UNPACK,
@@ -183,6 +190,48 @@ def puppy_timer(p):
           <div class="timer-actions"><button type="button" class="primary">Start</button><button type="button" class="timer-reset">Reset</button></div>
           <div class="timer-foot">Silent · Keep this tab open · <a href="#activity">Session sheet</a></div>
         </div>
+      </div>
+    </section>'''
+
+def routine_builder():
+    return '''<section id="routine-builder" tabindex="-1" aria-label="Daily routine builder">
+      <noscript>Enable JavaScript to calculate times, or print the blank schedule and checklist below.</noscript>
+      <div class="routine-editor" hidden>
+        <div class="plan-heading"><h2>Build your day</h2>
+          <button type="button" id="undo-clear" hidden>Undo clear</button>
+          <button type="button" id="clear-plan">Clear</button>
+        </div>
+        <div class="plan-times">
+          <label>Start time<input type="time" id="plan-start" value="12:10" required></label>
+          <label>Finish by <small>(optional)</small><input type="time" id="plan-end" value="12:55"></label>
+        </div>
+        <p class="plan-hint">An earlier finish means the next day. Edit the example or clear it to start fresh.</p>
+        <template id="plan-step">
+          <li>
+            <label>Step <span class="step-no"></span><input type="text" maxlength="48" autocomplete="off" placeholder="What will you do?"></label>
+            <label>Min<input type="text" inputmode="numeric" autocomplete="off" aria-describedby="plan-limits"></label>
+            <div class="plan-move">
+              <button type="button" data-move="up">↑</button><button type="button" data-move="down">↓</button>
+              <button type="button" data-move="remove">×</button>
+            </div>
+          </li>
+        </template>
+        <ol id="plan-steps"></ol>
+        <button type="button" id="add-step">+ Add step</button>
+        <p class="plan-hint" id="plan-limits">Up to 8 steps, each 1–240 whole minutes. Leave the name empty to skip a row.</p>
+      </div>
+      <div class="routine-preview">
+        <h2>My daily routine</h2>
+        <div id="plan-summary" role="status" aria-atomic="true"></div>
+        <ol id="plan-list"></ol>
+        <div class="blank-plan"><span>Time</span><span>Step</span><span>Minutes</span></div>
+        <div class="plan-actions" hidden>
+          <button type="button" class="primary" id="print-plan">Print plan</button>
+          <button type="button" id="copy-plan">Copy plan</button>
+        </div>
+        <div class="plan-hint" id="plan-copy-status" role="status"></div>
+        <label id="plan-manual" hidden>Select and copy your plan<textarea rows="6" readonly></textarea></label>
+        <p class="plan-hint">Your routine stays on this page. Print or copy it before you leave.</p>
       </div>
     </section>'''
 
@@ -257,6 +306,8 @@ def print_lines(title, labels):
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    HABITICA: ('My chore app test', ['Chore and what makes it due', 'What counts as done and who logs it', 'Where I’ll look next time']),
+    BACKPACK: ('My campus day', ['Day, classes and rooms', 'What to bring for a specific class', 'What to turn in, pick up or return']),
     PUPPY_TIMER: ('My focus session', ['Minutes and one task', 'What I got done', 'Where to start next time']),
     APARTMENT: ('Our first week of chores', ['After use · job, person and finish', 'Weekly · day, person and job', 'When supplies run low · trigger, person and next step']),
     BATHROOM: ('My bathroom notes', ['Room, date and time it’s free', 'One extra job or supply to buy', 'What’s left, who and when']),
@@ -295,7 +346,7 @@ WORKSHEETS = {
 
 def personal_sheet(p, subtitle):
     title, labels = WORKSHEETS[p['key']] if p['lang']=='en' else p['sheet']
-    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON, STRUCTURED, REMOTE, PAPER, PUPPY_TIMER, APARTMENT, BATHROOM}
+    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON, STRUCTURED, REMOTE, PAPER, PUPPY_TIMER, APARTMENT, BATHROOM, HABITICA, BACKPACK}
              else '<input type="text" maxlength="90" autocomplete="off">')
     fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
@@ -304,6 +355,8 @@ def personal_sheet(p, subtitle):
     return print_lines(title, labels) + checklist(p, subtitle, notes=notes, lang=p['lang'])
 
 def activity(p,t):
+    if p['key']==BUILDER:
+        return checklist(p, 'Before I start', lang=p['lang'])
     if p['key'] in COVERS:
         return localized.activity(p)
     if 'plans' in p:
@@ -351,15 +404,16 @@ def article(p,pages):
     label = e(p['topic'])
     if p.get('episode'):
         label = f'<a class="series-link" href="{HUBS[lang]}#puppy-explains">{label}</a>'
-    target = {STUDY:'study-clock', PUPPY_TIMER:'puppy-timer', FINCH:'comparison', FOREST:'comparison', STRUCTURED:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
+    target = {STUDY:'study-clock', PUPPY_TIMER:'puppy-timer', BUILDER:'routine-builder', FINCH:'comparison', FOREST:'comparison', STRUCTURED:'comparison', HABITICA:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
     table = '<section class="feature-table" id="comparison"><h2>'+t['table']+'</h2>'+comparison(p)+'</section>' if target=='comparison' else ''
+    interactive = routine_builder() if p['key']==BUILDER else ''
     return f'''<nav class="crumb" aria-label="{t['crumb']}"><a href="/{lang}/">{home}</a> / <a href="{HUBS[lang]}">{library}</a></nav>
     <article class="story edition story-{p['scene']}">
       <header class="story-intro"><div>
         <div class="eyebrow">{icon(p['kind'])} {label} <i></i> {mins} {t['mins']}</div>
         <h1>{e(p['title'])}</h1><p>{e(p['intro'])}</p>
         <nav class="jump" aria-label="{toc}"><div><a class="go-tool" href="#{target}">{e(p['action'])} ↓</a>{jump}</div></nav>
-      </div>{focal}</header>{table}
+      </div>{focal}</header>{table}{interactive}
       <div class="story-layout">
         <aside class="do-it" id="activity" aria-label="{e(p['action'])}">{tools}</aside>
         <div class="prose">{prose(p)}</div>
