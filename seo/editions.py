@@ -47,14 +47,20 @@ BATHROOM = 'bathroom-cleaning'
 HABITICA = 'habitica-alternative'
 BACKPACK = 'college-backpack'
 BUILDER = 'routine-builder'
+MOVING = 'first-week-after-moving'
+SITTER = 'pet-sitter-handoff'
+DAY_ONE = 'day-one-alternative'
 EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
-EN_ONLY = {HABITICA, BACKPACK, BUILDER, PUPPY_TIMER, APARTMENT, BATHROOM, STRUCTURED, REMOTE, WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
+EN_ONLY = {MOVING, SITTER, DAY_ONE, HABITICA, BACKPACK, BUILDER, PUPPY_TIMER, APARTMENT, BATHROOM, STRUCTURED, REMOTE, WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
            WAITING, REPLIES, PAPER, BEDTIME, TEN_MINUTES, LUNCH, ALARM}
 PARTIAL = {key: {'en','de','es','ja'} for key in
            (FOREST, UNPACK, WINS, WATER, SHIFTS, KITCHEN, RESET, GROCERY, STACK, SIP)}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    MOVING: ('newkeys', 'wave', '2026-12-29', [APARTMENT, BUILDER, DEPARTURE]),
+    SITTER: ('visitlist', 'tail', '2026-12-29', [CARRY_ON, UNPACK, GUESTS]),
+    DAY_ONE: ('rainyday', 'notes', '2026-12-29', [FIRST_PAGE, PROMPTS, WINS]),
     BUILDER: ('lunchplan', 'notes', '2026-12-28', [MORNING, SHIFTS, PUPPY_TIMER]),
     BACKPACK: ('campusbag', 'wave', '2026-12-28', [STUDY, 'study-without-checking-your-phone', BOTTLE]),
     HABITICA: ('chorequest', 'tail', '2026-12-28', [APARTMENT, TRACKER, FINCH]),
@@ -133,7 +139,8 @@ def editions(legacy):
     for lang,pages in result.items():
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
-            next_up = {FINCH:HABITICA, EVENING:BACKPACK, STRUCTURED:BUILDER,
+            next_up = {APARTMENT:MOVING, CARRY_ON:SITTER, FIRST_PAGE:DAY_ONE,
+                       FINCH:HABITICA, EVENING:BACKPACK, STRUCTURED:BUILDER,
                        STUDY:PUPPY_TIMER, KITCHEN:APARTMENT, 'adhd-shower-routine':BATHROOM,
                        THREE_GOALS:STRUCTURED, SHIFTS:REMOTE,
                        BEDTIME:WIND_DOWN, WINS:THREE_GOALS, UNPACK:CARRY_ON, NIGHTSTAND:BEDTIME, PAPER:TEN_MINUTES, WAITING:LUNCH,
@@ -306,6 +313,9 @@ def print_lines(title, labels):
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    MOVING: ('My first week in a new home', ['The moment I want back', 'What I’ll use and where it will live', 'My fallback and when I’ll try again']),
+    SITTER: ('My pet sitter handoff', ['Pet, first visit and last visit', 'Meals, daily routine and supplies', 'Who to contact and how to report back']),
+    DAY_ONE: ('My iPhone journal test', ['What I want to keep', 'How I’ll find it later', 'Which app and what stays in Day One']),
     HABITICA: ('My chore app test', ['Chore and what makes it due', 'What counts as done and who logs it', 'Where I’ll look next time']),
     BACKPACK: ('My campus day', ['Day, classes and rooms', 'What to bring for a specific class', 'What to turn in, pick up or return']),
     PUPPY_TIMER: ('My focus session', ['Minutes and one task', 'What I got done', 'Where to start next time']),
@@ -346,7 +356,7 @@ WORKSHEETS = {
 
 def personal_sheet(p, subtitle):
     title, labels = WORKSHEETS[p['key']] if p['lang']=='en' else p['sheet']
-    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON, STRUCTURED, REMOTE, PAPER, PUPPY_TIMER, APARTMENT, BATHROOM, HABITICA, BACKPACK}
+    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON, STRUCTURED, REMOTE, PAPER, PUPPY_TIMER, APARTMENT, BATHROOM, HABITICA, BACKPACK, MOVING, SITTER, DAY_ONE}
              else '<input type="text" maxlength="90" autocomplete="off">')
     fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
@@ -404,7 +414,7 @@ def article(p,pages):
     label = e(p['topic'])
     if p.get('episode'):
         label = f'<a class="series-link" href="{HUBS[lang]}#puppy-explains">{label}</a>'
-    target = {STUDY:'study-clock', PUPPY_TIMER:'puppy-timer', BUILDER:'routine-builder', FINCH:'comparison', FOREST:'comparison', STRUCTURED:'comparison', HABITICA:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
+    target = {STUDY:'study-clock', PUPPY_TIMER:'puppy-timer', BUILDER:'routine-builder', FINCH:'comparison', FOREST:'comparison', STRUCTURED:'comparison', HABITICA:'comparison', DAY_ONE:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
     table = '<section class="feature-table" id="comparison"><h2>'+t['table']+'</h2>'+comparison(p)+'</section>' if target=='comparison' else ''
     interactive = routine_builder() if p['key']==BUILDER else ''
     return f'''<nav class="crumb" aria-label="{t['crumb']}"><a href="/{lang}/">{home}</a> / <a href="{HUBS[lang]}">{library}</a></nav>

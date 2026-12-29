@@ -23,7 +23,8 @@ try {
  assert.equal(new Set(urls).size,urls.length);
  const pairs=new Map(),visited=new Set();
  const newWorksheets=['/en/tools/puppy-focus-timer/','/en/guides/first-apartment-chores/','/en/checklists/bathroom-cleaning/',
-   '/en/compare/habitica-alternative/','/en/checklists/college-backpack/'];
+   '/en/compare/habitica-alternative/','/en/checklists/college-backpack/',
+   '/en/guides/first-week-after-moving/','/en/checklists/pet-sitter-handoff/','/en/compare/day-one-alternative/'];
  const preview=async name=>{
    if(process.env.SAVE_PREVIEWS) await p.screenshot({path:'proof/edition-'+name+'.png'});
  };
@@ -116,12 +117,12 @@ try {
        await p.setViewportSize({width,height:width>900?930:844});
        const overflow=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('h1,h2,.steps li,.seven,.prompt-picker,.logo,.edition-switch,.jump,.shelf,.actions,.topbar,.bottom,.story-copy,.filters,details,summary,.widget button,.tabs,table,.info,.clock-panel,.promo a,.widget,.gallery,.do-it,.prose,.wash-fields')].filter(x=>!x.classList.contains('sr-only')&&x.clientWidth>0&&x.scrollWidth>x.clientWidth+1).map(x=>[x.tagName,x.className,x.scrollWidth-x.clientWidth]));
        if(overflow.length)errors.push(path+' width '+width+' '+JSON.stringify(overflow));
-       if(path==='/en/tools/routine-builder/'){
+       if(path==='/en/tools/routine-builder/' || newWorksheets.includes(path)){
          assert.ok(await p.locator('.story-intro .scene').evaluate(scene=>{
            const rect=scene.getBoundingClientRect();
            const art=scene.querySelector('img').getBoundingClientRect();
            return rect.width>0 && art.width<=rect.width+1 && art.height<=rect.height+1;
-         }),'Routine illustration outside header at '+width);
+         }),path+' illustration outside header at '+width);
        }
        if([390,1280].includes(width))await preview(slug+'-'+width);
      }
@@ -191,6 +192,10 @@ try {
      }
      if(path==='/en/compare/habitica-alternative/'){
        assert.deepEqual((await p.locator('#comparison thead th').allTextContents()).slice(1),['Habitica','Pupwell']);
+     }
+     if(path==='/en/compare/day-one-alternative/'){
+       assert.deepEqual((await p.locator('#comparison thead th').allTextContents()).slice(1),['Day One','Pupwell']);
+       assert.equal(await p.locator('.prose a[href="#activity"]').count(),1);
      }
      if(path==='/en/tools/routine-builder/'){
        assert.equal(graph['@type'],'WebApplication');
