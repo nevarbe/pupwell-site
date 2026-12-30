@@ -1,0 +1,340 @@
+{
+  "slug": "journal-prompt-generator",
+  "kind": "tools",
+  "title": "Free journal prompt generator",
+  "metaTitle": "Free Journal Prompt Generator With 40 Sentence Starters",
+  "keyword": "free journal prompt generator",
+  "description": "Get a random journal prompt with a sentence starter and a follow-up question. Choose from five topics, copy your prompt or print a short entry. No sign-up.",
+  "topic": "Habits & reflection",
+  "action": "Get a journal prompt",
+  "jump": [
+    [
+      "A sample entry",
+      0
+    ],
+    [
+      "A hard choice",
+      5
+    ],
+    [
+      "Print an entry",
+      11
+    ]
+  ],
+  "intro": "Pick a topic or let the generator surprise you. Each of the 40 prompts comes with a sentence you can finish and a follow-up question for when you want to keep writing. It’s free, with no sign-up.",
+  "promptSets": [
+    {
+      "label": "Today",
+      "items": [
+        {
+          "prompt": "What did I do while I was waiting today?",
+          "starter": "While I waited for…",
+          "follow": "What made me look up?"
+        },
+        {
+          "prompt": "What took a second try today?",
+          "starter": "The first time I tried…",
+          "follow": "What did I change on the next try?"
+        },
+        {
+          "prompt": "When did I move faster than usual?",
+          "starter": "I picked up the pace when…",
+          "follow": "What was I trying to catch or finish?"
+        },
+        {
+          "prompt": "What did I learn about someone from a small gesture?",
+          "starter": "I saw the way they…",
+          "follow": "What would I like to ask them about it?"
+        },
+        {
+          "prompt": "Which part of today would I have recognized a year ago?",
+          "starter": "I still spend part of my day…",
+          "follow": "What would surprise me about the way I do it now?"
+        },
+        {
+          "prompt": "What did I catch myself doing out of habit?",
+          "starter": "Without thinking, I reached for…",
+          "follow": "When did that become part of my day?"
+        },
+        {
+          "prompt": "What changed in the room while I was in it?",
+          "starter": "When I came in…",
+          "follow": "How could someone tell how long I’d been there?"
+        },
+        {
+          "prompt": "When did I hear myself say something unexpected?",
+          "starter": "Out of my mouth came…",
+          "follow": "How did it feel to hear that in my own voice?"
+        }
+      ]
+    },
+    {
+      "label": "Gratitude",
+      "items": [
+        {
+          "prompt": "What did someone remember about me?",
+          "starter": "They remembered that I…",
+          "follow": "When might they have picked up on that?"
+        },
+        {
+          "prompt": "Which public place am I glad I can use?",
+          "starter": "I’m glad there’s a place where I can…",
+          "follow": "What do I head straight for when I get there?"
+        },
+        {
+          "prompt": "What did I do ahead of time that saved me a few minutes today?",
+          "starter": "I owe my past self a thank-you for…",
+          "follow": "What did I get to do with the time I saved?"
+        },
+        {
+          "prompt": "Which tool has earned a permanent spot in my home?",
+          "starter": "Even if I moved tomorrow, I’d take…",
+          "follow": "What job did I used to do the hard way?"
+        },
+        {
+          "prompt": "Who taught me a trick I still use?",
+          "starter": "I learned this trick from…",
+          "follow": "How would I teach it to someone else?"
+        },
+        {
+          "prompt": "What’s the best thing I’ve borrowed lately?",
+          "starter": "Someone lent me…",
+          "follow": "What will I tell them when I give it back?"
+        },
+        {
+          "prompt": "What did I enjoy for free this week?",
+          "starter": "It didn’t cost a thing to…",
+          "follow": "Who else might enjoy it as much as I did?"
+        },
+        {
+          "prompt": "What did someone take the time to explain to me?",
+          "starter": "It finally made sense when…",
+          "follow": "What can I do on my own now?"
+        }
+      ]
+    },
+    {
+      "label": "A memory",
+      "items": [
+        {
+          "prompt": "Where did I sit in a room I used to know well?",
+          "starter": "From my seat I could see…",
+          "follow": "Who else liked that spot?"
+        },
+        {
+          "prompt": "What was my first job at a gathering?",
+          "starter": "When everyone came over, I was in charge of…",
+          "follow": "How did I know I’d done it right?"
+        },
+        {
+          "prompt": "What did I save up for when I was younger?",
+          "starter": "I kept the money in…",
+          "follow": "How did I decide when I had enough?"
+        },
+        {
+          "prompt": "Which smell takes me to a particular doorstep?",
+          "starter": "Before the door even opened…",
+          "follow": "What was the first thing I did once I got inside?"
+        },
+        {
+          "prompt": "What did I used to call something before I knew its name?",
+          "starter": "My word for it was…",
+          "follow": "Who still knows what I mean when I say it?"
+        },
+        {
+          "prompt": "When did I first find my way somewhere on my own?",
+          "starter": "I knew where to turn because…",
+          "follow": "Which landmark would I look for if I went back?"
+        },
+        {
+          "prompt": "What was a rule in a game we made up?",
+          "starter": "You had to start by…",
+          "follow": "Which rule caused the biggest argument?"
+        },
+        {
+          "prompt": "What do I remember about a place that’s gone now?",
+          "starter": "If I could walk back in, I’d go straight to…",
+          "follow": "What would I bring home if I could?"
+        }
+      ]
+    },
+    {
+      "label": "A choice",
+      "items": [
+        {
+          "prompt": "Which part of an invitation sounds good to me?",
+          "starter": "I’d go just for…",
+          "follow": "What would I say if I could join for only that part?"
+        },
+        {
+          "prompt": "What could I try once before I commit?",
+          "starter": "Before I sign up for the whole thing…",
+          "follow": "What would make me want to go back a second time?"
+        },
+        {
+          "prompt": "What’s the deciding factor between two things I like?",
+          "starter": "If both were free and close to home…",
+          "follow": "Which difference would I still care about?"
+        },
+        {
+          "prompt": "What am I choosing every time I stick with the usual?",
+          "starter": "I keep going back to…",
+          "follow": "What would I miss if I tried something new next time?"
+        },
+        {
+          "prompt": "What would I choose if I had to take care of it for a year?",
+          "starter": "Six months from now I’d be the one…",
+          "follow": "Which part of the upkeep would I actually enjoy?"
+        },
+        {
+          "prompt": "Which small decision would I happily hand over?",
+          "starter": "I’d love someone else to pick…",
+          "follow": "What’s the one preference I’d want them to know?"
+        },
+        {
+          "prompt": "What’s a choice I could easily undo?",
+          "starter": "I could switch back by…",
+          "follow": "How long would I like to give the new option?"
+        },
+        {
+          "prompt": "What would I keep if I could take only half of a collection?",
+          "starter": "The first thing I’d keep is…",
+          "follow": "Which item would be the hardest to leave behind?"
+        }
+      ]
+    },
+    {
+      "label": "Imagination",
+      "items": [
+        {
+          "prompt": "What would a museum of my week put under glass?",
+          "starter": "The label beside the exhibit reads…",
+          "follow": "What would a visitor get wrong about it?"
+        },
+        {
+          "prompt": "If my street had a secret holiday, what would we celebrate?",
+          "starter": "Once a year, everyone on my block…",
+          "follow": "How would a newcomer know it was starting?"
+        },
+        {
+          "prompt": "What would I stock in a vending machine for my friends?",
+          "starter": "Behind the glass in slot A1…",
+          "follow": "Who would buy the last one?"
+        },
+        {
+          "prompt": "Which ordinary skill of mine deserves a trophy?",
+          "starter": "I’d like to thank the judges for noticing…",
+          "follow": "Who gave me the toughest competition?"
+        },
+        {
+          "prompt": "What would I put on a map of my life that shows no roads?",
+          "starter": "The biggest symbol on my map stands for…",
+          "follow": "What two places would end up side by side?"
+        },
+        {
+          "prompt": "What would I teach in a class that lasts one elevator ride?",
+          "starter": "By the time we reach the top floor…",
+          "follow": "What would my student try as the doors opened?"
+        },
+        {
+          "prompt": "If I could rent an extra room by the hour, what would I use it for?",
+          "starter": "As soon as I turn the key…",
+          "follow": "What would I leave there for the next person?"
+        },
+        {
+          "prompt": "What would my favorite chair say in a review of me?",
+          "starter": "My most frequent guest has a habit of…",
+          "follow": "What could I do to earn a five-star review?"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "Pick a topic or try a random prompt.",
+    "Keep a question that brings something to mind.",
+    "Finish the sentence in my own words.",
+    "Try the follow-up if I want another line.",
+    "Keep a copy of what I wrote."
+  ],
+  "tip": "Have a good answer to the follow-up and nothing to say about the first question? Start there. If you read your answer back and wonder where you were, add that part next.",
+  "question": "Can I get a random journal prompt without signing up?",
+  "answer": "Yes. You can draw from all 40 prompts or narrow the selection to eight in one topic. Copy a prompt to use in your own journal or print the worksheet for free.",
+  "faqs": [
+    {
+      "question": "Does the generator use AI to read my entry?",
+      "answer": "No. The generator picks from a fixed set of questions, sentence starters and follow-ups. You can use it without typing anything. The words you write in the worksheet don’t affect which prompt you get."
+    },
+    {
+      "question": "Is there a different journal prompt every day?",
+      "answer": "You can ask for a new prompt whenever you like. There’s no daily schedule, so you might see a question you’ve answered before. If you’d like to spend a week on one question, keep a copy with your first answer."
+    },
+    {
+      "question": "Can I write more than a few lines?",
+      "answer": "Yes. The worksheet has room for 90 characters in each field. For a longer entry, copy the prompt into your journal and write as much as you like."
+    },
+    {
+      "question": "Will my entry be here when I come back?",
+      "answer": "The worksheet is for this visit. Print it, save a PDF or copy your words into your journal before you reload the page or close the tab."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Texas A&M University Writing Center · Clustering ideas on paper",
+      "url": "https://writingcenter.tamu.edu/guides/resources/brainstorming.html"
+    },
+    {
+      "label": "University of Wisconsin–Madison Writing Center · Looped freewriting",
+      "url": "https://writing.wisc.edu/handbook/processandstructure/generatingideas/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "A sample journal entry from one random prompt",
+      "body": "Suppose you choose “Today” and draw the question “What did I do while I was waiting today?” Give yourself a moment to think of the last time you had a few minutes on your hands. A red light counts. So does the time it takes a piece of bread to pop out of the toaster.\n\nThe sentence starts with “While I waited for…” Put the thing you were waiting for in the gap and see if you can get to the end of the sentence.\n\n“While I waited for the dryer, I watched a dad teach his kid to fold a towel.”\n\nThat’s enough for an entry. Curious about the kid? Take a look at the follow-up question. “What made me look up?”\n\n“I heard a little voice yell ‘Again!’ and saw her shake out a perfectly folded towel.”\n\nTry reading your two lines in reverse order. Now you hear a voice before you know where you are. The next sentence puts you in the laundromat. Which way would you tell it to someone who knows you? Keep that version. If you’ve got a pile of towels waiting for you, you’re done."
+    },
+    {
+      "heading": "Which topic should I pick?",
+      "body": "One way to choose is to start with something you already want to write about. Suppose the first tomato on your windowsill has finally turned red. What do you want to remember about it?\n\nFor the day you picked it, try “Today.” You might end up writing about the five trips you made to the window before you decided it was ripe. For the neighbor who gave you the seedling in a paper cup, choose “Gratitude.”\n\nIf the smell of the leaves takes you straight back to your grandfather’s garden, pick “A memory.” Follow him down the row. What did he carry the tomatoes in?\n\nTry the topic “A choice” if you’re considering giving up half your living room to grow another plant. For a bit of fun, try “Imagination.” What would the city put on a plaque to mark the harvest of one whole tomato?\n\nYou can also let the generator pick across all five topics. Give the first question a fair shot by saying an answer out loud. If you find yourself telling a story about your grandfather halfway through a question about today, you’ve got your subject. You can put the generator away."
+    },
+    {
+      "heading": "Use Today before much has happened",
+      "body": "At seven in the morning, a question about what you did today gives you a pretty short stretch of time to work with. Try it anyway. Take “What changed in the room while I was in it?” You can answer that one before you’ve even gotten out of bed.\n\n“When I came in last night, the blinds were shut. Now there’s a bright stripe across the pillow.”\n\nThe follow-up asks how someone could tell how long you’d been there. If the blinds are still shut, you might wonder where the stripe came from. Spend a minute looking.\n\n“The bottom slat is bent just enough to let the sun through. It took the stripe a whole chapter to reach the dog.”\n\nIf you’re answering over breakfast and you get a question about something you haven’t done yet, try changing the time in the question. “What took a second try today?” works just as well with “yesterday” or “the last time I cooked.”\n\nOr keep the question as it came. Write it on a slip of paper and put it where you’ll find it after dinner. You’ve given yourself something to look out for all day."
+    },
+    {
+      "heading": "Try a gratitude prompt on a day you’d happily skip",
+      "body": "Say you spent the afternoon waiting for a ride home in the rain. You choose “Gratitude” and draw “Which public place am I glad I can use?” You picture a bus shelter with a leaky roof.\n\nStart with the part you’d be glad to have again. “I’m glad there’s a place where I can put my bag down on a dry bench.”\n\nNow try the follow-up. “What do I head straight for when I get there?”\n\n“The far left end. The roof leaks on the right, and somebody drew an arrow pointing to the good seat.”\n\nYou can keep the rest of the afternoon in the entry. “I was cold the whole way home. I’d still like to thank whoever drew that arrow.” If an answer sounds a little too cheerful when you read it back, add the sentence you’d say to a friend who was there.\n\nSome days you’ll read the first question and feel like putting the notebook down. You can. Or try “Imagination” and write a review of that bus shelter from the point of view of a very happy duck."
+    },
+    {
+      "heading": "Write a memory when the details disagree",
+      "body": "For “Where did I sit in a room I used to know well?” draw a rough outline of the room. Put an X where you sat. Mark the door and the nearest window. From that seat, what could you reach without getting up?\n\n“From my seat I could see the back of the piano. I used to drop pennies down behind it.”\n\nNow imagine your sister reading that and telling you the piano was always up against a wall. Before you start erasing, put her version on a separate line. Include where she used to sit if she remembers.\n\n“She says there was barely room for a pencil back there. She sat on the floor by the pedals and tried to fish the pennies out with a ruler.”\n\nIf you have a picture of the room, leave space for a third line after you look at it. “In the birthday photo the piano is halfway across the room. There’s a paint can where it usually stood.”\n\nYou can date the photo and leave the date of the memory open. The part you might want to ask your sister about next is how much money she got out."
+    },
+    {
+      "heading": "Try a hard choice on paper",
+      "body": "An invitation arrives for a weekend at a lake house. You haven’t seen these friends in a year. You also know what you’re like after two nights on a pullout couch. Pick “A choice” and try “Which part of an invitation sounds good to me?”\n\n“I’d go just for the hour after breakfast when everybody takes their coffee down to the dock.”\n\nThe follow-up asks what you’d say if you could join for only that part. Write the actual words, even if the arrangement seems unlikely.\n\n“Could I drive up Saturday morning and bring the bagels? I’d love to sit on the dock with everybody before you go out on the boat.”\n\nRead that back with a map handy. The drive takes three hours each way. Is the part you want worth six hours in the car? Suppose your answer is an immediate no. Underline the handful of words you still wish you could say yes to.\n\nFor “with everybody,” you might try one night on the couch. For “the hour after breakfast,” you might invite a friend over Sunday morning. If the words are “sit on the dock,” when was the last time you went down to the water close to home?"
+    },
+    {
+      "heading": "Give the museum of your week one exhibit",
+      "body": "An “Imagination” prompt can take you back to something that really happened. Try “What would a museum of my week put under glass?” For the exhibit, choose something you could pick up with one hand. Give it a name and write a label for someone visiting the museum a hundred years from now.\n\n“The label beside the exhibit reads ‘Spoon. Stainless steel. Carried in a coat pocket for three days in February.’”\n\nNow let a visitor take a guess. The follow-up asks what they’d get wrong about the exhibit. Maybe they think you lived somewhere with a terrible shortage of spoons. Maybe the whole class on a field trip agrees it must have been a good luck charm.\n\nWhat would you tell them?\n\n“The diner gave me a real spoon with my soup to go. I meant to take it back on my way to work. I remembered every day at lunch when I reached into my pocket for my wallet.”\n\nIf you’d like a souvenir of the week, trace the spoon in your journal. Leave a little space under the handle for the date it finally made it back to the diner."
+    },
+    {
+      "heading": "Keep the part of a prompt that works",
+      "body": "Sometimes a question gives you an answer right away and the sentence starter sounds like somebody else. A prompt about a shortcut you learned from another person might start with “I learned this trick from…” What if you figured it out on your own?\n\nTry answering with a set of directions. “Take the cardboard tube from a roll of paper towels. Cut it down one side. Slip it over a roll of gift wrap to keep the loose end in place.” Then tell the story of how you came up with it. “The cat unrolled six feet of snowflake paper while I was looking for the tape.”\n\nYou could also skip ahead to the follow-up about how you’d teach the trick. Draw two pictures and write a caption under each. A week later you might add an improvement to the instructions.\n\nIf you keep getting stuck on one word in a question, try crossing it out. Take “What’s the best thing I’ve borrowed lately?” Drop “best” and the entire competition disappears. Drop “lately” and you can go all the way back to the summer somebody lent you a canoe."
+    },
+    {
+      "heading": "Sort through several answers with a sketch",
+      "body": "Try the memory prompt about finding your way somewhere on your own. Maybe you can picture a walk to the corner store, a bike ride to the pool and your first drive across town. Give all three a little space on a piece of paper.\n\nThe Texas A&M University Writing Center describes a way to group ideas called clustering. Here’s how to use it for this entry. Circle “on my own” in the center. Draw three lines out from it and put one trip at the end of each line. Around each trip, add the landmarks you can remember.\n\nYou’ve got a green mailbox near the store. On the way to the pool there’s a water tower, a fence with a hole in it and a yard full of plastic flamingos. For the drive, you can only picture a gas station.\n\nWhich detail would you most enjoy explaining? The pool has plenty to choose from, but maybe you’re curious about that gas station. Start there.\n\n“I knew where to turn because Dad said to take the first left after the gas station. Apparently there used to be just one gas station in town.”"
+    },
+    {
+      "heading": "Turn your own words into the next prompt",
+      "body": "If you’ve got ten minutes and want to write a longer entry, try two rounds of freewriting. The Writing Center at the University of Wisconsin–Madison calls this looped freewriting. Pick a phrase from one round to start the next. Use a notebook or a document with room to keep going.\n\nFor the first five minutes, start with a question from the generator. Suppose it’s “What did I enjoy for free this week?” Keep writing as the answers come to you. Leave spelling and punctuation for later.\n\n“It didn’t cost a thing to sit outside the bandshell while the brass band rehearsed. I like the rehearsals better than the concerts. I got to hear the same eight bars six times.”\n\nRead back over the page. What would you ask if a friend told you that story? Try writing “I like the rehearsals better” at the top of the next page. Start another five minutes there.\n\n“At a concert I’d never know the trumpet player had trouble with that part. This afternoon I was holding my breath for her. The sixth time around I clapped and startled us both.”\n\nThe next time you want to go further with an entry, you’ve already got a place to look for a question."
+    },
+    {
+      "heading": "Share a prompt and keep the answers separate",
+      "body": "Want to write with a friend who lives a few states away? Pick a topic together and let one person draw. Copy the question, starter and follow-up into a message so you both have the same three lines. Opening the generator separately could give you different questions.\n\nFor a first try, consider the vending machine in “Imagination.” “What would I stock in a vending machine for my friends?” Agree to share just the name of one item. Give each other a few minutes to write down why you picked it and who you think would buy the last one.\n\nOne friend sends “Dry socks.” The other sends “A single birthday candle.” There might be a very good story behind that candle. There might also be a good reason to keep it in a journal. Decide for yourself how much of your answer to share.\n\nWriting with a group? Let everyone suggest a slot number and an item, or sit out a round. Draw the machine on a sheet of paper as you go. At the end, everyone can take home the same list and a different story about what belongs behind the glass."
+    },
+    {
+      "heading": "Print a short entry or keep the question for later",
+      "body": "Choose “Use this question” to put your prompt in the first field of “My journal entry.” You can also open the worksheet and type a question of your own. Use the next two fields for your own lines. Each holds up to 90 characters. Here’s how the towel story fits.\n\n“What did I do while I was waiting today?”\n\n“While I waited for the dryer, I watched a dad teach his kid to fold a towel.”\n\n“I heard a little voice yell ‘Again!’ and saw her shake out a perfectly folded towel.”\n\nChoose “Print or save PDF” and check the preview for the last few words of each line. To finish an entry by hand, fill in just the question before you print. If you’re using a shared printer, you can leave all three fields empty and take the sheet home to write.\n\nWant to try the question again next week? Copy the prompt into your journal and put today’s date above your answer. Leave room underneath for another date. The next time you’re waiting, see what you do with those minutes.\n\nIf the generator doesn’t load, you can still take the question from this example with you. Fold a piece of paper in half, put the question on the outside and keep the inside for your answer."
+    }
+  ]
+}

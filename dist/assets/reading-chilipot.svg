@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#f9c59d"/><stop offset="1" stop-color="#fff2c8"/></linearGradient>
+    <linearGradient id="enamel"><stop stop-color="#79d7cc"/><stop offset=".7" stop-color="#53b9b7"/><stop offset="1" stop-color="#2e9197"/></linearGradient>
+    <pattern id="checks" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M14 0V56M0 14H56" stroke="#e37b66" stroke-width="28" opacity=".27"/></pattern>
+    <g id="bean" stroke="#743326" stroke-width="2.5">
+      <path d="M-11-2Q-8-11 4-8C16-5 13 9 4 8Q1 8-1 5C-4 3-14 9-11-2Z" fill="#ab4543"/>
+      <path d="M-6-3q4-4 8-2" stroke="#f38671" fill="none"/>
+    </g>
+    <g id="chip" stroke="#673e2b" stroke-width="3.5">
+      <path d="M-24 16-6-22Q-2-29 4-21L25 15Q28 23 20 23H-18Q-29 22-24 16Z" fill="#ffd15d"/>
+      <path d="m-15 11 13-25" stroke="#fff1ab" stroke-width="5"/>
+      <path d="M-5 10h1M6 3h1M11 14h1" stroke="#d18034" stroke-width="4"/>
+    </g>
+    <g id="box" stroke="#443536" stroke-width="4">
+      <path d="M-76 0-68 39Q-66 48-55 48H55Q66 48 68 39L76 0Z" fill="#d6f6f2"/>
+      <path d="m-62 12 4 23q0 4 7 4H51q7 0 7-4l4-23Z" fill="#e7814e" stroke="none"/>
+      <use href="#bean" transform="translate(-23 26) scale(.8)"/><use href="#bean" transform="translate(28 29) rotate(-25) scale(.8)"/>
+      <rect x="-80" y="-14" width="160" height="33" rx="11" fill="#50a4a2"/>
+      <rect x="-80" y="-21" width="160" height="31" rx="11" fill="#a1e4dc"/>
+      <path d="M-65-5H61" stroke="#d8ffed" stroke-width="6"/>
+      <rect x="-19" y="9" width="38" height="17" rx="5" fill="#efffff" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="600" height="360" fill="url(#tile)"/>
+  <path d="M0 72H600M0 150H600M0 228H600M72 0V72m128-72V72m128-72V72m128-72V72M8 72v78m128-78v78m128-78v78m128-78v78m128-78v78M72 150v78m128-78v78m128-78v78m128-78v78" stroke="#fff8da" stroke-width="6" fill="none"/>
+  <path d="M0 219H600V360H0" fill="#fff4d8"/>
+  <path d="M0 219H600V360H0" fill="url(#checks)"/>
+  <path d="M0 219H600" stroke="#c7825f" stroke-width="4"/>
+  <ellipse cx="430" cy="299" rx="155" ry="25" fill="#b97151" opacity=".26"/>
+  <ellipse cx="135" cy="316" rx="97" ry="11" fill="#b97151" opacity=".24"/>
+  <g stroke="#47312d" stroke-width="5">
+    <path d="M323 144q-72-19-48 16 10 13 62 18M519 144q72-19 48 16-10 13-62 18" fill="none" stroke-width="23"/>
+    <path d="M323 144q-72-19-48 16 10 13 62 18M519 144q72-19 48 16-10 13-62 18" fill="none" stroke="#47b1b1" stroke-width="13"/>
+    <path d="M305 119 317 234Q318 274 421 274T525 234L537 119Z" fill="url(#enamel)"/>
+    <path d="M332 148l6 60" stroke="#b6f5e7" stroke-width="10"/>
+    <ellipse cx="421" cy="117" rx="120" ry="37" fill="#ddfff1"/>
+    <ellipse cx="421" cy="118" rx="108" ry="27" fill="#d65e35" stroke-width="3"/>
+    <path d="M463 115Q453 87 467 78L519 17Q529 7 539 16T539 36L483 94 479 113Z" fill="#e6a46a" stroke-width="4"/>
+    <path d="M453 112q18-6 37 3" stroke="#ff9b50" stroke-width="6"/>
+    <use href="#bean" x="342" y="116"/><use href="#bean" x="380" y="106"/><use href="#bean" x="423" y="129"/><use href="#bean" x="499" y="120"/>
+    <path d="M364 125l8 2m78 3 6-3m-55-20 10-2m-17 24 4 1" stroke="#ffdb67" stroke-width="8"/>
+    <path d="M414 113q-24 3-22-13 14-5 22 13-6-24 9-25 10 9-9 25 19-17 29-6-5 16-29 6Z" fill="#8fd165" stroke-width="3"/>
+    <path d="M427 223c-57-30-21-69 0-41 26-28 54 15 0 41Z" fill="#fff3c3" stroke-width="3.5"/>
+    <path d="M360 70q-12-15 0-29m42 27c-23-26 19-26 1-51m39 49q-11-12 0-25" fill="none" stroke="#fffef1" stroke-width="10"/>
+    <use href="#box" x="336" y="231"/><use href="#box" x="336" y="293"/>
+    <ellipse cx="493" cy="300" rx="94" ry="31" fill="#fffde1" stroke-width="4"/>
+    <ellipse cx="493" cy="301" rx="78" ry="20" fill="#ffcf9b" stroke="none"/>
+    <use href="#chip" transform="translate(451 277) rotate(-22)"/>
+    <use href="#chip" transform="translate(502 269) rotate(19) scale(1.2)"/>
+    <use href="#chip" transform="translate(546 278) rotate(24)"/>
+    <use href="#chip" transform="translate(486 291) rotate(-12)"/>
+  </g>
+</svg>

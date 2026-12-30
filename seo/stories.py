@@ -174,6 +174,16 @@ def middle(p,idx):
         from .localized import middle as localized_middle
         return localized_middle(p,idx)
     slug=p['slug']
+    if slug=='break-an-essay-into-steps' and idx==2:
+        return f'<a class="pick-task" href="#activity">Write down your next ten minutes {ARROW}</a>'
+    if slug=='sunday-meal-prep' and idx==1:
+        return f'<a class="pick-task" href="#activity">Fill in your own portions and prep list {ARROW}</a>'
+    if slug=='journal-prompts-for-a-busy-mind' and idx==4:
+        return f'<a class="pick-task" href="/en/tools/journal-prompt-generator/#journal-generator">Get a random question with a sentence starter {ARROW}</a>'
+    if slug=='journal-prompt-generator' and idx==1:
+        return f'<a class="pick-task" href="#journal-generator">Pick a topic and draw a question {ARROW}</a>'
+    if slug=='journal-prompt-generator' and idx==11:
+        return f'<a class="pick-task" href="#activity">Write a short entry to print {ARROW}</a>'
     if slug=='day-one-alternative' and idx==2:
         return f'<a class="pick-task" href="#activity">Try the iPhone journal test {ARROW}</a>'
     if slug=='habitica-alternative' and idx==2:

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="room" x2=".6" y2="1"><stop stop-color="#bcace8"/><stop offset="1" stop-color="#ffdcdf"/></linearGradient>
+    <linearGradient id="glass"><stop stop-color="#8acddf"/><stop offset=".4" stop-color="#efffff"/><stop offset="1" stop-color="#79bfd5"/></linearGradient>
+    <g id="slip" stroke="#563b57" stroke-width="3">
+      <rect x="-32" y="-17" width="64" height="34" rx="4" fill="currentColor"/>
+      <path d="M-31-12-6 3Q0 7 6 3L31-12" fill="#fff" fill-opacity=".3"/>
+    </g>
+    <path id="shine" d="M0-15Q2-2 13 0Q2 2 0 15Q-2 2-13 0Q-2-2 0-15" fill="#fff9b5"/>
+    <pattern id="sprinkles" width="102" height="83" patternUnits="userSpaceOnUse">
+      <circle cx="35" cy="22" r="3" fill="#fff1f3"/><path d="M85 50v12m-6-6h12" stroke="#fff0eb" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="360" fill="url(#room)"/>
+  <path d="M0 0H600V240H0" fill="url(#sprinkles)"/>
+  <path d="M0 216H600V360H0" fill="#ffdcbb"/>
+  <path d="M0 216H600M0 288H600M44 328h122m-69 10h28m404-78h42" stroke="#df9c85" stroke-width="4"/>
+  <ellipse cx="137" cy="307" rx="101" ry="12" fill="#af715f" opacity=".22"/>
+  <ellipse cx="407" cy="319" rx="165" ry="16" fill="#af715f" opacity=".24"/>
+  <g stroke="#423650" stroke-width="4.5">
+    <path d="M363 68V88Q329 102 329 132V229Q329 259 362 259H479Q511 259 511 229V132Q511 102 477 88V68Z" fill="url(#glass)" fill-opacity=".87"/>
+    <ellipse cx="420" cy="67" rx="67" ry="15" fill="#fffefa"/>
+    <ellipse cx="420" cy="67" rx="55" ry="9" fill="#72b5cd" stroke-width="3"/>
+    <use href="#slip" transform="translate(396 39) rotate(-22)" color="#ffd45e"/>
+    <use href="#slip" transform="translate(454 61) rotate(24)" color="#ff96a5"/>
+    <path d="M353 66q4 14 67 14t67-14v13q0 15-67 15t-67-15Z" fill="#aff2ee"/>
+    <use href="#slip" transform="translate(383 137) rotate(-30)" color="#88d9bd"/>
+    <use href="#slip" transform="translate(445 128) rotate(12)" color="#ffa8b9"/>
+    <use href="#slip" transform="translate(469 172) rotate(-34)" color="#bc9be8"/>
+    <use href="#slip" transform="translate(410 171) rotate(-13)" color="#ffdc66"/>
+    <use href="#slip" transform="translate(371 179) rotate(23)" color="#ff9885"/>
+    <use href="#slip" transform="translate(462 207) rotate(10)" color="#7bdcbc"/>
+    <use href="#slip" transform="translate(386 215) rotate(-18)" color="#d7abf6"/>
+    <path d="M345 169v-36q0-15 16-24m-16 77v12M496 145v48" fill="none" stroke="#fff" stroke-width="8" opacity=".87"/>
+    <path d="M362 94q49 15 118 0" fill="none" stroke-width="12"/>
+    <path d="M362 94q49 15 118 0" fill="none" stroke="#f57e98" stroke-width="6"/>
+    <path d="M475 97q-26-42-35-18-6 20 35 18-22 35-32 13M475 97q25-29 34-12 9 24-34 12 11 39 30 21" fill="#ff8599" stroke-width="3.5"/>
+    <circle cx="475" cy="98" r="8" fill="#ffb2ad" stroke-width="3"/>
+    <g transform="translate(259 215)">
+      <path d="M9 13Q73 1 132 21Q178 3 249 13L283 103Q214 98 143 118Q73 95-11 105Z" fill="#7e69bd"/>
+      <path d="M13 6Q82-6 131 16Q186-5 247 7L273 95Q207 90 143 109Q69 88-3 97Z" fill="#ffe8c8" stroke-width="3.5"/>
+      <path d="M19-7Q87-20 130 6Q172-16 239-6L268 83Q199 78 142 101Q85 76 1 86Z" fill="#fffdf0"/>
+      <path d="M130 6l12 95" stroke="#c89880" stroke-width="4"/>
+      <path d="M36 17q39-6 71 6M32 36q48-6 78 5M29 55q36-6 63 2m65-34q36-13 66-10m-63 28q28-11 69-10m-66 30q20-10 44-10" stroke="#b2a1be" stroke-width="5" fill="none"/>
+      <path d="m110 94 16 5-3 38-8-9-10 4Z" fill="#f58099" stroke-width="3"/>
+    </g>
+    <g transform="translate(566 150) rotate(31)">
+      <path d="M-10 10q0-9 10-9t10 9v140L0 174-10 150Z" fill="#4ba69a"/>
+      <rect x="-13" y="-4" width="26" height="69" rx="8" fill="#79dbcb"/>
+      <path d="M-4 8v35M-10 72h20" stroke="#ffdf75" stroke-width="5"/>
+      <path d="M-10 147H10L0 174Z" fill="#ffce5c" stroke-width="3"/>
+    </g>
+  </g>
+  <use href="#shine" x="287" y="128"/><use href="#shine" x="319" y="38"/><use href="#shine" x="547" y="63"/><use href="#shine" x="555" y="301"/>
+</svg>

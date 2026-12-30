@@ -24,7 +24,8 @@ try {
  const pairs=new Map(),visited=new Set();
  const newWorksheets=['/en/tools/puppy-focus-timer/','/en/guides/first-apartment-chores/','/en/checklists/bathroom-cleaning/',
    '/en/compare/habitica-alternative/','/en/checklists/college-backpack/',
-   '/en/guides/first-week-after-moving/','/en/checklists/pet-sitter-handoff/','/en/compare/day-one-alternative/'];
+   '/en/guides/first-week-after-moving/','/en/checklists/pet-sitter-handoff/','/en/compare/day-one-alternative/',
+   '/en/guides/break-an-essay-into-steps/','/en/checklists/sunday-meal-prep/','/en/tools/journal-prompt-generator/'];
  const preview=async name=>{
    if(process.env.SAVE_PREVIEWS) await p.screenshot({path:'proof/edition-'+name+'.png'});
  };
@@ -196,6 +197,42 @@ try {
      if(path==='/en/compare/day-one-alternative/'){
        assert.deepEqual((await p.locator('#comparison thead th').allTextContents()).slice(1),['Day One','Pupwell']);
        assert.equal(await p.locator('.prose a[href="#activity"]').count(),1);
+     }
+     if(path==='/en/tools/journal-prompt-generator/'){
+       assert.equal(graph['@type'],'WebApplication');
+       assert.equal(graph.offers.price,'0');
+       const widget=p.locator('#journal-generator');
+       const card=widget.locator('[data-topic]:visible');
+       const question=()=>card.locator('h2').textContent();
+       const all=await widget.locator('[data-topic] h2').allTextContents();
+       assert.equal(new Set(all).size,40);
+       const order=await widget.evaluate(el=>Array.from({length:40},()=>{
+         const q=el.querySelector('[data-topic]:not([hidden]) h2').textContent;
+         el.querySelector('#draw-prompt').click();
+         return q;
+       }));
+       assert.equal(new Set(order).size,40);
+       for(const label of ['Today','Gratitude','A memory','A choice','Imagination']){
+         await widget.locator('select').selectOption({label});
+         assert.equal(await card.locator('.prompt-topic').textContent(),label);
+         const previous=await question();
+         await widget.locator('#draw-prompt').click();
+         assert.notEqual(await question(),previous);
+         assert.equal(await card.locator('.prompt-topic').textContent(),label);
+       }
+       await widget.locator('#copy-prompt').click();
+       assert.equal(await p.evaluate(()=>window.__copied),(await card.locator('h2,p span').allTextContents()).join('\n'));
+       const fields=p.locator('.sheet-notes textarea');
+       const picked=await question();
+       await widget.locator('#write-prompt').click();
+       assert.equal(await fields.first().inputValue(),picked);
+       await fields.nth(1).fill('Keep this line');
+       await widget.locator('#draw-prompt').click();
+       assert.equal(await fields.first().inputValue(),picked);
+       assert.equal(await widget.locator('#write-prompt').textContent(),'Replace my question');
+       await widget.locator('#write-prompt').click();
+       assert.equal(await fields.nth(1).inputValue(),'Keep this line');
+       assert.equal(await p.locator('.worksheet-lines span').first().textContent(),await question());
      }
      if(path==='/en/tools/routine-builder/'){
        assert.equal(graph['@type'],'WebApplication');

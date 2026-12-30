@@ -50,14 +50,20 @@ BUILDER = 'routine-builder'
 MOVING = 'first-week-after-moving'
 SITTER = 'pet-sitter-handoff'
 DAY_ONE = 'day-one-alternative'
+ESSAY = 'break-an-essay-into-steps'
+SUNDAY = 'sunday-meal-prep'
+GENERATOR = 'journal-prompt-generator'
 EPISODES = {SIP: 1, BEDTIME: 2, TEN_MINUTES: 3, LUNCH: 4, ALARM: 5}
-EN_ONLY = {MOVING, SITTER, DAY_ONE, HABITICA, BACKPACK, BUILDER, PUPPY_TIMER, APARTMENT, BATHROOM, STRUCTURED, REMOTE, WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
+EN_ONLY = {ESSAY, SUNDAY, GENERATOR, MOVING, SITTER, DAY_ONE, HABITICA, BACKPACK, BUILDER, PUPPY_TIMER, APARTMENT, BATHROOM, STRUCTURED, REMOTE, WIND_DOWN, THREE_GOALS, CARRY_ON, BOTTLE, REFOCUS, DISHES, FIRST_PAGE, EVENING, DEPARTURE, NIGHTSTAND, WORKBAG, GUESTS,
            WAITING, REPLIES, PAPER, BEDTIME, TEN_MINUTES, LUNCH, ALARM}
 PARTIAL = {key: {'en','de','es','ja'} for key in
            (FOREST, UNPACK, WINS, WATER, SHIFTS, KITCHEN, RESET, GROCERY, STACK, SIP)}
 
 # Stable English key, scene name, character, publication date, related English articles.
 FEATURES = {
+    ESSAY: ('essaydesk', 'notes', '2026-12-30', [EVENING, STUDY, 'body-doubling-with-a-friend']),
+    SUNDAY: ('chilipot', 'wave', '2026-12-30', [GROCERY, KITCHEN, RESET]),
+    GENERATOR: ('promptjar', 'tail', '2026-12-30', [PROMPTS, FIRST_PAGE, DAY_ONE]),
     MOVING: ('newkeys', 'wave', '2026-12-29', [APARTMENT, BUILDER, DEPARTURE]),
     SITTER: ('visitlist', 'tail', '2026-12-29', [CARRY_ON, UNPACK, GUESTS]),
     DAY_ONE: ('rainyday', 'notes', '2026-12-29', [FIRST_PAGE, PROMPTS, WINS]),
@@ -79,7 +85,7 @@ FEATURES = {
     SHIFTS: ('shiftbag', 'notes', '2026-12-23', [DEPARTURE, WORKBAG, RESET]),
     KITCHEN: ('kitchennight', 'wave', '2026-12-23', [DISHES, GROCERY, MORNING]),
     RESET: ('weekboard', 'notes', '2026-12-22', [GROCERY, WORKBAG, MORNING]),
-    GROCERY: ('market', 'wave', '2026-12-22', [RESET, LUNCH, DISHES]),
+    GROCERY: ('market', 'wave', '2026-12-22', [SUNDAY, RESET, LUNCH, DISHES]),
     STACK: ('sketch', 'tail', '2026-12-22', [TRACKER, MORNING, 'restart-a-habit-after-a-break']),
     SIP: ('sip', 'tail', '2026-12-21', [LUNCH, BOTTLE, REFOCUS]),
     BEDTIME: ('submarine', 'tail', '2026-12-21', [ALARM, NIGHTSTAND, FIRST_PAGE]),
@@ -139,7 +145,8 @@ def editions(legacy):
     for lang,pages in result.items():
         for key,p in pages.items():
             candidates = FEATURES[key][3] if key in FEATURES else legacy[key]['related']
-            next_up = {APARTMENT:MOVING, CARRY_ON:SITTER, FIRST_PAGE:DAY_ONE,
+            next_up = {BACKPACK:ESSAY, DAY_ONE:GENERATOR,
+                       APARTMENT:MOVING, CARRY_ON:SITTER, FIRST_PAGE:DAY_ONE,
                        FINCH:HABITICA, EVENING:BACKPACK, STRUCTURED:BUILDER,
                        STUDY:PUPPY_TIMER, KITCHEN:APARTMENT, 'adhd-shower-routine':BATHROOM,
                        THREE_GOALS:STRUCTURED, SHIFTS:REMOTE,
@@ -242,6 +249,35 @@ def routine_builder():
       </div>
     </section>'''
 
+def journal_generator(p):
+    groups = p['promptSets']
+    options = ''.join(f'<option value="{i}">{e(group["label"])}</option>' for i,group in enumerate(groups))
+    cards = []
+    for i,group in enumerate(groups):
+        for item in group['items']:
+            if len(item['prompt']) > 90:
+                raise ValueError('Question does not fit the journal worksheet')
+            cards.append(f'''<div data-topic="{i}"{' hidden' if cards else ''}>
+                <span class="prompt-topic">{e(group["label"])}</span>
+                <h2>{e(item["prompt"])}</h2>
+                <p><strong>Start with</strong> <span>{e(item["starter"])}</span></p>
+                <p><strong>Keep going</strong> <span>{e(item["follow"])}</span></p></div>''')
+    return f'''<section id="journal-generator" aria-label="Journal prompt generator">
+      <div class="prompt-controls" hidden>
+        <label>Choose a topic<select><option value="">Surprise me</option>{options}</select></label>
+        <button type="button" id="draw-prompt">Another prompt</button>
+      </div>
+      <div class="prompt-page">
+        <div aria-live="polite" aria-atomic="true">{''.join(cards)}</div>
+        <div class="prompt-actions" hidden>
+          <button type="button" id="write-prompt">Use this question</button>
+          <button type="button" id="copy-prompt">Copy prompt</button>
+        </div>
+        <p class="prompt-status" role="status"></p>
+        <noscript>Try this question on paper. Turn on JavaScript to shuffle topics or copy a prompt.</noscript>
+      </div>
+    </section>'''
+
 def week(t):
     days = t['days'].split()
     name = t['habit']
@@ -313,6 +349,9 @@ def print_lines(title, labels):
         f'<p>{e(label)}</p>' for label in labels)+'</section>'
 
 WORKSHEETS = {
+    ESSAY: ('My essay plan', ['What to submit and when', 'The question I need to answer', 'My next task and when I’ll do it']),
+    SUNDAY: ('My Sunday meal prep', ['Meals and portions', 'What to prep on Sunday', 'Fridge, freezer and next step']),
+    GENERATOR: ('My journal entry', ['Question I picked', 'My first line', 'One more detail']),
     MOVING: ('My first week in a new home', ['The moment I want back', 'What I’ll use and where it will live', 'My fallback and when I’ll try again']),
     SITTER: ('My pet sitter handoff', ['Pet, first visit and last visit', 'Meals, daily routine and supplies', 'Who to contact and how to report back']),
     DAY_ONE: ('My iPhone journal test', ['What I want to keep', 'How I’ll find it later', 'Which app and what stays in Day One']),
@@ -356,7 +395,7 @@ WORKSHEETS = {
 
 def personal_sheet(p, subtitle):
     title, labels = WORKSHEETS[p['key']] if p['lang']=='en' else p['sheet']
-    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON, STRUCTURED, REMOTE, PAPER, PUPPY_TIMER, APARTMENT, BATHROOM, HABITICA, BACKPACK, MOVING, SITTER, DAY_ONE}
+    field = ('<textarea rows="2" maxlength="90" autocomplete="off"></textarea>' if p.get('episode') or p['key'] in {RESET, GROCERY, STACK, WATER, SHIFTS, KITCHEN, FOREST, UNPACK, WINS, WIND_DOWN, THREE_GOALS, CARRY_ON, STRUCTURED, REMOTE, PAPER, PUPPY_TIMER, APARTMENT, BATHROOM, HABITICA, BACKPACK, MOVING, SITTER, DAY_ONE, ESSAY, SUNDAY, GENERATOR}
              else '<input type="text" maxlength="90" autocomplete="off">')
     fields = ''.join(f'<label>{e(label)}{field}</label>' for label in labels)
     notes = f'''<details class="sheet-notes" hidden><summary>{e(title)}</summary>
@@ -414,9 +453,11 @@ def article(p,pages):
     label = e(p['topic'])
     if p.get('episode'):
         label = f'<a class="series-link" href="{HUBS[lang]}#puppy-explains">{label}</a>'
-    target = {STUDY:'study-clock', PUPPY_TIMER:'puppy-timer', BUILDER:'routine-builder', FINCH:'comparison', FOREST:'comparison', STRUCTURED:'comparison', HABITICA:'comparison', DAY_ONE:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
+    target = {GENERATOR:'journal-generator', STUDY:'study-clock', PUPPY_TIMER:'puppy-timer', BUILDER:'routine-builder', FINCH:'comparison', FOREST:'comparison', STRUCTURED:'comparison', HABITICA:'comparison', DAY_ONE:'comparison', LAUNDRY:'wash-plan'}.get(p['key'],'activity')
     table = '<section class="feature-table" id="comparison"><h2>'+t['table']+'</h2>'+comparison(p)+'</section>' if target=='comparison' else ''
     interactive = routine_builder() if p['key']==BUILDER else ''
+    if p['key']==GENERATOR:
+        interactive = journal_generator(p)
     return f'''<nav class="crumb" aria-label="{t['crumb']}"><a href="/{lang}/">{home}</a> / <a href="{HUBS[lang]}">{library}</a></nav>
     <article class="story edition story-{p['scene']}">
       <header class="story-intro"><div>

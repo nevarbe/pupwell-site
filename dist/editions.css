@@ -1,4 +1,8 @@
 /* Localized guides and printable worksheets */
+.scene-essaydesk .layer-1,.scene-chilipot .layer-1,.scene-promptjar .layer-1{width:40%;left:2%;bottom:3%}
+.story.story-essaydesk{--wash:#dfeafa;--accent:#274d79}
+.story.story-chilipot{--wash:#ffe6cf;--accent:#7a3916}
+.story.story-promptjar{--wash:#ede5ff;--accent:#553d88}
 .scene-newkeys .layer-1{width:44%;left:1%;bottom:3%}
 .story.story-newkeys{--wash:#ffead2;--accent:#7b451d}
 .scene-visitlist .layer-1{width:45%;right:2%;bottom:2%;transform:scaleX(-1)}
